@@ -260,7 +260,7 @@ export function ObjetivoCard({
               disabled={isProcessing}
               aria-label={`Arquivar: ${objetivo.texto}`}
               title="Arquivar"
-              className="flex size-7 items-center justify-center rounded-elemento text-mt-apoio transition-colors hover:bg-red-50 hover:text-mt-red disabled:cursor-not-allowed disabled:hover:bg-transparent"
+              className="flex size-7 items-center justify-center rounded-elemento text-mt-apoio transition-colors hover:bg-mt-red/10 hover:text-mt-red disabled:cursor-not-allowed disabled:hover:bg-transparent"
             >
               <Trash2 size={13} />
             </button>
