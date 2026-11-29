@@ -90,7 +90,7 @@ export default async function AdminPage({
           </div>
         </section>
 
-        <Suspense fallback={<div className="h-64 rounded-lg border border-mt-border bg-mt-surface" />}>
+        <Suspense fallback={<div className="h-64 rounded-elemento border border-mt-border bg-mt-surface" />}>
           <PainelMetricas metricas={m} periodo={periodoId} />
         </Suspense>
 
@@ -109,7 +109,7 @@ export default async function AdminPage({
               )}
             </p>
           </div>
-          <div className="overflow-x-auto rounded-lg border border-mt-border bg-mt-surface">
+          <div className="overflow-x-auto rounded-elemento border border-mt-border bg-mt-surface">
             <table className="w-full min-w-[520px] text-sm">
               <thead>
                 <tr className="border-b border-mt-border bg-mt-off-white">

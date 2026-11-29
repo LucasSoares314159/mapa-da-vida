@@ -100,7 +100,7 @@ export function ObjetivoCard({
               if (e.key === 'ArrowDown') { e.preventDefault(); onMoverTeclado(1) }
             }}
             disabled={isProcessing}
-            className="mt-0.5 flex size-6 shrink-0 cursor-grab touch-none items-center justify-center rounded-md text-mt-border transition-colors hover:bg-mt-off-white hover:text-mt-apoio focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-mt-green active:cursor-grabbing disabled:cursor-not-allowed"
+            className="mt-0.5 flex size-6 shrink-0 cursor-grab touch-none items-center justify-center rounded-elemento text-mt-border transition-colors hover:bg-mt-off-white hover:text-mt-apoio focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-mt-green active:cursor-grabbing disabled:cursor-not-allowed"
           >
             <GripVertical size={14} />
           </button>
@@ -229,7 +229,7 @@ export function ObjetivoCard({
               disabled={isProcessing}
               aria-label={`Pausar: ${objetivo.texto}`}
               title="Pausar"
-              className="flex size-7 items-center justify-center rounded-md text-mt-apoio transition-colors hover:bg-mt-off-white hover:text-mt-black disabled:cursor-not-allowed disabled:hover:bg-transparent"
+              className="flex size-7 items-center justify-center rounded-elemento text-mt-apoio transition-colors hover:bg-mt-off-white hover:text-mt-black disabled:cursor-not-allowed disabled:hover:bg-transparent"
             >
               <Pause size={13} />
             </button>
@@ -240,7 +240,7 @@ export function ObjetivoCard({
               disabled={isProcessing}
               aria-label={`Retomar: ${objetivo.texto}`}
               title="Retomar"
-              className="flex size-7 items-center justify-center rounded-md text-mt-yellow transition-colors hover:bg-mt-off-white disabled:cursor-not-allowed disabled:hover:bg-transparent"
+              className="flex size-7 items-center justify-center rounded-elemento text-mt-yellow transition-colors hover:bg-mt-off-white disabled:cursor-not-allowed disabled:hover:bg-transparent"
             >
               <RotateCcw size={13} />
             </button>
@@ -250,7 +250,7 @@ export function ObjetivoCard({
             disabled={isProcessing}
             aria-label={`Editar: ${objetivo.texto}`}
             title="Editar"
-            className="flex size-7 items-center justify-center rounded-md text-mt-apoio transition-colors hover:bg-mt-off-white hover:text-mt-black disabled:cursor-not-allowed disabled:hover:bg-transparent"
+            className="flex size-7 items-center justify-center rounded-elemento text-mt-apoio transition-colors hover:bg-mt-off-white hover:text-mt-black disabled:cursor-not-allowed disabled:hover:bg-transparent"
           >
             <Pencil size={13} />
           </button>
@@ -260,23 +260,23 @@ export function ObjetivoCard({
               disabled={isProcessing}
               aria-label={`Arquivar: ${objetivo.texto}`}
               title="Arquivar"
-              className="flex size-7 items-center justify-center rounded-md text-mt-apoio transition-colors hover:bg-red-50 hover:text-mt-red disabled:cursor-not-allowed disabled:hover:bg-transparent"
+              className="flex size-7 items-center justify-center rounded-elemento text-mt-apoio transition-colors hover:bg-mt-red/10 hover:text-mt-red disabled:cursor-not-allowed disabled:hover:bg-transparent"
             >
               <Trash2 size={13} />
             </button>
             {confirmandoArquivar && (
-              <div className="absolute right-0 top-full z-10 mt-1 flex w-40 flex-col gap-2 rounded-lg border border-mt-border bg-white px-3 py-2 shadow-mt-2">
+              <div className="absolute right-0 top-full z-10 mt-1 flex w-40 flex-col gap-2 rounded-elemento border border-mt-border bg-white px-3 py-2 shadow-mt-2">
                 <p className="text-[11px] leading-snug text-mt-apoio">Arquivar este objetivo?</p>
                 <div className="flex gap-1.5">
                   <button
                     onClick={() => { onArquivar(objetivo.id); setConfirmandoArquivar(false) }}
-                    className="flex-1 rounded-md bg-mt-red py-1 text-[11px] font-medium text-white transition-opacity hover:opacity-90"
+                    className="flex-1 rounded-elemento bg-mt-red py-1 text-[11px] font-medium text-white transition-opacity hover:opacity-90"
                   >
                     Arquivar
                   </button>
                   <button
                     onClick={() => setConfirmandoArquivar(false)}
-                    className="flex-1 rounded-md border border-mt-border py-1 text-[11px] font-medium text-mt-apoio transition-colors hover:bg-mt-off-white"
+                    className="flex-1 rounded-elemento border border-mt-border py-1 text-[11px] font-medium text-mt-apoio transition-colors hover:bg-mt-off-white"
                   >
                     Cancelar
                   </button>

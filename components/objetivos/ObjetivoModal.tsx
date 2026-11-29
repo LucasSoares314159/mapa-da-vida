@@ -273,7 +273,7 @@ function EtapaRadar({
         >
           <span
             aria-hidden
-            className="flex size-7 shrink-0 items-center justify-center rounded-lg text-sm"
+            className="flex size-7 shrink-0 items-center justify-center rounded-elemento text-sm"
             style={{ background: est.cor, boxShadow: `0 2px 6px ${est.cor}55` }}
           >
             {est.emoji}

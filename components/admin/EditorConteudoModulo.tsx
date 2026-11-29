@@ -114,14 +114,14 @@ export function EditorConteudoModulo({ moduloId, moduloTitulo, blocosIniciais }:
         <div className="flex shrink-0 items-center gap-2">
           <button
             onClick={() => setMostrarPreview((v) => !v)}
-            className="rounded-lg px-4 py-2 text-sm font-medium transition-opacity hover:opacity-80 border border-mt-border text-mt-green-dark"
+            className="rounded-elemento px-4 py-2 text-sm font-medium transition-opacity hover:opacity-80 border border-mt-border text-mt-green-dark"
           >
             {mostrarPreview ? 'Editar' : 'Pré-visualizar'}
           </button>
           <button
             onClick={salvar}
             disabled={salvando}
-            className="flex items-center gap-2 rounded-lg px-4 py-2 text-sm font-semibold text-white transition-opacity hover:opacity-90 disabled:opacity-60 bg-mt-green"
+            className="flex items-center gap-2 rounded-elemento px-4 py-2 text-sm font-semibold text-white transition-opacity hover:opacity-90 disabled:opacity-60 bg-mt-green"
           >
             {salvando ? (
               <Loader2 className="size-4 animate-spin" />
@@ -192,7 +192,7 @@ export function EditorConteudoModulo({ moduloId, moduloTitulo, blocosIniciais }:
               <button
                 key={tipo}
                 onClick={() => adicionar(tipo)}
-                className="flex items-center gap-1.5 rounded-lg px-3 py-2 text-xs font-medium transition-opacity hover:opacity-70 border border-mt-border text-mt-green-dark"
+                className="flex items-center gap-1.5 rounded-elemento px-3 py-2 text-xs font-medium transition-opacity hover:opacity-70 border border-mt-border text-mt-green-dark"
               >
                 <Plus className="size-3" />
                 {label}
@@ -238,7 +238,7 @@ function BlocoEditor({
           <button
             onClick={onMoverCima}
             disabled={!podeSubir}
-            className="flex size-7 items-center justify-center rounded-md transition-opacity disabled:opacity-30 text-mt-apoio"
+            className="flex size-7 items-center justify-center rounded-elemento transition-opacity disabled:opacity-30 text-mt-apoio"
             aria-label="Mover para cima"
           >
             <ChevronUp className="size-4" />
@@ -246,14 +246,14 @@ function BlocoEditor({
           <button
             onClick={onMoverBaixo}
             disabled={!podeDescer}
-            className="flex size-7 items-center justify-center rounded-md transition-opacity disabled:opacity-30 text-mt-apoio"
+            className="flex size-7 items-center justify-center rounded-elemento transition-opacity disabled:opacity-30 text-mt-apoio"
             aria-label="Mover para baixo"
           >
             <ChevronDown className="size-4" />
           </button>
           <button
             onClick={onRemover}
-            className="flex size-7 items-center justify-center rounded-md transition-opacity hover:opacity-70 text-mt-red"
+            className="flex size-7 items-center justify-center rounded-elemento transition-opacity hover:opacity-70 text-mt-red"
             aria-label="Remover bloco"
           >
             <Trash2 className="size-4" />
@@ -288,7 +288,7 @@ function CampoBloco({ bloco, onChange }: { bloco: Bloco; onChange: (b: Bloco) =>
           <select
             value={bloco.nivel}
             onChange={(e) => onChange({ ...bloco, nivel: Number(e.target.value) as 2 | 3 })}
-            className="rounded-lg px-2 py-2 text-sm border border-mt-border text-mt-green-dark"
+            className="rounded-elemento px-2 py-2 text-sm border border-mt-border text-mt-green-dark"
           >
             <option value={2}>H2</option>
             <option value={3}>H3</option>
@@ -318,7 +318,7 @@ function CampoBloco({ bloco, onChange }: { bloco: Bloco; onChange: (b: Bloco) =>
             value={bloco.icone}
             onChange={(e) => onChange({ ...bloco, icone: e.target.value })}
             placeholder="💡"
-            className="w-14 rounded-lg px-2 py-2 text-center text-sm border border-mt-border text-mt-green-dark"
+            className="w-14 rounded-elemento px-2 py-2 text-center text-sm border border-mt-border text-mt-green-dark"
           />
           <TextareaComFormatacao
             value={bloco.texto}
@@ -411,7 +411,7 @@ function ListaDeItens({
           />
           <button
             onClick={() => onChange(itens.filter((_, j) => j !== i))}
-            className="flex size-8 shrink-0 items-center justify-center rounded-md transition-opacity hover:opacity-70 text-mt-red"
+            className="flex size-8 shrink-0 items-center justify-center rounded-elemento transition-opacity hover:opacity-70 text-mt-red"
             aria-label="Remover item"
           >
             <Trash2 className="size-3.5" />
@@ -420,7 +420,7 @@ function ListaDeItens({
       ))}
       <button
         onClick={() => onChange([...itens, ''])}
-        className="flex w-fit items-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-medium transition-opacity hover:opacity-70 border border-mt-border text-mt-green-dark"
+        className="flex w-fit items-center gap-1.5 rounded-elemento px-3 py-1.5 text-xs font-medium transition-opacity hover:opacity-70 border border-mt-border text-mt-green-dark"
       >
         <Plus className="size-3" />
         Item
@@ -464,7 +464,7 @@ function CampoImagem({
       {bloco.url ? (
         <div className="flex flex-col gap-2">
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src={bloco.url} alt="" className="max-h-48 w-full rounded-lg object-cover" />
+          <img src={bloco.url} alt="" className="max-h-48 w-full rounded-elemento object-cover" />
           <button
             onClick={() => onChange({ ...bloco, url: '' })}
             className="flex w-fit items-center gap-1.5 text-xs font-medium transition-opacity hover:opacity-70 text-mt-red"
@@ -554,7 +554,7 @@ function CampoEmbed({
           max={1200}
           value={bloco.altura ?? ALTURA_EMBED_PADRAO}
           onChange={(e) => onChange({ ...bloco, altura: Number(e.target.value) })}
-          className="w-24 rounded-lg px-2 py-1.5 text-sm border border-mt-border text-mt-green-dark"
+          className="w-24 rounded-elemento px-2 py-1.5 text-sm border border-mt-border text-mt-green-dark"
         />
       </div>
 

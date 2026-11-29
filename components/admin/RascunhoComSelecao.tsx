@@ -39,7 +39,7 @@ export function RascunhoComSelecao({ texto, onChangeTexto, onExtrairBloco }: Pro
         onChange={onChangeTexto}
         placeholder="Cole aqui o texto completo da aula…"
         rows={16}
-        className="w-full resize-y rounded-xl px-4 py-3 text-[15px] leading-[1.7] outline-none focus:ring-1 border border-mt-border text-mt-green-dark"
+        className="w-full resize-y rounded-elemento px-4 py-3 text-[15px] leading-[1.7] outline-none focus:ring-1 border border-mt-border text-mt-green-dark"
         acoesExtra={(trecho, removerSelecao) => (
           <>
             {OPCOES.map(({ tipo, label, Icone }) => (
@@ -49,7 +49,7 @@ export function RascunhoComSelecao({ texto, onChangeTexto, onExtrairBloco }: Pro
                   onExtrairBloco(blocoComTexto(tipo, trecho))
                   removerSelecao()
                 }}
-                className="flex items-center gap-1.5 rounded-md px-2.5 py-1.5 text-xs font-medium text-white transition-opacity hover:opacity-70"
+                className="flex items-center gap-1.5 rounded-elemento px-2.5 py-1.5 text-xs font-medium text-white transition-opacity hover:opacity-70"
                 title={label}
               >
                 <Icone className="size-3.5" />

@@ -135,7 +135,7 @@ export default function CalculadoraRotina({ defaultValues, mapas = [], mapaId }:
               value={horasSono}
               onChange={(e) => setHorasSono(parseFloat(e.target.value))}
               style={sliderStyle(horasSono, 4, 12)}
-              className="w-full h-1 rounded-lg appearance-none cursor-pointer"
+              className="w-full h-1 rounded-elemento appearance-none cursor-pointer"
             />
           </div>
 
@@ -153,7 +153,7 @@ export default function CalculadoraRotina({ defaultValues, mapas = [], mapaId }:
               value={horasTrabalho}
               onChange={(e) => setHorasTrabalho(parseFloat(e.target.value))}
               style={sliderStyle(horasTrabalho, 2, 14)}
-              className="w-full h-1 rounded-lg appearance-none cursor-pointer"
+              className="w-full h-1 rounded-elemento appearance-none cursor-pointer"
             />
           </div>
 
@@ -174,7 +174,7 @@ export default function CalculadoraRotina({ defaultValues, mapas = [], mapaId }:
               value={horasBasicas}
               onChange={(e) => setHorasBasicas(parseFloat(e.target.value))}
               style={sliderStyle(horasBasicas, 2, 8)}
-              className="w-full h-1 rounded-lg appearance-none cursor-pointer"
+              className="w-full h-1 rounded-elemento appearance-none cursor-pointer"
             />
           </div>
 
@@ -195,7 +195,7 @@ export default function CalculadoraRotina({ defaultValues, mapas = [], mapaId }:
               value={horasTela}
               onChange={(e) => setHorasTela(parseFloat(e.target.value))}
               style={sliderStyleTela(horasTela)}
-              className="w-full h-1 rounded-lg appearance-none cursor-pointer"
+              className="w-full h-1 rounded-elemento appearance-none cursor-pointer"
             />
           </div>
 
@@ -213,7 +213,7 @@ export default function CalculadoraRotina({ defaultValues, mapas = [], mapaId }:
               value={diasTrabalho}
               onChange={(e) => setDiasTrabalho(parseInt(e.target.value))}
               style={sliderStyle(diasTrabalho, 1, 7)}
-              className="w-full h-1 rounded-lg appearance-none cursor-pointer"
+              className="w-full h-1 rounded-elemento appearance-none cursor-pointer"
             />
           </div>
         </div>

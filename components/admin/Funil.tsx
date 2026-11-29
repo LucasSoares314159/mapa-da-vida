@@ -9,7 +9,7 @@ type Etapa = { rotulo: string; detalhe: string; valor: number; pct: number }
  */
 export function Funil({ etapas }: { etapas: Etapa[] }) {
   return (
-    <div className="overflow-hidden rounded-lg border border-mt-border bg-mt-surface">
+    <div className="overflow-hidden rounded-elemento border border-mt-border bg-mt-surface">
       {etapas.map((e, i) => {
         const anterior = i > 0 ? etapas[i - 1].valor : null
         const queda =

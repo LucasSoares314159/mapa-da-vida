@@ -74,7 +74,7 @@ export const ESPERA_MAXIMA_PLAYER_MS = 15_000
 export const LARGURA_VSL =
   'w-full max-w-[min(400px,calc((100dvh-10.5rem)*9/16))] celular-baixo:max-w-[calc((100dvh-6.5rem)*9/16)]'
 
-const CAIXA_9_16 = `relative mx-auto aspect-[9/16] ${LARGURA_VSL} overflow-hidden rounded-2xl`
+const CAIXA_9_16 = `relative mx-auto aspect-[9/16] ${LARGURA_VSL} overflow-hidden rounded-card`
 
 /** Script do player na VTurb (embed "JavaScript" da aba Embed). */
 export function urlScriptVturb(vsl: ConfigVsl): string {
@@ -315,7 +315,7 @@ function VturbPlayer({ vsl, onPlay, onLiberarCta, onFalharCarga, onRecuperarCarg
 
   return (
     // Sem aspect-ratio proprio: o placeholder do embed ja reserva o 9:16.
-    <div className={`relative mx-auto ${LARGURA_VSL} overflow-hidden rounded-2xl bg-black`}>
+    <div className={`relative mx-auto ${LARGURA_VSL} overflow-hidden rounded-card bg-black`}>
       {/* Bloco 1 do embed, criado no layout effect acima. Vazio no JSX de
           proposito: o React nao reconcilia o que nao renderizou. */}
       <div ref={caixa} />
