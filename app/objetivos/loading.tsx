@@ -11,7 +11,7 @@ function Esqueleto() {
         <Skeleton className="h-[62px] w-full rounded-card" />
         <div className="flex gap-1 rounded-elemento border border-mt-border bg-white p-1">
           {[0, 1, 2].map((i) => (
-            <Skeleton key={i} className="flex-1 h-12 rounded-lg" />
+            <Skeleton key={i} className="flex-1 h-12 rounded-elemento" />
           ))}
         </div>
         {[0, 1, 2].map((i) => (
@@ -27,8 +27,8 @@ function Esqueleto() {
                 </div>
               </div>
               <div className="flex gap-1 shrink-0">
-                <Skeleton className="size-7 rounded-md" />
-                <Skeleton className="size-7 rounded-md" />
+                <Skeleton className="size-7 rounded-elemento" />
+                <Skeleton className="size-7 rounded-elemento" />
               </div>
             </div>
           </div>

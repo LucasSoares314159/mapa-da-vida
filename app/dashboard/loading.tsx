@@ -4,8 +4,8 @@ import { Skeleton } from '@/components/ui/skeleton'
 function Esqueleto() {
   return (
     <div className="mx-auto w-full max-w-2xl px-6 py-8 flex flex-col gap-6">
-      <Skeleton className="h-[88px] w-full rounded-xl" />
-      <Skeleton className="h-14 w-full rounded-xl" />
+      <Skeleton className="h-[88px] w-full rounded-elemento" />
+      <Skeleton className="h-14 w-full rounded-elemento" />
       {[0, 1, 2].map((i) => (
         <div key={i} className="card-mt p-card-lg">
           <div className="flex items-center justify-between">

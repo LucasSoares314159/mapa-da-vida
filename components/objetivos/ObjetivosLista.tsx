@@ -389,7 +389,7 @@ export function ObjetivosLista({ objetivos: objs, percentualLivre, zona, momento
                 }}
                 aria-pressed={ativa}
                 className={cn(
-                  'flex flex-1 flex-col items-center justify-center gap-0.5 rounded-lg px-3 py-2 text-sm font-medium transition-colors',
+                  'flex flex-1 flex-col items-center justify-center gap-0.5 rounded-elemento px-3 py-2 text-sm font-medium transition-colors',
                   ativa
                     ? 'bg-mt-green text-white'
                     : 'bg-transparent text-mt-apoio hover:bg-mt-green/10 hover:text-mt-green-dark'
@@ -514,7 +514,7 @@ function EmptyState({ prazo }: { prazo: PrazoObjetivo }) {
 
   return (
     <div className="flex flex-col items-center gap-2.5 rounded-card border-linha border-mt-border bg-white px-6 py-10 text-center shadow-mt-1">
-      <div className="flex size-10 items-center justify-center rounded-xl bg-gray-200 text-mt-apoio">
+      <div className="flex size-10 items-center justify-center rounded-elemento bg-gray-200 text-mt-apoio">
         <Target size={18} />
       </div>
       <p className="m-0 text-sm font-medium text-mt-apoio">{titulos[prazo]}</p>

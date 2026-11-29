@@ -90,7 +90,7 @@ export function MaterialApoioPagina({
           </div>
         ) : (
           <div
-            className="flex items-center justify-center rounded-xl px-6 py-12 text-center border-linha border-mt-border bg-mt-green-sup"
+            className="flex items-center justify-center rounded-elemento px-6 py-12 text-center border-linha border-mt-border bg-mt-green-sup"
           >
             <span className="text-sm text-mt-apoio">
               Material em breve.

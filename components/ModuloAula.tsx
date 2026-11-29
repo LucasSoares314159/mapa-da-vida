@@ -94,7 +94,7 @@ export function ModuloAula({
         {/* Vídeo */}
         {modulo.videoId ? (
           <div
-            className="w-full overflow-hidden rounded-xl aspect-video bg-mt-black"
+            className="w-full overflow-hidden rounded-elemento aspect-video bg-mt-black"
           >
             <iframe
               src={`https://www.youtube.com/embed/${modulo.videoId}`}
@@ -106,7 +106,7 @@ export function ModuloAula({
           </div>
         ) : (
           <div
-            className="flex w-full items-center justify-center rounded-xl aspect-video bg-mt-green-sup border-linha border-mt-border"
+            className="flex w-full items-center justify-center rounded-elemento aspect-video bg-mt-green-sup border-linha border-mt-border"
           >
             <span className="text-sm text-mt-apoio">
               Vídeo em breve
@@ -118,7 +118,7 @@ export function ModuloAula({
         {blocos.length > 0 && (
           <button
             onClick={() => setLeituraAberta(true)}
-            className="flex items-center justify-center gap-2 rounded-xl px-5 py-4 text-sm font-semibold transition-opacity hover:opacity-90 bg-mt-green-sup border-linha border-mt-border text-mt-green-dark"
+            className="flex items-center justify-center gap-2 rounded-elemento px-5 py-4 text-sm font-semibold transition-opacity hover:opacity-90 bg-mt-green-sup border-linha border-mt-border text-mt-green-dark"
           >
             <BookOpen className="size-4 text-mt-green" />
             Ler conteúdo da aula
@@ -143,7 +143,7 @@ export function ModuloAula({
     >
       <button
         onClick={toggleConcluida}
-        className="flex items-center justify-center gap-2 rounded-lg px-5 py-2.5 text-sm font-semibold transition-opacity hover:opacity-90"
+        className="flex items-center justify-center gap-2 rounded-elemento px-5 py-2.5 text-sm font-semibold transition-opacity hover:opacity-90"
         style={
           concluida
             ? { backgroundColor: '#ffffff', color: '#57AA8F', border: '1px solid #57AA8F' }

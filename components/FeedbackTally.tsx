@@ -17,7 +17,7 @@ export function FeedbackTally() {
   }, [])
 
   return (
-    <div className="rounded-2xl border border-mt-border bg-white overflow-hidden">
+    <div className="rounded-card border border-mt-border bg-white overflow-hidden">
       <iframe
         data-tally-src="https://tally.so/embed/ZjYody?alignLeft=1&hideTitle=1&transparentBackground=1&dynamicHeight=1"
         width="100%"

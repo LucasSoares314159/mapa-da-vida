@@ -142,7 +142,7 @@ export function TextareaComFormatacao({
       {selecao && (
         <div
           ref={barraRef}
-          className="fixed z-50 flex items-center gap-1 rounded-lg p-1 shadow-mt-2"
+          className="fixed z-50 flex items-center gap-1 rounded-elemento p-1 shadow-mt-2"
           style={{ left: selecao.x, top: selecao.y, backgroundColor: '#1a2e29' }}
           onMouseDown={(e) => e.preventDefault()}
         >
@@ -150,7 +150,7 @@ export function TextareaComFormatacao({
             <button
               key={label}
               onClick={() => aplicarFormato(marcador)}
-              className="flex size-8 items-center justify-center rounded-md text-white transition-opacity hover:opacity-70"
+              className="flex size-8 items-center justify-center rounded-elemento text-white transition-opacity hover:opacity-70"
               title={label}
               aria-label={label}
             >
@@ -159,7 +159,7 @@ export function TextareaComFormatacao({
           ))}
           <button
             onClick={aplicarLista}
-            className="flex size-8 items-center justify-center rounded-md text-white transition-opacity hover:opacity-70"
+            className="flex size-8 items-center justify-center rounded-elemento text-white transition-opacity hover:opacity-70"
             title="Lista"
             aria-label="Lista"
           >
@@ -167,7 +167,7 @@ export function TextareaComFormatacao({
           </button>
           <button
             onClick={aplicarLink}
-            className="flex size-8 items-center justify-center rounded-md text-white transition-opacity hover:opacity-70"
+            className="flex size-8 items-center justify-center rounded-elemento text-white transition-opacity hover:opacity-70"
             title="Link"
             aria-label="Link"
           >

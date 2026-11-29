@@ -38,7 +38,7 @@ export function AreaDestaqueOverlay({ nome, status, base }: Props) {
 
         <p className="text-[0.95rem] leading-relaxed text-mt-black">{base.fundamento}</p>
 
-        <p className="rounded-md border-l-2 border-mt-green bg-mt-green/10 px-4 py-3.5 text-sm leading-relaxed text-mt-green-dark">
+        <p className="rounded-elemento border-l-2 border-mt-green bg-mt-green/10 px-4 py-3.5 text-sm leading-relaxed text-mt-green-dark">
           {base.destaque}
         </p>
       </div>
