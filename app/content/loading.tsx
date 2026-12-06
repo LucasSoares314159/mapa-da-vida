@@ -3,7 +3,7 @@ import { Skeleton } from '@/components/ui/skeleton'
 
 function Esqueleto() {
   return (
-    <div className="mx-auto w-full max-w-2xl px-6 py-8 flex flex-col gap-4">
+    <div className="pagina pagina-media flex flex-col gap-4">
       {/* Cabeçalho da trilha */}
       <div className="card-mt flex flex-col gap-3 p-card">
         <div className="flex items-center justify-between">

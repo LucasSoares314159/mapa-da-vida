@@ -33,7 +33,7 @@ export function MaterialApoioPagina({
   const quadroUrl = normalizarUrlEmbed(material.quadroUrl)
 
   return (
-    <div className="mx-auto w-full max-w-5xl px-6 py-8">
+    <div className="pagina pagina-larga">
       <div className="flex flex-col gap-6">
         {/* Cabeçalho com navegação */}
         <div className="flex items-start justify-between gap-4">

@@ -360,7 +360,7 @@ export function ObjetivosLista({ objetivos: objs, percentualLivre, zona, momento
 
   return (
     <div className="min-h-screen py-8">
-      <div className="mx-auto flex w-full max-w-2xl flex-col gap-4 px-4 sm:px-6">
+      <div className="pagina pagina-media flex flex-col gap-4">
         {/* Meta — o título vem do AuthLayout */}
         <p className="text-xs font-medium text-mt-apoio">
           Mapa de {getMesAtual()} · {getZonaLabel(zona)} · {percentualLivre}% livre

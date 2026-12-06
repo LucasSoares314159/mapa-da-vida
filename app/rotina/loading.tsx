@@ -3,7 +3,7 @@ import { Skeleton } from '@/components/ui/skeleton'
 export default function RotinaLoading() {
   return (
     <div className="w-full min-h-screen bg-mt-green-dark">
-      <div className="mx-auto max-w-[560px] px-4 py-8 flex flex-col gap-10">
+      <div className="pagina pagina-estreita flex flex-col gap-10">
         <Skeleton className="h-4 w-24 bg-mt-linha-escura" />
         <div className="flex flex-col gap-4">
           <Skeleton className="h-3 w-40 bg-mt-linha-escura" />

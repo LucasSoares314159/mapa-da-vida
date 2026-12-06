@@ -24,7 +24,7 @@ export default async function ContentPage() {
 
   return (
     <AuthLayout nomeUsuario={nomeUsuario} totalMembros={totalMembros}>
-      <div className="mx-auto w-full max-w-2xl px-6 py-8">
+      <div className="pagina pagina-media">
         <TrilhaConteudo nomeUsuario={nomeUsuario} aulasConcluidas={aulasConcluidas} />
       </div>
     </AuthLayout>

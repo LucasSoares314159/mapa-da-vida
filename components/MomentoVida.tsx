@@ -34,7 +34,7 @@ export function MomentoVida({ momento }: Props) {
 
   return (
     <div className="min-h-screen py-8">
-      <div className="mx-auto w-full max-w-2xl px-4 sm:px-6 flex flex-col gap-6">
+      <div className="pagina pagina-media flex flex-col gap-6">
         {/* Cabeçalho */}
         <div className="flex flex-col gap-2">
           <h1 className="font-heading text-titulo font-medium text-mt-green-dark">

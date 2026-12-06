@@ -4,7 +4,7 @@ import { Skeleton } from '@/components/ui/skeleton'
 export default function ProgressoLoading() {
   return (
     <CascaCarregando titulo="Meus Hábitos">
-      <div className="mx-auto flex w-full max-w-3xl flex-col px-5 pb-16 pt-6 sm:px-8">
+      <div className="pagina pagina-media flex flex-col">
         <Skeleton className="mb-4 h-5 w-16" />
         <Skeleton className="mb-titulo h-8 w-48" />
         <div className="flex flex-col gap-pilha">

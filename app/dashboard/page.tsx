@@ -30,7 +30,7 @@ export default async function DashboardPage() {
 
   return (
     <AuthLayout nomeUsuario={nomeUsuario} totalMembros={totalMembros}>
-      <div className="mx-auto w-full max-w-6xl px-6 py-8">
+      <div className="pagina pagina-larga">
         <h1 className="font-heading text-titulo text-mt-green-dark">Seus mapas</h1>
         <p className="apoio mt-1">Acompanhe a evolução das suas áreas de vida.</p>
 

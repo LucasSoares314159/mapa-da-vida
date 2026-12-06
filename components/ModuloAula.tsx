@@ -57,7 +57,7 @@ export function ModuloAula({
 
   return (
     <div className="flex flex-col">
-    <div className="mx-auto w-full max-w-6xl px-4 py-5 pb-28 sm:px-6 sm:py-8">
+    <div className="pagina pagina-larga pb-28">
       <div className="flex flex-col gap-6 lg:flex-row lg:items-start lg:gap-8">
       <div className="flex flex-1 flex-col gap-4 min-w-0 sm:gap-6">
         {/* Cabeçalho com navegação */}

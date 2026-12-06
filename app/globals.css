@@ -43,7 +43,7 @@
     --espaco-titulo: 40px;
     --gap-pilha: 16px;
     --gap-grade: 28px;
-    --largura-rail: 200px; /* rail de ícones do desktop (com rótulo) */
+    --largura-rail: 96px; /* rail de ícones do desktop: cápsula de 64px + 16px de cada lado */
 
     --background:           145 19% 94%;
     --foreground:           180 11% 5%;
@@ -118,6 +118,27 @@
      troca a linha pelo verde; o anel de foco do teclado vem do outline. */
   .campo-escuro {
     @apply w-full rounded-elemento border-[1.5px] border-mt-linha-escura bg-white/[0.03] px-3.5 py-[13px] text-sm leading-relaxed text-mt-off-white outline-none transition-colors placeholder:text-mt-off-white/45 focus:border-mt-green;
+  }
+
+  /* REGRA DE PÁGINA (telas internas). Todo conteúdo de tela mora num destes
+     contêineres: sempre centralizado (mx-auto), mesma margem lateral e mesmo
+     respiro no topo. A tela escolhe só a largura, nunca margem ou topo soltos.
+       · pagina-estreita (576px)  → formulário de uma coluna (novo hábito, rotina, diagnóstico)
+       · pagina-media    (768px)  → lista, leitura e telas de uso diário (hábitos, objetivos, momento, trilha)
+       · pagina-larga    (1280px) → tela com grade/colunas (dashboard 75/25, módulo, material)
+     O título da tela fica DENTRO do contêiner, alinhado à esquerda do conteúdo.
+     Sobrescrever só o que a tela exige (ex.: pb-28 para barra fixa no fim). */
+  .pagina {
+    @apply mx-auto w-full px-4 pb-16 pt-6 sm:px-6 lg:px-8 lg:pt-8;
+  }
+  .pagina-estreita {
+    @apply max-w-xl;
+  }
+  .pagina-media {
+    @apply max-w-3xl;
+  }
+  .pagina-larga {
+    @apply max-w-7xl;
   }
 
   /* Superfícies. Ver as regras no :root. */

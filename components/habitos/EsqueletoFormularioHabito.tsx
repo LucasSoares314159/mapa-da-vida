@@ -3,7 +3,7 @@ import { Skeleton } from '@/components/ui/skeleton'
 // Carregamento de /habitos/novo e /habitos/[id], no formato do FormularioHabito.
 export function EsqueletoFormularioHabito() {
   return (
-    <div className="mx-auto flex w-full max-w-xl flex-col px-5 pb-16 pt-8 sm:px-8">
+    <div className="pagina pagina-estreita flex flex-col">
       <Skeleton className="mb-titulo h-8 w-44" />
       <div className="mb-10 flex justify-center">
         <Skeleton className="size-[140px] rounded-full" />

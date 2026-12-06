@@ -118,7 +118,7 @@ export function FormularioHabito({ habito, statusPorArea }: Props) {
   }
 
   return (
-    <div className="mx-auto flex w-full max-w-xl flex-col px-5 pb-16 pt-8 sm:px-8">
+    <div className="pagina pagina-estreita flex flex-col">
       <h1 className="mb-titulo font-heading text-titulo font-medium text-mt-green-dark">
         {editando ? 'Editar hábito' : 'Novo hábito'}
       </h1>

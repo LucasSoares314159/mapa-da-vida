@@ -4,7 +4,7 @@ import { Skeleton } from '@/components/ui/skeleton'
 function Esqueleto() {
   return (
     <div className="py-8">
-      <div className="mx-auto w-full max-w-2xl px-4 sm:px-6 flex flex-col gap-4">
+      <div className="pagina pagina-media flex flex-col gap-4">
         <Skeleton className="h-7 w-44" />
         <Skeleton className="h-3 w-56 -mt-2" />
         {/* Faixa do Momento de Vida — sem este placeholder a tela saltava na hidratação */}

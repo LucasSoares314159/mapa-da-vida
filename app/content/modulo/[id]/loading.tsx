@@ -4,7 +4,7 @@ import { Skeleton } from '@/components/ui/skeleton'
 function Esqueleto() {
   return (
     <div className="flex flex-col">
-      <div className="mx-auto w-full max-w-6xl px-6 py-8 pb-28">
+      <div className="pagina pagina-larga pb-28">
         <div className="flex flex-col gap-8 lg:flex-row lg:items-start">
           {/* Conteúdo principal */}
           <div className="flex flex-1 flex-col gap-6 min-w-0">
