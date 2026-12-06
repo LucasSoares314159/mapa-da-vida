@@ -513,7 +513,7 @@ function EmptyState({ prazo }: { prazo: PrazoObjetivo }) {
   }
 
   return (
-    <div className="flex flex-col items-center gap-2.5 rounded-card border-linha border-mt-border bg-white px-6 py-10 text-center shadow-mt-1">
+    <div className="flex flex-col items-center gap-2.5 rounded-card bg-white px-6 py-10 text-center shadow-mt-1">
       <div className="flex size-10 items-center justify-center rounded-elemento bg-mt-off-white text-mt-apoio">
         <Target size={18} />
       </div>
