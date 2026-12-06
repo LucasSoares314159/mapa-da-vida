@@ -43,7 +43,7 @@
     --espaco-titulo: 40px;
     --gap-pilha: 16px;
     --gap-grade: 28px;
-    --largura-rail: 72px; /* rail de ícones do desktop */
+    --largura-rail: 200px; /* rail de ícones do desktop (com rótulo) */
 
     --background:           145 19% 94%;
     --foreground:           180 11% 5%;

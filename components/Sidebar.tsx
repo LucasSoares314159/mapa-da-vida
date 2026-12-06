@@ -11,7 +11,7 @@ type Props = {
   onClose?: () => void
   totalMembros?: number | null
   nomeUsuario: string
-  /** Abre o MenuConta (avatar no rodapé do rail). */
+  /** Abre o MenuConta (item "Conta" no rodapé do rail). */
   onAbrirConta?: () => void
 }
 
@@ -27,54 +27,43 @@ const ITENS_NAV = [
   { href: '/dashboard', label: 'Meus Mapas',      icone: Map },
 ] as const
 
-// Rótulo que aparece à direita do ícone no hover/foco (a "segunda camada" do
-// menu, como na referência). Sem isso o rail só de ícone não se explica.
-function Dica({ texto }: { texto: string }) {
-  return (
-    <span className="pointer-events-none absolute left-full z-50 ml-3 whitespace-nowrap rounded-full bg-mt-green-dark px-3 py-1 text-xs font-medium text-white opacity-0 transition-opacity duration-150 group-hover:opacity-100 group-focus-visible:opacity-100">
-      {texto}
-    </span>
-  )
-}
-
 function BotaoSair() {
   const { pending } = useFormStatus()
   return (
     <button
       type="submit"
       disabled={pending}
-      aria-label="Sair"
-      className="group relative flex size-11 items-center justify-center rounded-full text-mt-apoio transition-colors duration-200 hover:bg-mt-off-white hover:text-mt-green-dark disabled:opacity-60"
+      className="flex w-full items-center gap-2.5 rounded-full px-3 py-2.5 text-sm text-mt-apoio transition-colors duration-200 hover:bg-mt-green-sup hover:text-mt-green-dark disabled:opacity-60"
     >
       <LogOut className="size-5 shrink-0" aria-hidden />
-      <Dica texto={pending ? 'Saindo…' : 'Sair'} />
+      {pending ? 'Saindo…' : 'Sair'}
     </button>
   )
 }
 
-// Rail de ícones (desktop): logo no topo, cápsula de navegação no meio e, no
-// rodapé, avatar (abre o MenuConta), contagem de membros e sair. Só ícone; o
-// rótulo aparece no hover/foco via tooltip, e como aria-label sempre.
+// Rail de ícones (desktop), mais largo para caber o rótulo ao lado do ícone:
+// logo no topo, cápsula de navegação no meio e, no rodapé, conta (avatar),
+// contagem de membros e sair. O item ativo fica em verde-suave.
 export function Sidebar({ onClose, totalMembros, nomeUsuario, onAbrirConta }: Props) {
   const pathname = usePathname()
   const inicial = nomeUsuario.trim().charAt(0).toUpperCase()
 
   return (
-    <aside className="flex h-full w-rail flex-col items-center gap-3 px-2 py-4">
-      {/* Logo — alinhado ao rail; a palavra-marca vive no tooltip. */}
-      <Link
-        href="/dashboard"
-        aria-label="Trilha — início"
-        className="group relative flex size-10 items-center justify-center rounded-elemento bg-mt-green text-white transition-opacity hover:opacity-90"
-      >
-        <Map className="size-5" aria-hidden />
-        <Dica texto="Trilha" />
+    <aside className="flex h-full w-rail flex-col gap-3 p-4">
+      {/* Logo */}
+      <Link href="/dashboard" className="flex items-center gap-2.5 px-2 py-1.5">
+        <span className="flex size-7 items-center justify-center rounded-elemento bg-mt-green">
+          <Map className="size-4 text-white" aria-hidden />
+        </span>
+        <span className="font-heading text-[17px] font-bold lowercase tracking-[-0.02em] text-mt-green-dark">
+          Trilha
+        </span>
       </Link>
 
       {/* Cápsula 1 — navegação principal */}
       <nav
         aria-label="Menu principal"
-        className="flex flex-1 flex-col items-center gap-1 rounded-full bg-white py-3 shadow-mt-1"
+        className="flex flex-1 flex-col gap-1 overflow-y-auto rounded-card bg-white p-2 shadow-mt-1"
       >
         {ITENS_NAV.map(({ href, label, icone: Icone }) => {
           const ativo = pathname === href
@@ -84,16 +73,16 @@ export function Sidebar({ onClose, totalMembros, nomeUsuario, onAbrirConta }: Pr
               key={href}
               href={href}
               onClick={onClose}
-              aria-label={label}
+              aria-current={ativo ? 'page' : undefined}
               className={cn(
-                'group relative flex size-11 items-center justify-center rounded-full transition-colors duration-200',
+                'flex items-center gap-2.5 rounded-full px-3 py-2.5 text-sm font-medium transition-colors duration-200',
                 ativo
-                  ? 'bg-mt-green-dark text-white'
+                  ? 'bg-mt-green-sup text-mt-green-dark'
                   : 'text-mt-apoio hover:bg-mt-green-sup hover:text-mt-green-dark'
               )}
             >
-              <Icone className="size-5" strokeWidth={1.9} aria-hidden />
-              <Dica texto={label} />
+              <Icone className="size-5 shrink-0" strokeWidth={1.9} aria-hidden />
+              {label}
             </Link>
           )
         })}
@@ -101,34 +90,32 @@ export function Sidebar({ onClose, totalMembros, nomeUsuario, onAbrirConta }: Pr
         <Link
           href="/mapa/preparacao"
           onClick={onClose}
-          aria-label="Novo mapa"
-          className="group relative mt-2 flex size-11 items-center justify-center rounded-full bg-mt-green text-white transition-opacity duration-200 hover:opacity-90"
+          className="mt-2 flex min-h-11 items-center justify-center gap-2 rounded-full bg-mt-green px-3 py-2.5 text-sm font-medium text-white transition-opacity duration-200 hover:opacity-90"
         >
           <Plus className="size-5" strokeWidth={2} aria-hidden />
-          <Dica texto="Novo mapa" />
+          Novo mapa
         </Link>
       </nav>
 
       {/* Cápsula 2 — conta, contagem de membros e sair */}
-      <div className="flex flex-col items-center gap-1 rounded-full bg-white py-2 shadow-mt-1">
+      <div className="flex flex-col gap-1 rounded-card bg-white p-2 shadow-mt-1">
         <button
           type="button"
           onClick={onAbrirConta}
-          aria-label="Conta"
-          className="group relative flex size-11 items-center justify-center rounded-full focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-mt-green-dark"
+          className="flex items-center gap-2.5 rounded-full px-3 py-2.5 text-sm font-medium text-mt-green-dark transition-colors duration-200 hover:bg-mt-green-sup"
         >
           <span className="flex size-8 items-center justify-center rounded-full bg-mt-green-sup font-heading text-sm font-bold text-mt-green-dark">
             {inicial}
           </span>
-          <Dica texto="Conta" />
+          Conta
         </button>
 
         {typeof totalMembros === 'number' && (
           <div
-            className="flex items-center gap-1 text-[11px] font-medium text-mt-apoio"
+            className="flex items-center gap-2 px-3 py-1 text-xs text-mt-apoio"
             title={`${totalMembros.toLocaleString('pt-BR')} ${totalMembros === 1 ? 'membro' : 'membros'}`}
           >
-            <Users className="size-3 shrink-0" aria-hidden />
+            <Users className="size-3.5 shrink-0" aria-hidden />
             {totalMembros.toLocaleString('pt-BR')}
           </div>
         )}
