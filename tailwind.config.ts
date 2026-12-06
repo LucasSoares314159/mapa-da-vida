@@ -57,6 +57,8 @@ const config: Config = {
         titulo:    'var(--espaco-titulo)',
         pilha:     'var(--gap-pilha)',
         grade:     'var(--gap-grade)',
+        casca:     'var(--margem-casca)',
+        rail:      'var(--largura-rail)',
       },
       borderWidth: {
         // A hairline da LP (--linha). Contorno e divisória são sempre ela.
@@ -128,6 +130,7 @@ const config: Config = {
         elemento: 'var(--raio-sm)',
         card:     'var(--raio-card)',
         painel:   'var(--raio-painel)',
+        casca:    'var(--raio-casca)',
         badge:    '20px',
       },
       animation: {
