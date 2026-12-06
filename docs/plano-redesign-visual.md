@@ -1,7 +1,10 @@
 # Plano — Upgrade visual da TRILHA (referência "Monetra")
 
-Status: **revisado com a referência vista** (v2), decisões D1/D4/D5 fechadas.
-Nada de código foi tocado. Aguardando D2/D3 (se quiser mudar o recomendado) e o "pode executar".
+Status: **em execução** (branch `style/redesign-visual`, empilhada sobre o PR #25).
+Fases concluídas: 1 (tokens), 2 (layout: moldura + rail + título na página),
+3 parcial (dashboard 75/25 + sweep de borda D4), 4 (leitores). Faltam:
+metric cards por tela e alargar/arejar hábitos, objetivos, momento, rotina e
+conteúdo (follow-up), e confirmações D2/D3.
 
 ## 1. Contexto
 
@@ -177,8 +180,9 @@ Hoje há **47** usos de `border-*-linha`, **148** de `rounded-card/painel/elemen
 5. **Verificação** — `npm run lint`, `npm run build`, greps do skill de drift
    (atualizado), screenshots lado a lado com a referência, PR para `main`.
 
-Regras: branch dedicada a partir de `main` (hoje o repo está em
-`style/design-drift`; **não misturar**) + PR; commits `style:`/`refactor:`;
+Regras: branch dedicada (feita `style/redesign-visual`, a partir de
+`style/design-drift` porque o clean-up do PR #25 — `lib/cores-status.ts` e a
+normalização de tokens — é pré-requisito) + PR; commits `style:`/`refactor:`;
 nada em Supabase, LP ou checkout; sem biblioteca nova; interface e comentários
 em pt-BR.
 
