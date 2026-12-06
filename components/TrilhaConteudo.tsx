@@ -182,6 +182,7 @@ function CabecalhoSecao({
       <div className="flex min-w-0 flex-wrap items-center gap-x-3 gap-y-1">
         <button
           onClick={onAlternar}
+          aria-expanded={aberto}
           className="-m-1 flex items-center rounded-full p-1 text-mt-apoio hover:text-mt-green-dark"
           aria-label={rotuloAria}
         >
@@ -193,9 +194,10 @@ function CabecalhoSecao({
 
       <button
         onClick={onAlternar}
+        aria-expanded={aberto}
         className="shrink-0 text-xs font-medium text-mt-green-dark underline decoration-mt-green underline-offset-4 hover:decoration-2"
       >
-        {aberto ? 'Ocultar todas as seções' : 'Mostrar todas as seções'}
+        {aberto ? 'Ocultar seção' : 'Mostrar seção'}
       </button>
     </div>
   )

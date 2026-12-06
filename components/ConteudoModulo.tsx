@@ -109,15 +109,13 @@ function Checklist({ itens }: { itens: string[] }) {
           <li key={i}>
             <button
               onClick={() => alternar(i)}
-              className="flex w-full items-start gap-2.5 text-left"
+              aria-pressed={marcado}
+              className="flex w-full items-start gap-2.5 rounded-elemento text-left focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-offset-2 focus-visible:outline-mt-green-dark"
             >
               <span
-                className="mt-1 flex size-4 shrink-0 items-center justify-center rounded-[4px] transition-colors"
-                style={
-                  marcado
-                    ? { backgroundColor: '#57AA8F', border: 'none' }
-                    : { border: '1.5px solid #c8d8d2' }
-                }
+                className={`mt-1 flex size-4 shrink-0 items-center justify-center rounded-[4px] transition-colors ${
+                  marcado ? 'bg-mt-green' : 'border-[1.5px] border-mt-border'
+                }`}
               >
                 {marcado && <Check className="size-2.5 text-white" strokeWidth={3} />}
               </span>

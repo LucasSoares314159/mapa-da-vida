@@ -31,7 +31,7 @@ function LogoutButton() {
     <button
       type="submit"
       disabled={pending}
-      className="flex w-full items-center gap-2.5 rounded-full px-3 py-2.5 text-sm text-mt-apoio transition-colors duration-200 hover:bg-mt-off-white hover:text-mt-green-dark disabled:opacity-60"
+      className="flex w-full items-center gap-2.5 rounded-full px-3 py-2.5 text-sm text-mt-apoio transition-colors duration-200 hover:bg-mt-off-white hover:text-mt-green-dark focus-visible:outline focus-visible:outline-[3px] focus-visible:-outline-offset-[3px] focus-visible:outline-mt-green-dark disabled:opacity-60"
     >
       <LogOut className="size-4 shrink-0" />
       {pending ? 'Saindo…' : 'Sair'}
@@ -63,7 +63,7 @@ export function Sidebar({ onClose, totalMembros }: Props) {
               href={href}
               onClick={onClose}
               className={cn(
-                'flex items-center gap-2.5 rounded-full px-3 py-2.5 text-sm font-medium transition-colors duration-200',
+                'flex items-center gap-2.5 rounded-full px-3 py-2.5 text-sm font-medium transition-colors duration-200 focus-visible:outline focus-visible:outline-[3px] focus-visible:-outline-offset-[3px] focus-visible:outline-mt-green-dark',
                 ativo
                   ? 'bg-mt-green-sup text-mt-green-dark'
                   : 'text-mt-apoio hover:bg-mt-off-white hover:text-mt-green-dark'
@@ -78,7 +78,7 @@ export function Sidebar({ onClose, totalMembros }: Props) {
         <Link
           href="/mapa/preparacao"
           onClick={onClose}
-          className="mt-2 flex min-h-11 items-center justify-center gap-2 rounded-full bg-mt-green px-3 py-2.5 text-sm font-medium text-white transition-opacity duration-200 hover:opacity-90"
+          className="mt-2 flex min-h-11 items-center justify-center gap-2 rounded-full bg-mt-green px-3 py-2.5 text-sm font-medium text-white transition-opacity duration-200 hover:opacity-90 focus-visible:outline focus-visible:outline-[3px] focus-visible:-outline-offset-[3px] focus-visible:outline-mt-green-dark"
         >
           + Novo mapa
         </Link>
