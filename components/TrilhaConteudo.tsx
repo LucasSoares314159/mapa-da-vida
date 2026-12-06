@@ -2,8 +2,9 @@
 
 import { useState } from 'react'
 import Link from 'next/link'
-import { ChevronUp, ChevronDown, Check } from 'lucide-react'
+import { ChevronUp, ChevronDown } from 'lucide-react'
 import { marcarAula } from '@/app/actions/progresso'
+import { IndicadorConcluido } from '@/components/ui/indicador-concluido'
 import { MATERIAIS } from '@/lib/materiais'
 import { duracaoTotalTrilha, MODULOS } from '@/lib/modulos'
 
@@ -100,12 +101,10 @@ export function TrilhaConteudo({ nomeUsuario, aulasConcluidas, destaque }: Props
                     {/* Checkbox / bolinha */}
                     <button
                       onClick={() => toggleAula(index)}
-                      className={`flex size-5 shrink-0 items-center justify-center rounded-full transition-colors ${
-                        concluida ? 'bg-mt-green' : 'border-[1.5px] border-mt-border hover:border-mt-green'
-                      }`}
+                      className="flex shrink-0 rounded-full focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-offset-2 focus-visible:outline-mt-green-dark"
                       aria-label={concluida ? 'Marcar como não concluída' : 'Marcar como concluída'}
                     >
-                      {concluida && <Check className="size-3 text-white" strokeWidth={3} />}
+                      <IndicadorConcluido feito={concluida} comHover />
                     </button>
 
                     {/* Título */}
