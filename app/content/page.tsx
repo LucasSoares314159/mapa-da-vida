@@ -23,7 +23,7 @@ export default async function ContentPage() {
   const aulasConcluidas = linhasParaIndices(progresso ?? [])
 
   return (
-    <AuthLayout titulo="Conteúdo" nomeUsuario={nomeUsuario} totalMembros={totalMembros}>
+    <AuthLayout nomeUsuario={nomeUsuario} totalMembros={totalMembros}>
       <div className="mx-auto w-full max-w-2xl px-6 py-8">
         <TrilhaConteudo nomeUsuario={nomeUsuario} aulasConcluidas={aulasConcluidas} />
       </div>

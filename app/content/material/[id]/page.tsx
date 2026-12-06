@@ -28,7 +28,7 @@ export default async function MaterialPage({ params }: { params: { id: string } 
   const proximo = MATERIAIS[index + 1] ?? null
 
   return (
-    <AuthLayout titulo={material.titulo} nomeUsuario={nomeUsuario} totalMembros={totalMembros}>
+    <AuthLayout nomeUsuario={nomeUsuario} totalMembros={totalMembros}>
       <MaterialApoioPagina
         material={material}
         index={index + 1}

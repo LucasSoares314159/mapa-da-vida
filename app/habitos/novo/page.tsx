@@ -27,7 +27,7 @@ export default async function NovoHabitoPage() {
   ])
 
   return (
-    <AuthLayout titulo="Meus Hábitos" nomeUsuario={profile?.nome ?? user.email ?? ''} totalMembros={totalMembros}>
+    <AuthLayout nomeUsuario={profile?.nome ?? user.email ?? ''} totalMembros={totalMembros}>
       {podeCriarHabito(count ?? 0) ? (
         <FormularioHabito statusPorArea={statusPorArea} />
       ) : (

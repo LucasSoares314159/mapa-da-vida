@@ -5,7 +5,7 @@ import { Mail, Map, Menu, MessageCircle, Youtube } from 'lucide-react'
 
 type Props = {
   nomeUsuario: string
-  /** Celular: o ≡ e o avatar abrem o menu "Mais". No computador nenhum dos dois aparece como botão. */
+  /** Celular: o ≡ e o avatar abrem o menu "Mais". No computador o avatar fica no rodapé do rail. */
   onMenuClick?: () => void
 }
 
@@ -14,14 +14,14 @@ export function Header({ nomeUsuario, onMenuClick }: Props) {
 
   return (
     <header className="flex min-h-14 shrink-0 items-center justify-between gap-3 px-4 pt-[env(safe-area-inset-top)] sm:px-5">
-      {/* Logo à esquerda; no celular o ≡ fica antes, como gesto de abrir o menu. */}
-      <div className="flex min-w-0 items-center gap-1">
+      {/* Mobile: ≡ + logo. No desktop o logo vive no topo do rail. */}
+      <div className="flex min-w-0 items-center gap-1 lg:hidden">
         {onMenuClick && (
           <button
             type="button"
             onClick={onMenuClick}
             aria-label="Abrir menu"
-            className="-ml-2.5 flex size-11 shrink-0 items-center justify-center rounded-full text-mt-green-dark transition-colors hover:bg-mt-off-white focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-mt-green-dark lg:hidden"
+            className="-ml-2.5 flex size-11 shrink-0 items-center justify-center rounded-full text-mt-green-dark transition-colors hover:bg-mt-off-white focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-mt-green-dark"
           >
             <Menu className="size-5" aria-hidden />
           </button>
@@ -75,7 +75,7 @@ export function Header({ nomeUsuario, onMenuClick }: Props) {
           <span className="hidden sm:inline">Grupo do WhatsApp</span>
         </Link>
 
-        {/* No celular o avatar abre o menu "Mais"; no computador é só visual. */}
+        {/* No celular o avatar abre o menu "Mais"; no desktop o avatar está no rail. */}
         <button
           type="button"
           onClick={onMenuClick}
@@ -86,12 +86,6 @@ export function Header({ nomeUsuario, onMenuClick }: Props) {
             {inicial}
           </span>
         </button>
-        <div
-          aria-hidden
-          className="hidden size-8 items-center justify-center rounded-full bg-mt-green-sup font-heading text-sm font-bold text-mt-green-dark lg:flex"
-        >
-          {inicial}
-        </div>
       </div>
     </header>
   )

@@ -34,7 +34,6 @@
     --raio-sm: 16px;
     --raio-card: 24px;
     --raio-painel: 32px;
-    --raio-casca: 36px;  /* moldura flutuante, só lg+ (D1) */
     --sombra-1: 0 12px 24px -18px rgba(42, 63, 69, .22);
     --sombra-2: 0 16px 32px -18px rgba(42, 63, 69, .3);
     --sombra-3: 0 26px 52px -28px rgba(42, 63, 69, .4), 0 8px 18px -12px rgba(42, 63, 69, .18);
@@ -44,7 +43,6 @@
     --espaco-titulo: 40px;
     --gap-pilha: 16px;
     --gap-grade: 28px;
-    --margem-casca: 24px; /* folga externa da moldura, só lg+ (D1) */
     --largura-rail: 72px; /* rail de ícones do desktop */
 
     --background:           145 19% 94%;
