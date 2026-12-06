@@ -3,37 +3,12 @@
 import { useEffect, useState } from 'react'
 import Link from 'next/link'
 import { usePathname } from 'next/navigation'
-import { BarChart3, BookOpen, CircleCheck, Map, Target, type LucideIcon } from 'lucide-react'
 import { cn } from '@/lib/utils'
+import { ABAS } from '@/lib/navegacao'
 
 // Menu inferior do celular (no computador, a Sidebar). Fica no fluxo do layout,
 // como último filho do flex-col, e não em `fixed`: assim nunca cobre o fim da
 // página e nenhuma tela precisa reservar padding para ele.
-
-type Aba = {
-  href: string
-  label: string
-  icone: LucideIcon
-  ativa: (pathname: string) => boolean
-}
-
-const ABAS: Aba[] = [
-  {
-    href: '/habitos',
-    label: 'Hábitos',
-    icone: CircleCheck,
-    ativa: (p) => p.startsWith('/habitos') && !p.startsWith('/habitos/progresso'),
-  },
-  { href: '/habitos/progresso', label: 'Consistência', icone: BarChart3, ativa: (p) => p.startsWith('/habitos/progresso') },
-  { href: '/content', label: 'Trilha', icone: BookOpen, ativa: (p) => p.startsWith('/content') },
-  { href: '/objetivos', label: 'Objetivos', icone: Target, ativa: (p) => p.startsWith('/objetivos') },
-  {
-    href: '/dashboard',
-    label: 'Mapa',
-    icone: Map,
-    ativa: (p) => p.startsWith('/dashboard') || p.startsWith('/mapa') || p.startsWith('/diagnostico'),
-  },
-]
 
 export function NavInferior() {
   const pathname = usePathname()

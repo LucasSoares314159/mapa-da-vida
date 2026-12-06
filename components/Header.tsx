@@ -1,19 +1,27 @@
 'use client'
 
 import Link from 'next/link'
-import { Mail, Map, Menu, MessageCircle, Youtube } from 'lucide-react'
+import { usePathname } from 'next/navigation'
+import { Mail, Map, Menu, MessageCircle, Users, Youtube } from 'lucide-react'
+import { Dica } from '@/components/Dica'
+import { ABAS } from '@/lib/navegacao'
+import { cn } from '@/lib/utils'
 
 type Props = {
   nomeUsuario: string
+  /** Total de membros: aparece na cápsula de ações do topo (computador). */
+  totalMembros?: number | null
   /** Celular: o ≡ e o avatar abrem o menu "Mais". No computador o avatar fica no rodapé do rail. */
   onMenuClick?: () => void
 }
 
-export function Header({ nomeUsuario, onMenuClick }: Props) {
+export function Header({ nomeUsuario, totalMembros, onMenuClick }: Props) {
   const inicial = nomeUsuario.trim().charAt(0).toUpperCase()
+  const pathname = usePathname()
 
   return (
-    <header className="flex min-h-14 shrink-0 items-center justify-between gap-3 px-4 pt-[env(safe-area-inset-top)] sm:px-5">
+    <>
+    <header className="flex min-h-14 lg:hidden shrink-0 items-center justify-between gap-3 px-4 pt-[env(safe-area-inset-top)] sm:px-5">
       {/* Mobile: ≡ + logo. No desktop o logo vive no topo do rail. */}
       <div className="flex min-w-0 items-center gap-1 lg:hidden">
         {onMenuClick && (
@@ -86,6 +94,99 @@ export function Header({ nomeUsuario, onMenuClick }: Props) {
             {inicial}
           </span>
         </button>
+      </div>
+    </header>
+
+    <BarraTopo pathname={pathname} totalMembros={totalMembros} />
+    </>
+  )
+}
+
+// Barra de topo do computador, como na referência: logo em pílula à esquerda
+// (alinhado ao rail), abas em pílula no centro (os 5 pontos principais) e as
+// ações externas numa cápsula à direita. A conta fica no rodapé do rail.
+const ICONE_LINK =
+  'flex size-10 items-center justify-center rounded-full text-mt-apoio transition-colors hover:bg-mt-green-sup hover:text-mt-green-dark focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-mt-green-dark'
+
+function BarraTopo({ pathname, totalMembros }: { pathname: string; totalMembros?: number | null }) {
+  return (
+    <header className="hidden shrink-0 grid-cols-[1fr_auto_1fr] items-center gap-4 px-4 pb-4 pt-4 lg:grid">
+      <Link
+        href="/dashboard"
+        className="flex items-center gap-2.5 justify-self-start rounded-full bg-white py-2 pl-2.5 pr-5 shadow-mt-1 focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-mt-green-dark"
+      >
+        <span className="flex size-9 items-center justify-center rounded-full bg-mt-green">
+          <Map className="size-[18px] text-white" aria-hidden />
+        </span>
+        <span className="font-heading text-[17px] font-bold lowercase tracking-[-0.02em] text-mt-green-dark">Trilha</span>
+      </Link>
+
+      <nav aria-label="Seções principais" className="flex items-center gap-1 rounded-full bg-white p-1.5 shadow-mt-1">
+        {ABAS.map(({ href, label, ativa }) => {
+          const atual = ativa(pathname)
+          return (
+            <Link
+              key={href}
+              href={href}
+              aria-current={atual ? 'page' : undefined}
+              className={cn(
+                'rounded-full px-5 py-2.5 text-sm font-medium transition-colors duration-200 focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-mt-green-dark',
+                atual ? 'bg-mt-green-dark text-white' : 'text-mt-apoio hover:bg-mt-green-sup hover:text-mt-green-dark'
+              )}
+            >
+              {label}
+            </Link>
+          )
+        })}
+      </nav>
+
+      <div className="flex items-center gap-1 justify-self-end rounded-full bg-white p-1.5 shadow-mt-1">
+        {typeof totalMembros === 'number' && (
+          <div className="group relative">
+            <div
+              tabIndex={0}
+              aria-label={`${totalMembros.toLocaleString('pt-BR')} ${totalMembros === 1 ? 'membro' : 'membros'} na comunidade`}
+              className="flex h-10 items-center gap-1.5 rounded-full px-3 text-sm font-medium text-mt-apoio focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-mt-green-dark"
+            >
+              <Users className="size-5" strokeWidth={1.9} aria-hidden />
+              {totalMembros.toLocaleString('pt-BR')}
+            </div>
+            <Dica posicao="abaixo">{`${totalMembros.toLocaleString('pt-BR')} ${totalMembros === 1 ? 'membro' : 'membros'} na comunidade`}</Dica>
+          </div>
+        )}
+
+        <div className="group relative">
+          <Link href="https://www.youtube.com/@mindtrail_co" target="_blank" rel="noopener noreferrer" aria-label="Abrir o canal no YouTube" className={ICONE_LINK}>
+            <Youtube className="size-5" strokeWidth={1.9} aria-hidden />
+          </Link>
+          <Dica posicao="abaixo">Ver o canal no YouTube</Dica>
+        </div>
+
+        <div className="group relative">
+          <Link
+            href="https://themindtrail.substack.com/subscribe?utm_source=mapa-da-vida&utm_medium=header&utm_campaign=header-fixo"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="Assinar a newsletter"
+            className={ICONE_LINK}
+          >
+            <Mail className="size-5" strokeWidth={1.9} aria-hidden />
+          </Link>
+          <Dica posicao="abaixo">Assinar a newsletter</Dica>
+        </div>
+
+        <div className="group relative">
+          <Link
+            href="https://chat.whatsapp.com/BmXD97eGDEYEgRMXI0fN7R"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="Entrar no grupo do WhatsApp"
+            className="flex size-10 items-center justify-center rounded-full bg-[#25D366] text-white transition-opacity hover:opacity-90 focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-mt-green-dark"
+          >
+            <MessageCircle className="size-5" strokeWidth={1.9} aria-hidden />
+          </Link>
+          <Dica posicao="abaixo-fim">Entrar no grupo do WhatsApp</Dica>
+        </div>
       </div>
     </header>
   )
