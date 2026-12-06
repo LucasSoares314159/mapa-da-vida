@@ -112,9 +112,12 @@
   }
 
   /* Campo de formulário sobre o verde escuro (Mapa conversacional). O foco
-     troca a linha pelo verde; o anel de foco do teclado vem do outline. */
+     troca a linha pelo verde; o teclado ganha um anel de foco visível — outline
+     de 3px em mt-green, que dá ~4:1 sobre o verde escuro (passa no 1.4.11). Sem
+     ele o único sinal de foco era a cor da borda, invisível a quem navega por
+     teclado (WCAG 2.4.7). */
   .campo-escuro {
-    @apply w-full rounded-elemento border-[1.5px] border-mt-linha-escura bg-white/[0.03] px-3.5 py-[13px] text-sm leading-relaxed text-mt-off-white outline-none transition-colors placeholder:text-mt-off-white/45 focus:border-mt-green;
+    @apply w-full rounded-elemento border-[1.5px] border-mt-linha-escura bg-white/[0.03] px-3.5 py-[13px] text-sm leading-relaxed text-mt-off-white transition-colors placeholder:text-mt-off-white/45 focus:border-mt-green focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-offset-2 focus-visible:outline-mt-green;
   }
 
   /* Superfícies. Ver as regras no :root. */

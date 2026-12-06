@@ -143,12 +143,11 @@ export function ModuloAula({
     >
       <button
         onClick={toggleConcluida}
-        className="flex items-center justify-center gap-2 rounded-lg px-5 py-2.5 text-sm font-semibold transition-opacity hover:opacity-90"
-        style={
+        className={`flex items-center justify-center gap-2 rounded-lg px-5 py-2.5 text-sm font-semibold transition-[background-color,color,border-color,opacity] hover:opacity-90 focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-offset-[3px] focus-visible:outline-mt-green-dark ${
           concluida
-            ? { backgroundColor: '#ffffff', color: '#57AA8F', border: '1px solid #57AA8F' }
-            : { backgroundColor: '#57AA8F', color: '#ffffff' }
-        }
+            ? 'border border-mt-green bg-white text-mt-green'
+            : 'bg-mt-green text-white'
+        }`}
         aria-label={concluida ? 'Desmarcar aula como concluída' : 'Marcar aula como concluída'}
       >
         {concluida ? (
