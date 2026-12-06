@@ -1,8 +1,8 @@
 'use client'
 
 import { useState } from 'react'
-import { Check } from 'lucide-react'
 import { ALTURA_EMBED_PADRAO, normalizarUrlEmbed, type Bloco } from '@/lib/conteudo-modulos'
+import { IndicadorConcluido } from '@/components/ui/indicador-concluido'
 import { renderizarTextoFormatado } from '@/lib/texto-formatado'
 
 const CORES_DESTAQUE: Record<string, { bg: string; texto: string }> = {
@@ -112,13 +112,7 @@ function Checklist({ itens }: { itens: string[] }) {
               aria-pressed={marcado}
               className="flex w-full items-start gap-2.5 rounded-elemento text-left focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-offset-2 focus-visible:outline-mt-green-dark"
             >
-              <span
-                className={`mt-1 flex size-4 shrink-0 items-center justify-center rounded-[4px] transition-colors ${
-                  marcado ? 'bg-mt-green' : 'border-[1.5px] border-mt-border'
-                }`}
-              >
-                {marcado && <Check className="size-2.5 text-white" strokeWidth={3} />}
-              </span>
+              <IndicadorConcluido feito={marcado} forma="quadrado" className="mt-1" />
               <span
                 className={`text-[16px] leading-[1.6] ${marcado ? 'text-mt-apoio line-through' : 'text-mt-black'}`}
               >
