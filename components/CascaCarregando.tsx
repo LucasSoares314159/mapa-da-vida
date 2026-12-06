@@ -17,22 +17,30 @@ type Props = {
 // (o NavInferior lê o pathname novo) e só o miolo espera o servidor.
 export function CascaCarregando({ titulo, children }: Props) {
   return (
-    <div className="flex h-dvh overflow-hidden">
-      <div className="hidden h-dvh lg:flex">
-        <Sidebar />
-      </div>
+    <div className="flex h-dvh lg:bg-muted lg:p-casca">
+      <div className="flex h-full w-full overflow-hidden bg-mt-off-white lg:rounded-casca lg:shadow-mt-3">
+        <div className="hidden h-full lg:flex">
+          <Sidebar />
+        </div>
 
-      <div className="flex flex-1 flex-col overflow-hidden bg-mt-off-white">
-        <Header
-          titulo={titulo ?? <span className="block h-5 w-40 animate-pulse rounded-elemento bg-mt-border/50" />}
-          nomeUsuario=""
-          // O ≡ aparece também aqui, para o título não pular de lugar quando a tela chega.
-          onMenuClick={() => {}}
-        />
-        <main className="flex-1 overflow-y-auto" aria-busy="true">
-          {children}
-        </main>
-        <NavInferior />
+        <div className="flex flex-1 flex-col overflow-hidden">
+          <Header
+            nomeUsuario=""
+            // O ≡ aparece também aqui, para o título não pular de lugar quando a tela chega.
+            onMenuClick={() => {}}
+          />
+          <main className="flex-1 overflow-y-auto" aria-busy="true">
+            <div className="mx-auto w-full max-w-2xl px-6 pt-8">
+              {titulo ? (
+                <h1 className="font-heading text-titulo text-mt-green-dark">{titulo}</h1>
+              ) : (
+                <span className="block h-9 w-56 animate-pulse rounded-elemento bg-mt-border/50" />
+              )}
+            </div>
+            {children}
+          </main>
+          <NavInferior />
+        </div>
       </div>
     </div>
   )

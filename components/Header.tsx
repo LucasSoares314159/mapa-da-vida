@@ -1,26 +1,21 @@
 'use client'
 
 import Link from 'next/link'
-import { Mail, Menu, MessageCircle, Youtube } from 'lucide-react'
+import { Mail, Map, Menu, MessageCircle, Youtube } from 'lucide-react'
 
 type Props = {
-  /** Vazio quando a própria tela já traz o título — o Header não o repete. */
-  titulo?: React.ReactNode
   nomeUsuario: string
   /** Celular: o ≡ e o avatar abrem o menu "Mais". No computador nenhum dos dois aparece como botão. */
   onMenuClick?: () => void
 }
 
-export function Header({ titulo, nomeUsuario, onMenuClick }: Props) {
+export function Header({ nomeUsuario, onMenuClick }: Props) {
   const inicial = nomeUsuario.trim().charAt(0).toUpperCase()
 
   return (
-    <header
-      className="flex min-h-14 shrink-0 items-center justify-between border-b-linha border-mt-border bg-white px-5 pt-[env(safe-area-inset-top)]"
-    >
-      <div className="flex min-w-0 flex-1 items-center gap-1">
-        {/* O ≡ é o gesto que todo mundo reconhece; só o avatar como gatilho deixava
-            Momento de Vida e Rotina escondidos para quem vinha da gaveta antiga. */}
+    <header className="flex min-h-14 shrink-0 items-center justify-between gap-3 px-4 pt-[env(safe-area-inset-top)] sm:px-5">
+      {/* Logo à esquerda; no celular o ≡ fica antes, como gesto de abrir o menu. */}
+      <div className="flex min-w-0 items-center gap-1">
         {onMenuClick && (
           <button
             type="button"
@@ -31,20 +26,27 @@ export function Header({ titulo, nomeUsuario, onMenuClick }: Props) {
             <Menu className="size-5" aria-hidden />
           </button>
         )}
-        {titulo && <h1 className="truncate font-heading text-[17px] font-medium text-mt-green-dark">{titulo}</h1>}
+        <Link href="/dashboard" className="flex items-center gap-2.5">
+          <span className="flex size-7 items-center justify-center rounded-elemento bg-mt-green">
+            <Map className="size-4 text-white" aria-hidden />
+          </span>
+          <span className="font-heading text-[17px] font-bold lowercase tracking-[-0.02em] text-mt-green-dark">
+            Trilha
+          </span>
+        </Link>
       </div>
 
       <div className="flex shrink-0 items-center gap-2">
         {/* Ordem crescente de destaque, da esquerda para a direita: o grupo é
             a ação de comunidade (entra uma vez e fica), então vem sólido e por
             último, encostado no avatar. Canal e newsletter são visita
-            recorrente e dividem o mesmo peso de contorno. Em telas estreitas
-            sobram só os ícones, para não disputar espaço com o título. */}
+            recorrente e dividem o mesmo peso: pílula branca com sombra. Em
+            telas estreitas sobram só os ícones. */}
         <Link
           href="https://www.youtube.com/@mindtrail_co"
           target="_blank"
           rel="noopener noreferrer"
-          className="inline-flex min-h-8 items-center gap-1.5 rounded-full border border-mt-border px-2.5 py-1.5 text-xs font-medium text-mt-apoio transition-colors hover:border-[#FF0000] hover:text-[#FF0000] sm:px-3"
+          className="inline-flex min-h-8 items-center gap-1.5 rounded-full bg-white px-2.5 py-1.5 text-xs font-medium text-mt-apoio shadow-mt-1 transition-colors hover:text-[#FF0000] sm:px-3"
           aria-label="Abrir o canal no YouTube"
         >
           <Youtube className="size-3.5 shrink-0" />
@@ -55,7 +57,7 @@ export function Header({ titulo, nomeUsuario, onMenuClick }: Props) {
           href="https://themindtrail.substack.com/subscribe?utm_source=mapa-da-vida&utm_medium=header&utm_campaign=header-fixo"
           target="_blank"
           rel="noopener noreferrer"
-          className="inline-flex min-h-8 items-center gap-1.5 rounded-full border border-mt-border px-2.5 py-1.5 text-xs font-medium text-mt-apoio transition-colors hover:border-mt-green hover:text-mt-green-dark sm:px-3"
+          className="inline-flex min-h-8 items-center gap-1.5 rounded-full bg-white px-2.5 py-1.5 text-xs font-medium text-mt-apoio shadow-mt-1 transition-colors hover:text-mt-green-dark sm:px-3"
           aria-label="Assinar a newsletter"
         >
           <Mail className="size-3.5 shrink-0" />
