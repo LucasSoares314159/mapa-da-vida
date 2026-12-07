@@ -158,7 +158,6 @@ uma página que só se defende com `getUser()` funciona, mas perde esse refresh.
 | `rotina.ts` | Cálculo de horas livres e Zona |
 | `habitos.ts` | Dia em Brasília, semana, constância, calendário e teto do Monitor de Hábitos |
 | `onboarding.ts` | Passos, progresso e falas do Mapa conversacional |
-| `gate-mapa.ts` | Cookie e isenções do gate do primeiro mapa |
 | `prazo.ts` | Labels de prazo de objetivo |
 | `membros.ts` | Contagem de cadastrados |
 | `email.ts` / `email-templates.ts` | Envio e montagem |
@@ -261,7 +260,7 @@ trilha. Mexer na cauda de `MODULOS` exige migração de `progresso_aulas` **e** 
 
 Status: 🟢 verde (bem) · 🟡 amarelo (atenção) · 🔴 vermelho (mudança urgente).
 Observação **obrigatória** (mínimo 40 caracteres): *"O que está por trás dessa escolha?"*
-Ver [Mapa conversacional](#mapa-conversacional-e-gate-de-primeiro-acesso).
+Ver [Mapa conversacional](#mapa-conversacional).
 
 ---
 
@@ -285,44 +284,20 @@ efeitos se sobrepõem.
 
 ---
 
-## Mapa conversacional e gate de primeiro acesso
+## Mapa conversacional
 
 Feature de **outubro/2026**. O Mapa deixou de ser um questionário de 3 telas (uma por
 pilar) e virou um fluxo conversacional: **uma pergunta por tela**, com animação de escrita
 e revelação progressiva das opções. As 9 perguntas continuam vindo de `PILARES` —
 `lib/onboarding.ts` só as achata na ordem corpo → mente → espírito.
 
-**O Mapa é obrigatório no primeiro acesso** — para quem se cadastrou a partir de
-**08/10/2026** (`GATE_VALE_DESDE`). Sem nenhum mapa salvo, nada da plataforma abre. O
-diagnóstico é o pilar sobre o qual o método se aplica; estudar antes dele é aplicar
-conteúdo no vácuo.
-
-### Decisões que o código não explica
-
-**O gate não é retroativo.** Quando ele foi para produção, 7 dos 16 alunos pagantes não
-tinham mapa algum — dois da Turma 1, cadastrados em junho e julho. Aplicar a regra a
-todos trancaria quem já pagou fora da plataforma até responder 9 perguntas com
-observação obrigatória, para corrigir uma ausência que o produto nunca exigiu deles.
-`gateValeParaConta()` compara `profiles.criado_em` com `GATE_VALE_DESDE`: quem entra
-depois conhece o Mapa como porta de entrada, quem já estava dentro é convidado, nunca
-barrado. A função responde `false` quando a data não dá para ler — deixar navegar é
-melhor que trancar um cliente por causa de um dado ilegível.
-
-O cookie `mapa_ok` também é gravado para a conta isenta: a isenção não muda, então
-reconsultar `profiles` a cada navegação seria desperdício.
-
-**O gate é cookie, não query por request.** `lib/gate-mapa.ts` guarda `mapa_ok`. O
-middleware consulta `mapas` **uma única vez** — enquanto o cookie não existe — e depois
-nunca mais. Checar o banco em toda navegação custaria uma query por page view de todo
-usuário, para sempre, por uma resposta que só muda uma vez na vida da conta. O cookie é
-**cache, nunca autoridade**: quem o forjar apenas evita um redirect, porque cada página
-segue lendo do banco com RLS. `logout()` o apaga — sem isso a próxima conta no mesmo
-navegador herdaria o gate aberto.
-
-**`/admin` é isento do gate.** Quem dá suporte precisa abrir o back office sem ser
-obrigado a fazer o próprio diagnóstico. A rota já é protegida por `ADMIN_EMAILS`.
-
-**`/mapa/*` também é isento** — sem isso o fluxo obrigatório redirecionaria para si mesmo.
+**O Mapa é opcional (dezembro/2026).** Até então um gate no middleware (cookie `mapa_ok`,
+`lib/gate-mapa.ts`) barrava contas criadas a partir de 08/10/2026 até o primeiro mapa. Foi
+removido: o primeiro acesso cai nas aulas (`/content`) — login, redefinição de senha e
+callback de e-mail mandam quem não tem mapa para `/content`, e quem já tem para
+`/objetivos`. O Mapa segue disponível (Sidebar, dashboard, e-mails) e o fluxo
+`/mapa/novo` tem sempre o link "Voltar para as aulas". Não existe mais cookie `mapa_ok`
+(cookies antigos no navegador são inofensivos).
 
 **`/mapa/preparacao` virou redirect.** A tela de preparação foi absorvida pelas falas de
 abertura (`falasContexto()`). A rota permanece porque é o destino de links já publicados:
@@ -478,8 +453,8 @@ mesmo alvo (toque curto edita, segurar marca) faria quem tenta marcar com um toq
 no formulário. O toque curto no círculo ensina o gesto.
 
 **A bolinha da área no formulário é a cor do último Mapa** (`app/habitos/ultimo-mapa.ts`),
-sem o nome do status escrito: só a cor, com o status no `aria-label`. Conta isenta do gate
-pode não ter Mapa; aí os chips aparecem sem bolinha.
+sem o nome do status escrito: só a cor, com o status no `aria-label`. Quem ainda não fez o Mapa
+pode não ter cor; aí os chips aparecem sem bolinha.
 
 **As repetições do progresso são contadas desde sempre**, numa consulta de contagem à
 parte; o resto da tela lê só as últimas 8 semanas. É o número que "só cresce": recortá-lo
