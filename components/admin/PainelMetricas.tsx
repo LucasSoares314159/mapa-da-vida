@@ -41,7 +41,7 @@ export function PainelMetricas({
     <section className="flex flex-col gap-4">
       {/* Seletores */}
       <div className="flex flex-wrap items-center justify-between gap-3">
-        <div className="flex gap-1 rounded-lg border border-mt-border bg-mt-surface p-1">
+        <div className="flex gap-1 rounded-elemento border border-mt-border bg-mt-surface p-1">
           {([
             ['turma2', `Turma 2 (${metricas.turma2.total})`],
             ['turma1', `Turma 1 (${metricas.turma1.total})`],
@@ -65,7 +65,7 @@ export function PainelMetricas({
 
         <div className="flex items-center gap-2">
           {carregando && <span className="text-xs text-mt-apoio">atualizando…</span>}
-          <div className="flex gap-1 rounded-lg border border-mt-border bg-mt-surface p-1">
+          <div className="flex gap-1 rounded-elemento border border-mt-border bg-mt-surface p-1">
             {PERIODOS.map((p) => (
               <button
                 key={p.id}
@@ -88,7 +88,7 @@ export function PainelMetricas({
       <p className="text-xs text-mt-apoio">{turma.descricao}</p>
 
       {turma.total === 0 ? (
-        <p className="rounded-lg border border-mt-border bg-mt-surface px-4 py-3 text-sm text-mt-apoio">
+        <p className="rounded-elemento border border-mt-border bg-mt-surface px-4 py-3 text-sm text-mt-apoio">
           Nenhum aluno nesta turma.
         </p>
       ) : (
@@ -134,7 +134,7 @@ export function PainelMetricas({
               <h3 className="font-sans text-rotulo font-medium uppercase text-mt-apoio">
                 Alcance · em qualquer ordem
               </h3>
-              <div className="flex flex-col gap-1.5 rounded-lg border border-mt-border bg-mt-surface p-4">
+              <div className="flex flex-col gap-1.5 rounded-elemento border border-mt-border bg-mt-surface p-4">
                 {turma.alcance.map((a) => (
                   <div key={a.rotulo} className="flex items-baseline justify-between gap-3">
                     <span className="truncate text-xs text-mt-apoio">{a.rotulo}</span>
@@ -174,7 +174,7 @@ function Mini({
 }) {
   const cor = tom === 'critico' ? '#C05050' : tom === 'alerta' ? '#D4A843' : '#1a2e29'
   return (
-    <div className="flex flex-col gap-0.5 rounded-lg border border-mt-border bg-mt-surface px-3 py-2.5">
+    <div className="flex flex-col gap-0.5 rounded-elemento border border-mt-border bg-mt-surface px-3 py-2.5">
       <span className="text-[10px] font-medium uppercase tracking-wider text-mt-apoio">
         {rotulo}
       </span>

@@ -176,7 +176,7 @@ function BlocoRenderizado({ bloco }: { bloco: Bloco }) {
     case 'callout':
       return (
         <div
-          className="flex items-start gap-3 rounded-xl px-5 py-4 bg-mt-green-sup border-linha border-mt-border"
+          className="flex items-start gap-3 rounded-elemento px-5 py-4 bg-mt-green-sup border-linha border-mt-border"
         >
           <span className="text-lg leading-none">{bloco.icone}</span>
           <div className="flex-1">
@@ -205,7 +205,7 @@ function BlocoRenderizado({ bloco }: { bloco: Bloco }) {
       return (
         <figure className="flex flex-col gap-2">
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src={bloco.url} alt={bloco.legenda ?? ''} className="w-full rounded-xl" />
+          <img src={bloco.url} alt={bloco.legenda ?? ''} className="w-full rounded-elemento" />
           {bloco.legenda && (
             <figcaption className="text-center text-sm italic text-mt-apoio">
               {bloco.legenda}

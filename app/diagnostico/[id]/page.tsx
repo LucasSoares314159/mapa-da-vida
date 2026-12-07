@@ -8,6 +8,7 @@ import { contarMembros } from '@/lib/membros'
 import { calcularDiagnostico } from '@/lib/analise'
 import { calcularRotina, getZonaConfig } from '@/lib/rotina'
 import { cn } from '@/lib/utils'
+import { CORES_STATUS } from '@/lib/cores-status'
 import { AuthLayout } from '@/components/AuthLayout'
 import { FeedbackTally } from '@/components/FeedbackTally'
 import type { Mapa } from '@/types'
@@ -143,20 +144,23 @@ export default async function DiagnosticoPage({ params }: Props) {
         <div className="card-mt flex items-center gap-2 p-card-lg">
           {(
             [
-              { tipo: 'verde',    bg: 'rgba(87,170,143,0.15)', cor: '#57AA8F', count: totais.verde },
-              { tipo: 'amarelo',  bg: 'rgba(212,168,67,0.15)', cor: '#D4A843', count: totais.amarelo },
-              { tipo: 'vermelho', bg: 'rgba(192,80,80,0.15)',  cor: '#C05050', count: totais.vermelho },
+              { tipo: 'verde', count: totais.verde },
+              { tipo: 'amarelo', count: totais.amarelo },
+              { tipo: 'vermelho', count: totais.vermelho },
             ] as const
-          ).map(({ tipo, bg, cor, count }) => (
-            <span
-              key={tipo}
-              className="flex items-center gap-[5px] rounded-full px-2.5 py-1 text-sm font-medium"
-              style={{ backgroundColor: bg, color: cor }}
-            >
-              <span className="inline-block size-2 shrink-0 rounded-full" style={{ backgroundColor: cor }} />
-              {count}
-            </span>
-          ))}
+          ).map(({ tipo, count }) => {
+            const cor = CORES_STATUS[tipo]
+            return (
+              <span
+                key={tipo}
+                className="flex items-center gap-[5px] rounded-full px-2.5 py-1 text-sm font-medium"
+                style={{ backgroundColor: cor.pill, color: cor.ponto }}
+              >
+                <span className="inline-block size-2 shrink-0 rounded-full" style={{ backgroundColor: cor.ponto }} />
+                {count}
+              </span>
+            )
+          })}
         </div>
 
         {/* Suas Observações */}

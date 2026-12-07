@@ -46,7 +46,7 @@ export function Sidebar({ onClose, totalMembros }: Props) {
     <aside className="flex h-full w-[220px] shrink-0 flex-col border-r-linha border-mt-border bg-white">
       {/* Logo */}
       <div className="flex items-center gap-2.5 border-b-linha border-mt-border px-5 py-5">
-        <div className="flex size-7 items-center justify-center rounded-lg bg-mt-green">
+        <div className="flex size-7 items-center justify-center rounded-elemento bg-mt-green">
           <Map className="size-4 text-white" />
         </div>
         <span className="font-heading text-[17px] font-bold lowercase tracking-[-0.02em] text-mt-green-dark">Trilha</span>

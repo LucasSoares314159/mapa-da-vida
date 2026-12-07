@@ -5,6 +5,7 @@ import Link from 'next/link'
 import { AnimatePresence, motion } from 'motion/react'
 import { ChevronDown } from 'lucide-react'
 import type { Diagnostico } from '@/lib/analise'
+import { CORES_STATUS } from '@/lib/cores-status'
 import { PILARES } from '@/types'
 import type { Area, NomePilar, StatusArea } from '@/types'
 
@@ -161,20 +162,23 @@ function TelaAcoes({
       <div className="flex items-center justify-center gap-2">
         {(
           [
-            { tipo: 'verde', bg: 'rgba(87,170,143,0.15)', cor: '#57AA8F', count: totais.verde },
-            { tipo: 'amarelo', bg: 'rgba(212,168,67,0.15)', cor: '#D4A843', count: totais.amarelo },
-            { tipo: 'vermelho', bg: 'rgba(192,80,80,0.15)', cor: '#C05050', count: totais.vermelho },
+            { tipo: 'verde', count: totais.verde },
+            { tipo: 'amarelo', count: totais.amarelo },
+            { tipo: 'vermelho', count: totais.vermelho },
           ] as const
-        ).map(({ tipo, bg, cor, count }) => (
-          <span
-            key={tipo}
-            className="flex items-center gap-[5px] rounded-full px-2.5 py-1 text-sm font-medium"
-            style={{ backgroundColor: bg, color: cor }}
-          >
-            <span className="inline-block size-2 shrink-0 rounded-full" style={{ backgroundColor: cor }} />
-            {count}
-          </span>
-        ))}
+        ).map(({ tipo, count }) => {
+          const cor = CORES_STATUS[tipo]
+          return (
+            <span
+              key={tipo}
+              className="flex items-center gap-[5px] rounded-full px-2.5 py-1 text-sm font-medium"
+              style={{ backgroundColor: cor.pill, color: cor.ponto }}
+            >
+              <span className="inline-block size-2 shrink-0 rounded-full" style={{ backgroundColor: cor.ponto }} />
+              {count}
+            </span>
+          )
+        })}
       </div>
 
       <div className="flex w-full flex-col items-center gap-3">

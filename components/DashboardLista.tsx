@@ -4,6 +4,7 @@ import { useState } from 'react'
 import Link from 'next/link'
 import { Eye, FileText, ChevronLeft, ChevronRight, Plus } from 'lucide-react'
 import { Button } from '@/components/ui/button'
+import { CORES_STATUS } from '@/lib/cores-status'
 import type { Mapa } from '@/types'
 
 const MAPAS_POR_PAGINA = 5
@@ -25,20 +26,15 @@ type Props = {
 }
 
 function StatusPill({ count, tipo }: { count: number; tipo: 'verde' | 'amarelo' | 'vermelho' }) {
-  const estilos = {
-    verde:    { bg: 'rgba(87,170,143,0.15)',  cor: '#57AA8F', ponto: '#57AA8F' },
-    amarelo:  { bg: 'rgba(212,168,67,0.15)',  cor: '#D4A843', ponto: '#D4A843' },
-    vermelho: { bg: 'rgba(192,80,80,0.15)',   cor: '#C05050', ponto: '#C05050' },
-  }
-  const e = estilos[tipo]
+  const cor = CORES_STATUS[tipo]
   return (
     <span
       className="flex items-center gap-1.5 rounded-full px-2.5 py-1 text-sm font-medium"
-      style={{ backgroundColor: e.bg, color: e.cor }}
+      style={{ backgroundColor: cor.pill, color: cor.ponto }}
     >
       <span
         className="inline-block size-[7px] shrink-0 rounded-full"
-        style={{ backgroundColor: e.ponto }}
+        style={{ backgroundColor: cor.ponto }}
       />
       {count}
     </span>

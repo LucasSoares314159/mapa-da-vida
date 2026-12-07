@@ -1,21 +1,13 @@
 import { cn } from '@/lib/utils'
+import { CORES_STATUS, type TomStatus } from '@/lib/cores-status'
 
 // Bolinha + label do semáforo do produto, padrão único.
 //
-// O projeto reimplementou esse mesmo verde/amarelo/vermelho em seis lugares, com
-// hex divergentes. Aqui as cores saem dos tokens mt-* do tailwind.config.
+// As cores saem de lib/cores-status.ts (fonte única), que por sua vez aponta
+// para os tokens mt-* do tailwind.config.
 //
 // O label textual é obrigatório de propósito: status nunca é comunicado só por
 // cor (mesma regra da acessibilidade do Mapa).
-
-type TomStatus = 'verde' | 'amarelo' | 'vermelho' | 'neutro'
-
-const TONS: Record<TomStatus, { ponto: string; texto: string; fundo: string; borda: string }> = {
-  verde:    { ponto: '#57AA8F', texto: '#3d8f72', fundo: 'rgba(87,170,143,0.12)',  borda: 'rgba(87,170,143,0.28)' },
-  amarelo:  { ponto: '#D4A843', texto: '#b88a30', fundo: 'rgba(212,168,67,0.14)',  borda: 'rgba(212,168,67,0.32)' },
-  vermelho: { ponto: '#C05050', texto: '#C05050', fundo: 'rgba(192,80,80,0.10)',   borda: 'rgba(192,80,80,0.28)' },
-  neutro:   { ponto: '#c8d8d2', texto: '#6f8f87', fundo: 'transparent',            borda: '#c8d8d2' },
-}
 
 type Props = {
   tom: TomStatus
@@ -26,7 +18,7 @@ type Props = {
 }
 
 export function IndicadorStatus({ tom, label, tamanho = 'sm', className }: Props) {
-  const t = TONS[tom]
+  const t = CORES_STATUS[tom]
   const sm = tamanho === 'sm'
 
   return (
@@ -52,7 +44,7 @@ export function PontoStatus({ tom }: { tom: TomStatus }) {
     <span
       aria-hidden
       className="inline-block shrink-0 rounded-full"
-      style={{ width: 7, height: 7, background: TONS[tom].ponto }}
+      style={{ width: 7, height: 7, background: CORES_STATUS[tom].ponto }}
     />
   )
 }

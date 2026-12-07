@@ -12,8 +12,8 @@ export default function MapaLoading() {
           <Skeleton className="h-4 w-24" />
           <Skeleton className="h-5 w-32" />
           <div className="flex justify-end gap-3">
-            <Skeleton className="h-8 w-24 rounded-lg" />
-            <Skeleton className="h-8 w-28 rounded-lg" />
+            <Skeleton className="h-8 w-24 rounded-elemento" />
+            <Skeleton className="h-8 w-28 rounded-elemento" />
           </div>
         </div>
       </header>

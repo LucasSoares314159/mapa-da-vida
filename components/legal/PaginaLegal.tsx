@@ -12,7 +12,7 @@ export function PaginaLegal({
 }) {
   return (
     <main className="flex-1 bg-mt-off-white px-4 py-12 sm:py-16">
-      <article className="mx-auto w-full max-w-[720px] rounded-2xl border border-mt-border bg-mt-surface px-6 py-10 sm:px-12">
+      <article className="mx-auto w-full max-w-[720px] rounded-card border border-mt-border bg-mt-surface px-6 py-10 sm:px-12">
         <Link
           href="/trilha"
           className="font-heading text-base font-medium text-mt-green-dark no-underline"

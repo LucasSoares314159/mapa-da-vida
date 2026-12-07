@@ -23,7 +23,7 @@ export function TabelaAlunos({ alunos }: { alunos: LinhaAluno[] }) {
   return (
     <div className="flex flex-col gap-3">
       <div className="flex flex-wrap items-center gap-3">
-        <div className="flex gap-1 rounded-lg border border-mt-border bg-mt-surface p-1">
+        <div className="flex gap-1 rounded-elemento border border-mt-border bg-mt-surface p-1">
           {([
             ['todas', 'Todas'],
             ['turma2', 'Turma 2'],
@@ -56,7 +56,7 @@ export function TabelaAlunos({ alunos }: { alunos: LinhaAluno[] }) {
       </label>
       </div>
 
-      <div className="overflow-x-auto rounded-lg border border-mt-border bg-mt-surface">
+      <div className="overflow-x-auto rounded-elemento border border-mt-border bg-mt-surface">
         <table className="w-full min-w-[900px] text-sm">
           <thead>
             <tr className="border-b border-mt-border bg-mt-off-white">

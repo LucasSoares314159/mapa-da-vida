@@ -21,7 +21,7 @@ function Esqueleto() {
             </div>
 
             {/* Vídeo */}
-            <Skeleton className="w-full rounded-xl aspect-video" />
+            <Skeleton className="w-full rounded-elemento aspect-video" />
 
             {/* Materiais */}
             <div className="flex flex-col gap-3">
@@ -32,7 +32,7 @@ function Esqueleto() {
 
           {/* Sidebar de módulos */}
           <div
-            className="hidden lg:flex h-fit w-[260px] shrink-0 flex-col rounded-xl overflow-hidden border-linha border-mt-border"
+            className="hidden lg:flex h-fit w-[260px] shrink-0 flex-col rounded-elemento overflow-hidden border-linha border-mt-border"
           >
             <div className="px-5 py-4 bg-mt-green-sup border-b-linha border-mt-border">
               <Skeleton className="h-4 w-20" />
@@ -54,7 +54,7 @@ function Esqueleto() {
       <div
         className="sticky bottom-0 flex justify-center px-6 py-4 bg-white border-t-linha border-mt-border"
       >
-        <Skeleton className="h-10 w-52 rounded-lg" />
+        <Skeleton className="h-10 w-52 rounded-elemento" />
       </div>
     </div>
   )
