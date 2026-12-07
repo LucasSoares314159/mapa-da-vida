@@ -49,12 +49,15 @@ type Props = {
   revelado: boolean
   onStatus: (status: StatusArea) => void
   onObservacao: (texto: string) => void
+  /** Pessoa tentou continuar sem o mínimo: destaca o que falta. */
+  destacarFalta?: boolean
 }
 
-export function PassoPergunta({ area, resposta, revelado, onStatus, onObservacao }: Props) {
+export function PassoPergunta({ area, resposta, revelado, onStatus, onObservacao, destacarFalta }: Props) {
   const status = resposta?.status
   const observacao = resposta?.observacao ?? ''
-  const faltam = Math.max(0, MIN_OBSERVACAO - observacao.trim().length)
+  const tamanho = observacao.trim().length
+  const faltam = Math.max(0, MIN_OBSERVACAO - tamanho)
   const textareaRef = useRef<HTMLTextAreaElement>(null)
   const refsOpcoes = useRef<(HTMLButtonElement | null)[]>([])
 
@@ -165,11 +168,39 @@ export function PassoPergunta({ area, resposta, revelado, onStatus, onObservacao
                     placeholder="Ex: não treino há 3 meses, sempre falta tempo"
                     className="campo-escuro resize-none"
                   />
-                  <p id={`ajuda-${area}`} className="mt-2 text-xs text-mt-off-white/70">
-                    {faltam > 0
-                      ? `Uma frase com o motivo — faltam ${faltam} caractere${faltam > 1 ? 's' : ''}.`
-                      : 'Pronto. Uma frase honesta vale mais que um parágrafo.'}
-                  </p>
+                  <div
+                    id={`ajuda-${area}`}
+                    role="status"
+                    aria-live="polite"
+                    className="mt-3 flex flex-col gap-2"
+                  >
+                    <div className="flex items-center justify-between gap-3 text-sm">
+                      <span
+                        className={
+                          faltam === 0
+                            ? 'font-medium text-mt-green'
+                            : destacarFalta
+                            ? 'font-medium text-mt-off-white'
+                            : 'text-mt-off-white/85'
+                        }
+                      >
+                        {faltam > 0
+                          ? `Escreva mais ${faltam} caractere${faltam > 1 ? 's' : ''} para continuar`
+                          : 'Pronto, pode continuar. Uma frase honesta vale mais que um parágrafo.'}
+                      </span>
+                      <span className="shrink-0 tabular-nums text-mt-off-white/70">
+                        {Math.min(tamanho, MIN_OBSERVACAO)}/{MIN_OBSERVACAO}
+                      </span>
+                    </div>
+                    <div className="h-1.5 w-full overflow-hidden rounded-full bg-white/10" aria-hidden>
+                      <div
+                        className={`h-full rounded-full transition-all duration-200 ${
+                          faltam === 0 ? 'bg-mt-green' : destacarFalta ? 'bg-mt-off-white' : 'bg-mt-green/60'
+                        }`}
+                        style={{ width: `${Math.min(100, (tamanho / MIN_OBSERVACAO) * 100)}%` }}
+                      />
+                    </div>
+                  </div>
                 </div>
               </motion.div>
             )}

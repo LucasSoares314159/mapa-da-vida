@@ -57,6 +57,8 @@ export function MapaConversa({ userId, ehPrimeiroMapa, pedirPerfil }: Props) {
   const passos = useMemo(() => montarPassos({ pedirPerfil }), [pedirPerfil])
 
   const [indice, setIndice] = useState(0)
+  const [tentouAvancar, setTentouAvancar] = useState(false)
+  useEffect(() => setTentouAvancar(false), [indice])
   const [respostas, setRespostas] = useState<Respostas>({})
   const [perfil, setPerfil] = useState<PerfilRascunho>(PERFIL_VAZIO)
   const [falasVisiveis, setFalasVisiveis] = useState(1)
@@ -214,8 +216,19 @@ export function MapaConversa({ userId, ehPrimeiroMapa, pedirPerfil }: Props) {
     })
   }
 
+  /** Pergunta sem o mínimo: em vez de sumir, o botão explica o que falta. */
+  function tentarAvancarPergunta() {
+    setTentouAvancar(true)
+    if (passo.tipo !== 'pergunta') return
+    const alvo = respostaAtual?.status
+      ? document.getElementById(`obs-${passo.area}`)
+      : document.querySelector<HTMLElement>('[role="radiogroup"] button')
+    alvo?.focus()
+  }
+
   async function avancar() {
     setErro(null)
+    setTentouAvancar(false)
 
     // O perfil é salvo ao sair da sua tela, não junto com o mapa: um abandono no
     // meio das 9 perguntas não deve perder o dado de mentoria.
@@ -248,22 +261,14 @@ export function MapaConversa({ userId, ehPrimeiroMapa, pedirPerfil }: Props) {
       <div className="mx-auto flex w-full max-w-lg flex-1 flex-col">
         {/* Saída do fluxo.
             O fluxo é tela cheia, sem sidebar, e o "Voltar" do rodapé só recua uma
-            pergunta — sem isto não havia como sair de um remapeamento a não ser
-            terminando as 9 perguntas.
-
-            Só aparece em remapeamento: no primeiro acesso o Mapa é obrigatório
-            (ver lib/gate-mapa.ts) e um link para a Trilha seria redirecionado de
-            volta pelo middleware — a pessoa clicaria e nada aconteceria, o que é
-            pior que não ter botão. */}
-        {!ehPrimeiroMapa && (
-          <Link
-            href="/content"
-            className="mb-6 inline-flex items-center gap-1.5 self-start text-sm font-medium text-mt-off-white/75 transition-colors hover:text-mt-off-white"
-          >
-            <ArrowLeft className="size-4" />
-            Voltar para a Trilha
-          </Link>
-        )}
+            pergunta — sem isto não havia como sair a não ser terminando as 9. */}
+        <Link
+          href="/content"
+          className="mb-6 inline-flex items-center gap-1.5 self-start text-sm font-medium text-mt-off-white/75 transition-colors hover:text-mt-off-white"
+        >
+          <ArrowLeft className="size-4" />
+          Voltar para as aulas
+        </Link>
 
         {/* Progresso — sempre visível */}
         <div className="mb-10">
@@ -368,6 +373,7 @@ export function MapaConversa({ userId, ehPrimeiroMapa, pedirPerfil }: Props) {
               revelado={revelarInteracao}
               onStatus={(s) => setStatus(passo.area, s)}
               onObservacao={(t) => setObservacao(passo.area, t)}
+              destacarFalta={tentouAvancar}
             />
           )}
 
@@ -411,6 +417,17 @@ export function MapaConversa({ userId, ehPrimeiroMapa, pedirPerfil }: Props) {
               </button>
             )}
 
+            {passo.tipo === 'pergunta' && !podeAvancar ? (
+              <button
+                type="button"
+                aria-disabled="true"
+                onClick={tentarAvancarPergunta}
+                className="ml-auto flex min-h-11 cursor-not-allowed items-center justify-center gap-2 rounded-full bg-mt-green/40 px-6 py-3 text-base font-medium leading-tight text-white/80 focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-offset-[3px] focus-visible:outline-mt-off-white"
+              >
+                {ehUltimaPergunta ? 'Ver meu diagnóstico' : 'Continuar'}
+                <ArrowRight className="size-4" />
+              </button>
+            ) : (
             <AnimatePresence>
               {podeAvancar && (
                 <motion.button
@@ -431,6 +448,7 @@ export function MapaConversa({ userId, ehPrimeiroMapa, pedirPerfil }: Props) {
                 </motion.button>
               )}
             </AnimatePresence>
+            )}
           </div>
         )}
       </div>
