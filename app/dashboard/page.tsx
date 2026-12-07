@@ -6,6 +6,7 @@ import { DashboardLista } from '@/components/DashboardLista'
 import { DashboardResumo } from '@/components/DashboardResumo'
 import { EvolucaoMapas } from '@/components/EvolucaoMapas'
 import type { Mapa } from '@/types'
+import { CabecalhoPagina } from '@/components/ui/CabecalhoPagina'
 
 export default async function DashboardPage() {
   const supabase = createServerSupabaseClient()
@@ -30,23 +31,23 @@ export default async function DashboardPage() {
 
   return (
     <AuthLayout nomeUsuario={nomeUsuario} totalMembros={totalMembros}>
-      <div className="pagina pagina-larga">
-        <h1 className="font-heading text-titulo text-mt-green-dark">Seus mapas</h1>
-        <p className="apoio mt-1">Acompanhe a evolução das suas áreas de vida.</p>
+      {/* Estreita (768px, centralizada) até lg; com a coluna lateral, larga. */}
+      <div className="pagina pagina-dupla">
+        <CabecalhoPagina
+          titulo="Seus mapas"
+          subtitulo="Acompanhe a evolução das suas áreas de vida."
+        />
 
-        <div className="mt-8 grid grid-cols-1 items-start gap-6 lg:grid-cols-[minmax(0,1fr)_320px]">
-          {/* Coluna principal */}
-          <div className="flex flex-col gap-6">
-            {/* Evolução do balanço ao longo do tempo */}
-            <EvolucaoMapas mapas={mapas} />
-
-            {/* Lista de mapas */}
+        <div className="grid grid-cols-1 items-start gap-6 lg:grid-cols-[minmax(0,1fr)_320px]">
+          {/* Coluna principal: a lista é o conteúdo, sem gráfico empurrando-a */}
+          <div className="flex min-w-0 flex-col gap-6">
             <DashboardLista mapas={mapas} />
           </div>
 
-          {/* Coluna lateral */}
+          {/* Coluna lateral: resumo e evolução ao lado da lista no computador */}
           <aside className="flex flex-col gap-6">
             <DashboardResumo mapas={mapas} />
+            <EvolucaoMapas mapas={mapas} />
           </aside>
         </div>
       </div>

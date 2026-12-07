@@ -35,6 +35,10 @@ const PILAR_LABEL: Record<NomePilar, string> = {
   espirito: 'Espírito',
 }
 
+// Alvos de toque de 44px (min-h-11) nos chips e rodapé fixo com a safe area.
+const CHIP = 'min-h-11 rounded-full border px-4 text-sm font-medium transition-colors'
+const RODAPE = 'shrink-0 flex-row gap-3 border-t-linha border-mt-border px-6 py-4'
+
 const PRAZOS: PrazoObjetivo[] = ['curto', 'medio', 'longo']
 const PILARES_OPCOES: NomePilar[] = ['corpo', 'mente', 'espirito']
 
@@ -104,9 +108,10 @@ export function ObjetivoModal({
     <Dialog open={aberto} onOpenChange={(v) => { if (!v) onFechar() }}>
       <DialogContent>
         {etapa === 'objetivo' ? (
-          <div className="flex flex-col gap-5 overflow-y-auto p-6">
+          <>
+          <div className="flex min-h-0 flex-1 flex-col gap-5 overflow-y-auto overscroll-contain px-6 pb-5 pt-4 sm:pt-6">
             <DialogHeader>
-              <DialogTitle>{editando ? 'Editar objetivo' : 'Novo objetivo'}</DialogTitle>
+              <DialogTitle className="pr-10">{editando ? 'Editar objetivo' : 'Novo objetivo'}</DialogTitle>
             </DialogHeader>
 
             <div className="flex flex-col gap-2">
@@ -119,7 +124,6 @@ export function ObjetivoModal({
                 rows={3}
                 placeholder="Descreva o objetivo com clareza..."
                 className="resize-none"
-                autoFocus
               />
             </div>
 
@@ -134,7 +138,7 @@ export function ObjetivoModal({
                     type="button"
                     onClick={() => onChange('prazo', p)}
                     className={cn(
-                      'rounded-full border px-3.5 py-1.5 text-sm font-medium transition-colors',
+                      CHIP,
                       form.prazo === p
                         ? 'border-mt-green bg-mt-green text-white'
                         : 'border-mt-border text-mt-apoio hover:bg-mt-off-white'
@@ -156,7 +160,7 @@ export function ObjetivoModal({
                     key={p}
                     type="button"
                     onClick={() => onChange('pilar', p)}
-                    className="rounded-full border px-3.5 py-1.5 text-sm font-medium transition-colors"
+                    className={CHIP}
                     style={{
                       background: form.pilar === p ? PILAR_COR[p] : 'transparent',
                       borderColor: form.pilar === p ? PILAR_COR[p] : '#c8d8d2',
@@ -191,7 +195,7 @@ export function ObjetivoModal({
                     type="button"
                     onClick={() => onChange('frequencia', f.value)}
                     className={cn(
-                      'rounded-full border px-3.5 py-1.5 text-sm font-medium transition-colors',
+                      CHIP,
                       form.frequencia === f.value
                         ? 'border-mt-green bg-mt-green text-white'
                         : 'border-mt-border text-mt-apoio hover:bg-mt-off-white'
@@ -217,20 +221,19 @@ export function ObjetivoModal({
               />
             </div>
 
-            {erro && <p className="text-sm text-mt-red">{erro}</p>}
-
-            <DialogFooter>
-              <Button onClick={onAvancar}>
-                Continuar
-              </Button>
-              <Button
-                onClick={onFechar}
-                variant="outline"
-              >
-                Cancelar
-              </Button>
-            </DialogFooter>
+            {erro && <p role="alert" className="text-sm text-mt-red">{erro}</p>}
           </div>
+
+          {/* Ações fora da área rolável: sempre à vista, no polegar */}
+          <DialogFooter className={RODAPE}>
+            <Button onClick={onFechar} variant="outline">
+              Cancelar
+            </Button>
+            <Button onClick={onAvancar} className="flex-1">
+              Continuar
+            </Button>
+          </DialogFooter>
+          </>
         ) : (
           <EtapaRadar
             momento={momento}
@@ -256,9 +259,10 @@ function EtapaRadar({
   const podeSalvar = form.radarFazSentido !== null && form.radarPorMim !== null
 
   return (
-    <div className="flex flex-col gap-6 overflow-y-auto p-6">
+    <>
+    <div className="flex min-h-0 flex-1 flex-col gap-6 overflow-y-auto overscroll-contain px-6 pb-5 pt-4 sm:pt-6">
       <DialogHeader>
-        <DialogTitle className="flex items-center gap-1.5 font-sans text-rotulo font-medium uppercase text-mt-apoio">
+        <DialogTitle className="flex items-center pr-10 gap-1.5 font-sans text-rotulo font-medium uppercase text-mt-apoio">
           <span aria-hidden>▶</span> Radar de Coerência
         </DialogTitle>
         <DialogDescription className="font-editorial text-[13px] leading-normal text-mt-apoio">
@@ -298,7 +302,7 @@ function EtapaRadar({
               type="button"
               onClick={() => onChange('radarFazSentido', opt.value)}
               className={cn(
-                'flex-1 rounded-full border px-4 py-3 text-sm font-medium transition-colors',
+                'min-h-12 flex-1 rounded-full border px-4 text-sm font-medium transition-colors',
                 form.radarFazSentido === opt.value
                   ? 'border-mt-green bg-mt-green text-white'
                   : 'border-mt-border text-mt-apoio hover:bg-mt-off-white'
@@ -321,7 +325,7 @@ function EtapaRadar({
               type="button"
               onClick={() => onChange('radarPorMim', opt.value)}
               className={cn(
-                'flex-1 rounded-full border px-4 py-3 text-sm font-medium transition-colors',
+                'min-h-12 flex-1 rounded-full border px-4 text-sm font-medium transition-colors',
                 form.radarPorMim === opt.value
                   ? 'border-mt-green bg-mt-green text-white'
                   : 'border-mt-border text-mt-apoio hover:bg-mt-off-white'
@@ -337,22 +341,17 @@ function EtapaRadar({
         A comparação é a ladra da alegria.
       </p>
 
-      {erro && <p className="text-sm text-mt-red">{erro}</p>}
-
-      <DialogFooter>
-        <Button
-          onClick={onSalvar}
-          disabled={carregando || !podeSalvar}
-        >
-          {carregando ? 'Salvando...' : editando ? 'Atualizar objetivo' : 'Salvar objetivo'}
-        </Button>
-        <Button
-          onClick={onVoltar}
-          variant="outline"
-        >
-          Voltar
-        </Button>
-      </DialogFooter>
+      {erro && <p role="alert" className="text-sm text-mt-red">{erro}</p>}
     </div>
+
+    <DialogFooter className={RODAPE}>
+      <Button onClick={onVoltar} variant="outline">
+        Voltar
+      </Button>
+      <Button onClick={onSalvar} disabled={carregando || !podeSalvar} className="flex-1">
+        {carregando ? 'Salvando...' : editando ? 'Atualizar objetivo' : 'Salvar objetivo'}
+      </Button>
+    </DialogFooter>
+    </>
   )
 }

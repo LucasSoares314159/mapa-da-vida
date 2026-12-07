@@ -9,6 +9,7 @@ import { cn } from '@/lib/utils'
 import { somarDias, inicioDaSemana } from '@/lib/habitos'
 import { CirculoHabito } from './CirculoHabito'
 import { ConviteInstalar } from './ConviteInstalar'
+import { CabecalhoPagina } from '@/components/ui/CabecalhoPagina'
 
 type Props = {
   /** Ex.: "quinta-feira, 12 de novembro". */
@@ -50,17 +51,20 @@ export function HabitosHoje({ dataLabel, habitos, podeCriar, diasFeitos, hoje }:
     // "Copiar / Pesquisar". Aqui não há texto que alguém queira copiar.
     <div className="pagina pagina-media flex select-none flex-col [-webkit-touch-callout:none]">
       <ConviteInstalar />
-      <div className="mb-6 flex flex-col gap-1">
-        <span className="text-sm text-mt-apoio first-letter:uppercase">{dataLabel}</span>
-        <div className="flex items-baseline justify-between gap-3">
-          <h1 className="font-heading text-titulo font-medium text-mt-green-dark">Hoje</h1>
-          {habitos.length > 0 && (
+      <CabecalhoPagina
+        className="mb-6"
+        semMargem
+        sobretitulo={<span className="first-letter:uppercase">{dataLabel}</span>}
+        titulo="Hoje"
+        subtitulo="Marque o que você cumpriu hoje."
+        acao={
+          habitos.length > 0 ? (
             <span className="font-heading text-subtitulo font-medium text-mt-green-dark">
               {feitosHoje} de {habitos.length}
             </span>
-          )}
-        </div>
-      </div>
+          ) : undefined
+        }
+      />
 
       {habitos.length === 0 ? (
         <div className="card-mt flex flex-col items-start gap-4 p-card-lg">

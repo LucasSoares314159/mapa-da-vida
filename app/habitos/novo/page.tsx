@@ -7,6 +7,7 @@ import { AuthLayout } from '@/components/AuthLayout'
 import { Button } from '@/components/ui/button'
 import { FormularioHabito } from '@/components/habitos/FormularioHabito'
 import { statusDoUltimoMapa } from '../ultimo-mapa'
+import { CabecalhoPagina } from '@/components/ui/CabecalhoPagina'
 
 export const dynamic = 'force-dynamic'
 
@@ -32,8 +33,11 @@ export default async function NovoHabitoPage() {
         <FormularioHabito statusPorArea={statusPorArea} />
       ) : (
         <div className="pagina pagina-estreita flex flex-col items-start gap-4">
-          <h1 className="font-heading text-titulo font-medium text-mt-green-dark">Você já tem {LIMITE_HABITOS_ATIVOS} hábitos</h1>
-          <p className="apoio">poucos hábitos cumpridos valem mais que muitos evitados. arquive um para começar outro.</p>
+          <CabecalhoPagina
+            semMargem
+            titulo={<>Você já tem {LIMITE_HABITOS_ATIVOS} hábitos</>}
+            subtitulo="Poucos hábitos cumpridos valem mais que muitos evitados. Arquive um para começar outro."
+          />
           <Button asChild>
             <Link href="/habitos">Voltar aos hábitos</Link>
           </Button>

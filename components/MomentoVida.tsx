@@ -10,6 +10,7 @@ import { cn } from '@/lib/utils'
 import { definirMomento } from '@/app/actions/momento'
 import { ESTACOES, DURACOES } from '@/types'
 import type { MomentoVida, EstacaoMomento, DuracaoMomento } from '@/types'
+import { CabecalhoPagina } from '@/components/ui/CabecalhoPagina'
 
 const ESTACAO_OPTIONS = ['semear', 'construir', 'consolidar', 'recuperar', 'transicao'] as const
 const DURACAO_OPTIONS = ['3_meses', '6_meses', '1_ano'] as const
@@ -36,15 +37,11 @@ export function MomentoVida({ momento }: Props) {
     <div className="min-h-screen py-8">
       <div className="pagina pagina-media flex flex-col gap-6">
         {/* Cabeçalho */}
-        <div className="flex flex-col gap-2">
-          <h1 className="font-heading text-titulo font-medium text-mt-green-dark">
-            Meu Momento de Vida
-          </h1>
-          <p className="max-w-[520px] font-editorial text-[17px] leading-[1.6] text-mt-apoio">
-            Antes dos objetivos, antes da rotina: qual é a fase que você está vivendo agora?
-            Esse é o princípio que guia todo o resto.
-          </p>
-        </div>
+        <CabecalhoPagina
+          semMargem
+          titulo="Meu Momento de Vida"
+          subtitulo="Antes dos objetivos, antes da rotina: qual é a fase que você está vivendo agora? Esse é o princípio que guia todo o resto."
+        />
 
         {editando ? (
           <CapturaMomento
