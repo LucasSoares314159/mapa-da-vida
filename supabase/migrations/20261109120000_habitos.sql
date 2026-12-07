@@ -1,6 +1,6 @@
 -- Monitor de Hábitos: hábitos e registros diários
 --
--- Contexto: a pessoa declara até 5 hábitos ativos, cada um ligado a uma área do
+-- Contexto: a pessoa declara até 10 hábitos ativos, cada um ligado a uma área do
 -- Mapa da Vida e com uma meta semanal (1 a 7 vezes). Marcar um hábito grava uma
 -- linha por dia; desmarcar apaga a linha.
 --

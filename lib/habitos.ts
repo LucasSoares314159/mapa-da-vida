@@ -8,9 +8,8 @@ import type { Habito, RegistroHabito } from '@/types'
 
 export const FUSO_HABITOS = 'America/Sao_Paulo'
 
-// Teto de hábitos ativos. Cinco cabem numa tela de celular sem rolar e mantêm
-// a ideia de "poucos hábitos" sem precisar de sermão.
-export const LIMITE_HABITOS_ATIVOS = 5
+// Teto de hábitos ativos (era 5; subiu para 10).
+export const LIMITE_HABITOS_ATIVOS = 10
 
 // Semanas completas que entram na constância e no placar por hábito.
 export const SEMANAS_CONSTANCIA = 4
