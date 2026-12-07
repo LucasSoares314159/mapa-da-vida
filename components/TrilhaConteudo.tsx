@@ -6,18 +6,24 @@ import { ChevronUp, ChevronDown, Check } from 'lucide-react'
 import { marcarAula } from '@/app/actions/progresso'
 import { MATERIAIS } from '@/lib/materiais'
 import { duracaoTotalTrilha, MODULOS } from '@/lib/modulos'
+import { CabecalhoPagina } from '@/components/ui/CabecalhoPagina'
+import { ComecePorAqui } from '@/components/onboarding/ComecePorAqui'
+import type { ProgressoServidor } from '@/lib/onboarding-passos'
 
 const TOTAL_AULAS = MODULOS.length
 const DURACAO_TOTAL = duracaoTotalTrilha()
 
 type Props = {
+  userId: string
+  /** O que o banco já sabe do primeiro acesso: conclui passos do "Comece por aqui". */
+  onboarding: ProgressoServidor
   nomeUsuario: string
   aulasConcluidas: number[]
   /** Logo abaixo das boas-vindas: a faixa de hábitos de hoje. */
   destaque?: React.ReactNode
 }
 
-export function TrilhaConteudo({ nomeUsuario, aulasConcluidas, destaque }: Props) {
+export function TrilhaConteudo({ userId, onboarding, nomeUsuario, aulasConcluidas, destaque }: Props) {
   const [aberto, setAberto] = useState(true)
   const [abertoMateriais, setAbertoMateriais] = useState(true)
   const [concluidas, setConcluidas] = useState<number[]>(aulasConcluidas)
@@ -38,39 +44,15 @@ export function TrilhaConteudo({ nomeUsuario, aulasConcluidas, destaque }: Props
   return (
     <div className="flex flex-col gap-grade">
       {/* Boas-vindas */}
-      <h1 className="font-heading text-titulo font-medium text-mt-green-dark">
-        Boas-vindas, {primeiroNome}.
-      </h1>
+      <CabecalhoPagina
+        semMargem
+        titulo={<>Boas-vindas, {primeiroNome}.</>}
+        subtitulo="Siga a trilha no seu ritmo, um módulo de cada vez."
+      />
+
+      <ComecePorAqui userId={userId} aulasConcluidas={concluidas} servidor={onboarding} />
 
       {destaque}
-
-      {/* Card de progresso */}
-      <section className="card-mt p-card">
-        <div className="flex items-baseline justify-between gap-4">
-          <h2 className="font-heading text-titulo-card font-bold text-mt-green-dark">
-            Progresso da Trilha
-          </h2>
-          <span className="font-heading text-titulo-card font-bold text-mt-green-dark">
-            {porcentagem}%
-          </span>
-        </div>
-        <p className="mt-1 text-sm text-mt-apoio">
-          {qtdConcluidas} de {TOTAL_AULAS} aulas concluídas
-        </p>
-        <div
-          className="mt-4 h-1.5 w-full overflow-hidden rounded-full bg-mt-green-sup"
-          role="progressbar"
-          aria-valuenow={porcentagem}
-          aria-valuemin={0}
-          aria-valuemax={100}
-          aria-label="Progresso da Trilha"
-        >
-          <div
-            className="h-full rounded-full bg-mt-green transition-all duration-300"
-            style={{ width: `${porcentagem}%` }}
-          />
-        </div>
-      </section>
 
       {/* Lista de módulos */}
       <section className="card-mt w-full overflow-hidden">
@@ -85,6 +67,26 @@ export function TrilhaConteudo({ nomeUsuario, aulasConcluidas, destaque }: Props
           }
           detalhe={`${TOTAL_AULAS} aulas • ${DURACAO_TOTAL}`}
         />
+
+        {/* Progresso: faixa própria, em verde-escuro (o verde claro some no fundo) */}
+        <div className="flex items-center gap-4 border-b-linha border-mt-border px-card py-3.5">
+          <div
+            role="progressbar"
+            aria-label="Progresso da Trilha"
+            aria-valuenow={porcentagem}
+            aria-valuemin={0}
+            aria-valuemax={100}
+            className="h-2.5 flex-1 overflow-hidden rounded-full bg-mt-border/50"
+          >
+            <div
+              className="h-full rounded-full bg-mt-green-dark transition-all duration-300"
+              style={{ width: `${porcentagem}%` }}
+            />
+          </div>
+          <span className="shrink-0 text-sm font-medium tabular-nums text-mt-green-dark">
+            {qtdConcluidas} de {TOTAL_AULAS} · {porcentagem}%
+          </span>
+        </div>
 
         {aberto && (
           <ul className="divide-y-linha divide-mt-border">
@@ -197,6 +199,7 @@ function CabecalhoSecao({
       >
         {aberto ? 'Ocultar todas as seções' : 'Mostrar todas as seções'}
       </button>
+
     </div>
   )
 }

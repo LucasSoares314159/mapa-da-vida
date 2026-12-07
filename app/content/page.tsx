@@ -13,9 +13,16 @@ export default async function ContentPage() {
 
   if (!user) redirect('/auth/login')
 
-  const [{ data: profile }, { data: progresso }, totalMembros] = await Promise.all([
+  const existe = (tabela: string) =>
+    supabase.from(tabela).select('id', { count: 'exact', head: true }).eq('user_id', user.id)
+
+  const [{ data: profile }, { data: progresso }, mapas, momentos, objetivos, habitos, totalMembros] = await Promise.all([
     supabase.from('profiles').select('nome').eq('id', user.id).single(),
     supabase.from('progresso_aulas').select('modulo_id').eq('user_id', user.id),
+    existe('mapas'),
+    existe('momentos_vida').eq('ativo', true),
+    existe('objetivos'),
+    existe('habitos'),
     contarMembros(),
   ])
 
@@ -25,7 +32,17 @@ export default async function ContentPage() {
   return (
     <AuthLayout nomeUsuario={nomeUsuario} totalMembros={totalMembros}>
       <div className="pagina pagina-media">
-        <TrilhaConteudo nomeUsuario={nomeUsuario} aulasConcluidas={aulasConcluidas} />
+        <TrilhaConteudo
+          userId={user.id}
+          nomeUsuario={nomeUsuario}
+          aulasConcluidas={aulasConcluidas}
+          onboarding={{
+            mapa: (mapas.count ?? 0) > 0,
+            momento: (momentos.count ?? 0) > 0,
+            objetivo: (objetivos.count ?? 0) > 0,
+            habito: (habitos.count ?? 0) > 0,
+          }}
+        />
       </div>
     </AuthLayout>
   )
