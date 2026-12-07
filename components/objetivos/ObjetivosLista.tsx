@@ -1,9 +1,13 @@
 'use client'
 
+import { ConquistasAno } from '@/components/objetivos/ConquistasAno'
+import type { Conquista } from '@/lib/conquistas'
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { useRouter } from 'next/navigation'
 import dynamic from 'next/dynamic'
 import { Target, Plus } from 'lucide-react'
+import { Button } from '@/components/ui/button'
+import { BotaoAdicionar } from '@/components/ui/BotaoAdicionar'
 import { cn } from '@/lib/utils'
 import {
   criarObjetivo,
@@ -13,7 +17,6 @@ import {
   definirRitmoObjetivo,
   reordenarObjetivos,
 } from '@/app/actions/objetivos'
-import { MomentoDestaque } from '@/components/MomentoDestaque'
 import { Alerta } from '@/components/ui/alerta'
 import { ObjetivoCard } from './ObjetivoCard'
 import {
@@ -56,25 +59,29 @@ const EMPTY_SUBTEXTO: Record<PrazoObjetivo, string> = {
 // sequência vira uma chamada, não três.
 const DEBOUNCE_ORDEM_MS = 600
 
-const getMesAtual = () => {
-  const meses = ['jan', 'fev', 'mar', 'abr', 'mai', 'jun', 'jul', 'ago', 'set', 'out', 'nov', 'dez']
-  return meses[new Date().getMonth()]
-}
-
-const getZonaLabel = (zona: 'privilegio' | 'sacrificio') =>
-  zona === 'sacrificio' ? 'Zona Sacrifício' : 'Zona Privilégio'
-
 type Props = {
   objetivos: Objetivo[]
-  percentualLivre: number
+  /** Concluídos que foram arquivados depois: continuam contando nas conquistas. */
+  arquivadosConcluidos: Conquista[]
   zona: 'privilegio' | 'sacrificio'
   momento: MomentoVida | null
 }
 
-export function ObjetivosLista({ objetivos: objs, percentualLivre, zona, momento }: Props) {
+export function ObjetivosLista({ objetivos: objs, arquivadosConcluidos, zona, momento }: Props) {
   const router = useRouter()
   const [tabAtiva, setTabAtiva] = useState<PrazoObjetivo>('curto')
   const [lista, setLista] = useState<Objetivo[]>(objs)
+
+  // Conquistas: concluídos da lista (reage na hora ao concluir/reabrir) + os já arquivados.
+  const conquistas = useMemo<Conquista[]>(
+    () => [
+      ...lista
+        .filter((o) => o.status === 'concluido' && o.concluido_em)
+        .map((o) => ({ id: o.id, texto: o.texto, pilar: o.pilar, concluido_em: o.concluido_em as string })),
+      ...arquivadosConcluidos.filter((a) => !lista.some((o) => o.id === a.id)),
+    ],
+    [lista, arquivadosConcluidos],
+  )
 
   const [modalAberto, setModalAberto] = useState(false)
   const [etapaModal, setEtapaModal] = useState<'objetivo' | 'radar'>('objetivo')
@@ -360,15 +367,8 @@ export function ObjetivosLista({ objetivos: objs, percentualLivre, zona, momento
 
   return (
     <div className="min-h-screen py-8">
-      <div className="pagina pagina-media flex flex-col gap-4">
-        {/* Meta — o título vem do AuthLayout */}
-        <p className="text-xs font-medium text-mt-apoio">
-          Mapa de {getMesAtual()} · {getZonaLabel(zona)} · {percentualLivre}% livre
-        </p>
-
-        {/* Momento de Vida — contexto que guia os objetivos, em faixa compacta */}
-        <MomentoDestaque momento={momento} />
-
+      <div className="pagina pagina-dupla grid gap-6 lg:grid-cols-[minmax(0,1fr)_320px] lg:items-start">
+        <div className="flex min-w-0 flex-col gap-4">
         {/* Tabs por prazo */}
         <div className="flex gap-1 rounded-elemento border border-mt-border bg-white p-1">
           {PRAZOS.map((pz) => {
@@ -426,7 +426,9 @@ export function ObjetivosLista({ objetivos: objs, percentualLivre, zona, momento
         )}
 
         <div className="flex flex-col gap-3">
-          {daAba.length === 0 && <EmptyState prazo={tabAtiva} />}
+          {daAba.length === 0 && (
+            <EmptyState prazo={tabAtiva} onCriar={() => handleAbrirModal(tabAtiva)} />
+          )}
 
           {/* Ativos e pausados: arrastáveis */}
           {ativos.length > 0 && (
@@ -470,15 +472,22 @@ export function ObjetivosLista({ objetivos: objs, percentualLivre, zona, momento
             </>
           )}
 
-          {/* Botão adicionar — sempre visível */}
-          <button
-            onClick={() => handleAbrirModal(tabAtiva)}
-            className="flex w-full items-center justify-center gap-1.5 rounded-elemento border border-dashed border-mt-border bg-transparent px-6 py-3 text-sm font-medium text-mt-apoio transition-colors hover:border-solid hover:border-mt-green hover:text-mt-green"
-          >
-            <Plus size={15} />
-            Adicionar objetivo
-          </button>
         </div>
+
+        </div>
+
+        {/* Coluna lateral no computador (visível sem rolar); embaixo no celular */}
+        <aside className="flex flex-col gap-6 lg:sticky lg:top-6">
+          {/* CTA principal no computador; no celular é o botão flutuante abaixo */}
+          <Button onClick={() => handleAbrirModal(tabAtiva)} className="hidden self-end lg:inline-flex">
+            <Plus className="size-4" aria-hidden />
+            Novo objetivo
+          </Button>
+          <ConquistasAno conquistas={conquistas} />
+        </aside>
+
+        {/* Botão flutuante, à direita, só no celular, acima do menu inferior */}
+        <BotaoAdicionar onClick={() => handleAbrirModal(tabAtiva)} rotulo="Novo objetivo" />
       </div>
 
       <ObjetivoModal
@@ -505,7 +514,7 @@ export function ObjetivosLista({ objetivos: objs, percentualLivre, zona, momento
 // EmptyState
 // ---------------------------------------------------------------------------
 
-function EmptyState({ prazo }: { prazo: PrazoObjetivo }) {
+function EmptyState({ prazo, onCriar }: { prazo: PrazoObjetivo; onCriar: () => void }) {
   const titulos: Record<PrazoObjetivo, string> = {
     curto: 'Nenhum objetivo de curto prazo ainda.',
     medio: 'Nenhum objetivo de médio prazo ainda.',
@@ -521,6 +530,10 @@ function EmptyState({ prazo }: { prazo: PrazoObjetivo }) {
       <p className="m-0 max-w-[280px] font-editorial text-sm leading-loose text-mt-apoio">
         {EMPTY_SUBTEXTO[prazo]}
       </p>
+      <Button onClick={onCriar} className="mt-2">
+        <Plus className="size-4" aria-hidden />
+        Criar objetivo
+      </Button>
     </div>
   )
 }

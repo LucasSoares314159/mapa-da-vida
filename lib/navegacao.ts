@@ -22,7 +22,7 @@ export const ABAS: ItemNav[] = [
     ativa: (p) => dentro(p, '/habitos') && !dentro(p, '/habitos/progresso'),
   },
   { href: '/habitos/progresso', label: 'Consistência', icone: BarChart3, ativa: (p) => dentro(p, '/habitos/progresso') },
-  { href: '/content', label: 'Trilha', icone: BookOpen, ativa: (p) => dentro(p, '/content') },
+  { href: '/content', label: 'Aulas', icone: BookOpen, ativa: (p) => dentro(p, '/content') },
   { href: '/objetivos', label: 'Objetivos', icone: Target, ativa: (p) => dentro(p, '/objetivos') },
   {
     href: '/dashboard',
@@ -36,7 +36,7 @@ export const ABAS: ItemNav[] = [
 // método as usa (momento define a intenção → rotina mostra o espaço real →
 // objetivos saem dos dois), e os mapas por último, como histórico.
 export const ITENS_RAIL: ItemNav[] = [
-  { href: '/content', label: 'Conteúdo', icone: BookOpen, ativa: (p) => dentro(p, '/content') },
+  { href: '/content', label: 'Aulas', icone: BookOpen, ativa: (p) => dentro(p, '/content') },
   { href: '/habitos', label: 'Meus hábitos', icone: CircleCheck, ativa: (p) => dentro(p, '/habitos') },
   { href: '/momento', label: 'Momento de vida', icone: Compass, ativa: (p) => dentro(p, '/momento') },
   { href: '/rotina', label: 'Minha rotina', icone: Clock, ativa: (p) => dentro(p, '/rotina') },

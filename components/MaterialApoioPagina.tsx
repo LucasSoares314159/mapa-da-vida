@@ -5,6 +5,7 @@ import { useRouter } from 'next/navigation'
 import { ChevronLeft, ChevronRight, ExternalLink } from 'lucide-react'
 import type { MaterialApoio } from '@/lib/materiais'
 import { normalizarUrlEmbed } from '@/lib/conteudo-modulos'
+import { CabecalhoPagina } from '@/components/ui/CabecalhoPagina'
 
 type Props = {
   material: MaterialApoio
@@ -37,14 +38,11 @@ export function MaterialApoioPagina({
       <div className="flex flex-col gap-6">
         {/* Cabeçalho com navegação */}
         <div className="flex items-start justify-between gap-4">
-          <div className="flex flex-col gap-1">
-            <span className="text-sm text-mt-apoio">
-              Material {index} de {total}
-            </span>
-            <h1 className="font-heading text-titulo font-medium text-mt-green-dark">
-              {material.titulo}
-            </h1>
-          </div>
+          <CabecalhoPagina
+            semMargem
+            sobretitulo={`Material ${index} de ${total}`}
+            titulo={material.titulo}
+          />
 
           <div className="flex shrink-0 items-center gap-2">
             <button

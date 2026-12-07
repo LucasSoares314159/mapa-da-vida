@@ -11,6 +11,7 @@ import {
 } from '@/lib/email-templates'
 import { ESTACOES, DURACOES } from '@/types'
 import { PRAZO_LABEL_EMAIL } from '@/lib/prazo'
+import { COLUNAS_PREFERENCIAS, mapaPreferencias, pessoaQuer, PREFERENCIAS_PADRAO, type PreferenciasEmail } from '@/lib/preferencias-email'
 import type { FrequenciaLembrete, PrazoObjetivo, EstacaoMomento, DuracaoMomento } from '@/types'
 
 type MomentoAtivo = {
@@ -41,6 +42,20 @@ async function buscarMomentosAtivos(
     mapa.set(row.user_id, row)
   }
   return mapa
+}
+
+// Preferências de e-mail de um conjunto de usuários, em batch. Quem nunca abriu a
+// tela não tem linha e cai no padrão (tudo ligado).
+async function buscarPreferencias(
+  supabase: ReturnType<typeof createAdminSupabaseClient>,
+  userIds: string[],
+): Promise<Map<string, PreferenciasEmail>> {
+  if (userIds.length === 0) return new Map()
+  const { data } = await supabase
+    .from('preferencias_email')
+    .select(COLUNAS_PREFERENCIAS)
+    .in('user_id', userIds)
+  return mapaPreferencias(data as Parameters<typeof mapaPreferencias>[0])
 }
 
 export const runtime = 'nodejs'
@@ -84,10 +99,13 @@ async function enviarPlanejamentoSemanal(): Promise<{ enviados: number; erros: n
   // Momentos de vida ativos, para citar como fio condutor no email
   const momentoMap = await buscarMomentosAtivos(supabase, userIds)
 
+  const prefMap = await buscarPreferencias(supabase, userIds)
+
   let enviados = 0
   let erros = 0
 
   for (const { id, email } of allUsers) {
+    if (!pessoaQuer(prefMap, id, 'planejamento_semanal')) continue
     try {
       const nome = nomeMap.get(id) ?? 'amigo(a)'
       const momento = momentoMap.get(id)
@@ -138,10 +156,13 @@ async function enviarLembreteMensal(): Promise<{ enviados: number; erros: number
     }
   }
 
+  const prefMap = await buscarPreferencias(supabase, candidatos.map((c) => c.userId))
+
   let enviados = 0
   let erros = 0
 
   for (const { userId, diasDesde } of candidatos) {
+    if (!pessoaQuer(prefMap, userId, 'lembrete_mensal')) continue
     try {
       const [{ data: userData }, { data: profile }] = await Promise.all([
         supabase.auth.admin.getUserById(userId),
@@ -216,14 +237,22 @@ async function enviarLembretesObjetivo(): Promise<{ enviados: number; erros: num
   type Candidato = { objetivo: ObjetivoRow; tipo: 'lembrete' | 'conclusao' }
   const candidatos: Candidato[] = []
 
+  const prefMap = await buscarPreferencias(
+    supabase,
+    Array.from(new Set(((objetivos ?? []) as ObjetivoRow[]).map((o) => o.user_id))),
+  )
+
   for (const objetivo of (objetivos ?? []) as ObjetivoRow[]) {
     const dataAlvo = new Date(objetivo.data_alvo)
+    const prefs = prefMap.get(objetivo.user_id) ?? PREFERENCIAS_PADRAO
 
     if (objetivo.status === 'ativo') {
+      if (!prefs.lembrete_objetivo) continue
       if (!objetivo.frequencia_lembrete) continue
       // Prazo já vencido: para de cobrar até a pessoa concluir, arquivar ou editar a data
       if (diasEntre(agora, dataAlvo) < 0) continue
-      const intervalo = INTERVALO_DIAS[objetivo.frequencia_lembrete]
+      // A frequência escolhida na tela de e-mails vale para todos os objetivos; sem ela, vale a de cada objetivo
+      const intervalo = INTERVALO_DIAS[prefs.frequencia_objetivo ?? objetivo.frequencia_lembrete]
       const desde = objetivo.ultimo_lembrete_em ? new Date(objetivo.ultimo_lembrete_em) : new Date(objetivo.criado_em)
       const diasDesdeUltimo = diasEntre(desde, agora)
       if (diasDesdeUltimo >= intervalo) {
@@ -231,7 +260,7 @@ async function enviarLembretesObjetivo(): Promise<{ enviados: number; erros: num
       }
     } else if (objetivo.status === 'concluido') {
       const jaEnviadoHoje = objetivo.ultimo_lembrete_em && isMesmaData(new Date(objetivo.ultimo_lembrete_em), agora)
-      if (isMesmaData(dataAlvo, agora) && !jaEnviadoHoje) {
+      if (prefs.objetivo_concluido && isMesmaData(dataAlvo, agora) && !jaEnviadoHoje) {
         candidatos.push({ objetivo, tipo: 'conclusao' })
       }
     }
@@ -342,10 +371,13 @@ async function enviarLembretesRevisaoMomento(): Promise<{ enviados: number; erro
     candidatos.push(m)
   }
 
+  const prefMap = await buscarPreferencias(supabase, candidatos.map((m) => m.user_id))
+
   let enviados = 0
   let erros = 0
 
   for (const m of candidatos) {
+    if (!pessoaQuer(prefMap, m.user_id, 'momento_revisao')) continue
     try {
       const [{ data: userData }, { data: profile }] = await Promise.all([
         supabase.auth.admin.getUserById(m.user_id),

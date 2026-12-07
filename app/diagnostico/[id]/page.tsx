@@ -76,7 +76,7 @@ export default async function DiagnosticoPage({ params }: Props) {
     : 0
 
   return (
-    <AuthLayout titulo="Diagnóstico Completo" largura="estreita"nomeUsuario={nomeUsuario} totalMembros={totalMembros}>
+    <AuthLayout titulo="Diagnóstico Completo" largura="estreita" nomeUsuario={nomeUsuario} totalMembros={totalMembros}>
       <div className="pagina pagina-estreita flex flex-col gap-4">
         {/* Botão Ver mapa */}
         <Link

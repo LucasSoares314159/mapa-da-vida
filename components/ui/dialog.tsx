@@ -9,8 +9,16 @@ import { cn } from '@/lib/utils'
 // overlay manual tem de reimplementar sempre: Esc, focus trap, retorno de foco,
 // trava do scroll do body e os papéis de ARIA.
 //
-// A largura mora aqui (sm:max-w-[560px]) para o próximo modal herdar a mesma
-// medida em vez de inventar outro número.
+// Responsivo por padrão. Celular (< sm): folha presa ao rodapé, largura total,
+// cantos de cima arredondados, até 92dvh (dvh acompanha a barra do navegador e o
+// teclado), alça visual e safe area do iPhone. Computador (sm+): centralizado,
+// 560px (sm:max-w-[560px]) — o próximo modal herda a mesma medida.
+//
+// Estrutura esperada do conteúdo: uma área rolável (`overflow-y-auto`) e, se
+// houver ações, um DialogFooter fora dela, para os botões nunca saírem da tela.
+//
+// Foco: em tela de toque o foco automático é desligado — abrir o teclado junto
+// com a folha cobriria metade do formulário.
 
 const Dialog = DialogPrimitive.Root
 const DialogTrigger = DialogPrimitive.Trigger
@@ -38,18 +46,31 @@ const DialogContent = React.forwardRef<
     /** Esconde o X do canto quando o próprio conteúdo já oferece saída */
     semBotaoFechar?: boolean
   }
->(({ className, children, semBotaoFechar, ...props }, ref) => (
+>(({ className, children, semBotaoFechar, onOpenAutoFocus, ...props }, ref) => (
   <DialogPortal>
     <DialogOverlay />
     <DialogPrimitive.Content
       ref={ref}
+      onOpenAutoFocus={(e) => {
+        if (typeof window !== 'undefined' && window.matchMedia('(pointer: coarse)').matches) {
+          e.preventDefault()
+        }
+        onOpenAutoFocus?.(e)
+      }}
       className={cn(
-        'fixed left-1/2 top-1/2 z-50 flex max-h-[85vh] w-[calc(100%-2.5rem)] -translate-x-1/2 -translate-y-1/2 flex-col overflow-hidden rounded-painel bg-white shadow-mt-3 sm:max-w-[560px]',
-        'data-[state=open]:animate-in data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=open]:fade-in-0 data-[state=closed]:zoom-out-95 data-[state=open]:zoom-in-95',
+        // Celular: folha no rodapé
+        'fixed inset-x-0 bottom-0 z-50 flex max-h-[92dvh] w-full flex-col overflow-hidden rounded-t-painel bg-white pb-[env(safe-area-inset-bottom)] shadow-mt-3',
+        'data-[state=open]:slide-in-from-bottom data-[state=closed]:slide-out-to-bottom',
+        // Computador: centralizado
+        'sm:inset-x-auto sm:bottom-auto sm:left-1/2 sm:top-1/2 sm:max-h-[85vh] sm:w-[calc(100%-2.5rem)] sm:max-w-[560px] sm:-translate-x-1/2 sm:-translate-y-1/2 sm:rounded-painel sm:pb-0',
+        'sm:data-[state=open]:slide-in-from-bottom-0 sm:data-[state=closed]:slide-out-to-bottom-0',
+        'data-[state=open]:animate-in data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=open]:fade-in-0 sm:data-[state=closed]:zoom-out-95 sm:data-[state=open]:zoom-in-95',
         className
       )}
       {...props}
     >
+      {/* Alça da folha: só no celular, indica que é uma camada sobre a tela */}
+      <span aria-hidden className="mx-auto mt-2.5 h-1 w-10 shrink-0 rounded-full bg-mt-border sm:hidden" />
       {children}
       {!semBotaoFechar && (
         <DialogPrimitive.Close

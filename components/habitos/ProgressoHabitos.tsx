@@ -17,6 +17,7 @@ import { cn } from '@/lib/utils'
 import { ICONE_HABITO } from './iconesHabito'
 import type { Constancia, DiaCalendario, Placar } from '@/lib/habitos'
 import type { IconeHabito, StatusArea } from '@/types'
+import { CabecalhoPagina } from '@/components/ui/CabecalhoPagina'
 
 export type HabitoNoProgresso = {
   id: string
@@ -138,12 +139,12 @@ export function ProgressoHabitos({
   return (
     <div className="pagina pagina-media flex flex-col">
       {/* Título — sem breadcrumb no mobile porque o menu inferior está fixo */}
-      <h1 className="mb-titulo font-heading text-titulo font-medium text-mt-green-dark">Consistência</h1>
+      <CabecalhoPagina titulo="Consistência" />
 
       {vazio ? (
         <div className="card-mt flex flex-col items-start gap-4 p-card-lg">
           <h2 className="text-subtitulo text-mt-green-dark">Sua consistência começa no primeiro hábito</h2>
-          <p className="apoio">crie um hábito e marque o primeiro dia. é daqui que sai a sua constância.</p>
+          <p className="apoio">crie um hábito e marque o primeiro dia.</p>
           <Button asChild>
             <Link href="/habitos/novo">Criar primeiro hábito</Link>
           </Button>
@@ -322,7 +323,7 @@ export function ProgressoHabitos({
       {/* Modal para marcar/desmarcar hábitos de um dia passado */}
       <Dialog open={diaAberto !== null} onOpenChange={(open) => { if (!open) setDiaAberto(null) }}>
         <DialogContent>
-          <div className="flex flex-col gap-5 p-6">
+          <div className="flex min-h-0 flex-col gap-5 overflow-y-auto p-6">
             <DialogHeader>
               <DialogTitle>
                 {diaAberto === hoje

@@ -48,7 +48,7 @@ function Esqueleto() {
 
 export default function ContentLoading() {
   return (
-    <CascaCarregando titulo="Conteúdo">
+    <CascaCarregando titulo="Aulas">
       <Esqueleto />
     </CascaCarregando>
   )

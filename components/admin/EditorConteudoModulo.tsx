@@ -23,6 +23,7 @@ import {
 import { ConteudoModulo } from '@/components/ConteudoModulo'
 import { RascunhoComSelecao } from './RascunhoComSelecao'
 import { TextareaComFormatacao } from './TextareaComFormatacao'
+import { CabecalhoPagina } from '@/components/ui/CabecalhoPagina'
 
 const TIPOS: { tipo: Bloco['tipo']; label: string }[] = [
   { tipo: 'paragrafo', label: 'Parágrafo' },
@@ -102,14 +103,10 @@ export function EditorConteudoModulo({ moduloId, moduloTitulo, blocosIniciais }:
   return (
     <div className="mx-auto flex w-full max-w-3xl flex-col gap-6 px-6 py-8">
       <div className="flex items-center justify-between gap-4">
-        <div>
-          <h1 className="font-heading text-titulo font-medium text-mt-green-dark">
-            {moduloTitulo}
-          </h1>
-          <p className="text-sm text-mt-apoio">
-            Edite o conteúdo escrito que os alunos leem nesta aula.
-          </p>
-        </div>
+        <CabecalhoPagina
+          semMargem
+          titulo={moduloTitulo}
+        />
 
         <div className="flex shrink-0 items-center gap-2">
           <button

@@ -1,9 +1,7 @@
 'use server'
 
-import { cookies } from 'next/headers'
 import { redirect } from 'next/navigation'
 import { createServerSupabaseClient } from '@/lib/supabase-server'
-import { COOKIE_MAPA_OK, opcoesCookieMapaOk } from '@/lib/gate-mapa'
 import { mapaConversaSchema } from '@/lib/validations'
 import type { NomeArea, NomePilar, StatusArea } from '@/types'
 
@@ -60,9 +58,6 @@ export async function criarMapa(
     await supabase.from('mapas').delete().eq('id', mapa.id)
     return { error: 'Não foi possível salvar as áreas. Tente novamente.' }
   }
-
-  // Libera o gate sem custar outra consulta na navegação seguinte.
-  cookies().set(COOKIE_MAPA_OK, '1', opcoesCookieMapaOk())
 
   redirect(`/mapa/${mapa.id}`)
 }

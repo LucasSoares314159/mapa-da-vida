@@ -5,6 +5,7 @@ import { createAdminSupabaseClient } from '@/lib/supabase-admin'
 import { contarMembros } from '@/lib/membros'
 import { AuthLayout } from '@/components/AuthLayout'
 import { MODULOS } from '@/lib/modulos'
+import { CabecalhoPagina } from '@/components/ui/CabecalhoPagina'
 
 export const dynamic = 'force-dynamic'
 
@@ -30,16 +31,13 @@ export default async function AdminModulosPage() {
   )
 
   return (
-    <AuthLayout titulo="Conteúdo dos módulos" nomeUsuario={nomeUsuario} totalMembros={totalMembros}>
+    <AuthLayout nomeUsuario={nomeUsuario} totalMembros={totalMembros}>
       <div className="mx-auto flex w-full max-w-2xl flex-col gap-6 px-6 py-8">
-        <div>
-          <h1 className="font-heading text-titulo font-medium text-mt-green-dark">
-            Conteúdo dos módulos
-          </h1>
-          <p className="text-sm text-mt-apoio">
-            Escolha um módulo para editar o texto que os alunos leem.
-          </p>
-        </div>
+        <CabecalhoPagina
+          semMargem
+          titulo="Conteúdo dos módulos"
+          subtitulo="Escolha um módulo para editar."
+        />
 
         <div
           className="card-mt w-full overflow-hidden"

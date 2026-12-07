@@ -140,6 +140,12 @@
   .pagina-larga {
     @apply max-w-7xl;
   }
+  /* Conteúdo + coluna lateral (dashboard, objetivos): 768px até lg; em lg a
+     coluna principal fica em ~600px (cards compactos) e a lateral de 320px entra
+     ao lado: 600 + 24 de gap + 320 + 64 de margem = 1008px. Não esticar. */
+  .pagina-dupla {
+    @apply max-w-3xl lg:max-w-[1008px];
+  }
 
   /* Superfícies. Ver as regras no :root. */
   .card-mt {

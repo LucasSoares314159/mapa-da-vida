@@ -8,6 +8,7 @@ import { MODULOS, type Modulo } from '@/lib/modulos'
 import type { Bloco } from '@/lib/conteudo-modulos'
 import { LeituraModuloOverlay } from './LeituraModuloOverlay'
 import { ModulosSidebar } from './ModulosSidebar'
+import { CabecalhoPagina } from '@/components/ui/CabecalhoPagina'
 
 type Props = {
   modulo: Modulo
@@ -62,14 +63,11 @@ export function ModuloAula({
       <div className="flex flex-1 flex-col gap-4 min-w-0 sm:gap-6">
         {/* Cabeçalho com navegação */}
         <div className="flex items-start justify-between gap-3">
-          <div className="flex min-w-0 flex-col gap-0.5 sm:gap-1">
-            <span className="text-sm text-mt-apoio">
-              Aula {index} de {total}
-            </span>
-            <h1 className="font-heading text-subtitulo font-medium text-mt-green-dark sm:text-titulo">
-              {modulo.titulo}
-            </h1>
-          </div>
+          <CabecalhoPagina
+            semMargem
+            sobretitulo={`Aula ${index} de ${total}`}
+            titulo={modulo.titulo}
+          />
 
           <div className="flex shrink-0 items-center gap-2">
             <button
