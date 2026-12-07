@@ -27,11 +27,11 @@ export default async function NovoHabitoPage() {
   ])
 
   return (
-    <AuthLayout titulo="Meus Hábitos" nomeUsuario={profile?.nome ?? user.email ?? ''} totalMembros={totalMembros}>
+    <AuthLayout nomeUsuario={profile?.nome ?? user.email ?? ''} totalMembros={totalMembros}>
       {podeCriarHabito(count ?? 0) ? (
         <FormularioHabito statusPorArea={statusPorArea} />
       ) : (
-        <div className="mx-auto flex w-full max-w-xl flex-col items-start gap-4 px-5 pt-8 sm:px-8">
+        <div className="pagina pagina-estreita flex flex-col items-start gap-4">
           <h1 className="font-heading text-titulo font-medium text-mt-green-dark">Você já tem {LIMITE_HABITOS_ATIVOS} hábitos</h1>
           <p className="apoio">poucos hábitos cumpridos valem mais que muitos evitados. arquive um para começar outro.</p>
           <Button asChild>

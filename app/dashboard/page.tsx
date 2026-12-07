@@ -3,6 +3,7 @@ import { createServerSupabaseClient } from '@/lib/supabase-server'
 import { contarMembros } from '@/lib/membros'
 import { AuthLayout } from '@/components/AuthLayout'
 import { DashboardLista } from '@/components/DashboardLista'
+import { DashboardResumo } from '@/components/DashboardResumo'
 import { EvolucaoMapas } from '@/components/EvolucaoMapas'
 import type { Mapa } from '@/types'
 
@@ -28,13 +29,26 @@ export default async function DashboardPage() {
   const nomeUsuario = profile?.nome ?? user.email ?? ''
 
   return (
-    <AuthLayout titulo="Seus mapas" nomeUsuario={nomeUsuario} totalMembros={totalMembros}>
-      <div className="mx-auto w-full max-w-2xl px-6 py-8 flex flex-col gap-6">
-        {/* Evolução do balanço ao longo do tempo */}
-        <EvolucaoMapas mapas={mapas} />
+    <AuthLayout nomeUsuario={nomeUsuario} totalMembros={totalMembros}>
+      <div className="pagina pagina-larga">
+        <h1 className="font-heading text-titulo text-mt-green-dark">Seus mapas</h1>
+        <p className="apoio mt-1">Acompanhe a evolução das suas áreas de vida.</p>
 
-        {/* Lista de mapas */}
-        <DashboardLista mapas={mapas} />
+        <div className="mt-8 grid grid-cols-1 items-start gap-6 lg:grid-cols-[minmax(0,1fr)_320px]">
+          {/* Coluna principal */}
+          <div className="flex flex-col gap-6">
+            {/* Evolução do balanço ao longo do tempo */}
+            <EvolucaoMapas mapas={mapas} />
+
+            {/* Lista de mapas */}
+            <DashboardLista mapas={mapas} />
+          </div>
+
+          {/* Coluna lateral */}
+          <aside className="flex flex-col gap-6">
+            <DashboardResumo mapas={mapas} />
+          </aside>
+        </div>
       </div>
     </AuthLayout>
   )

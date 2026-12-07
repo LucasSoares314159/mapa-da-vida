@@ -3,7 +3,7 @@ import { Skeleton } from '@/components/ui/skeleton'
 
 function Esqueleto() {
   return (
-    <div className="mx-auto flex max-w-xl flex-col gap-4 px-6 py-8">
+    <div className="pagina pagina-estreita flex flex-col gap-4">
       <Skeleton className="h-4 w-20" />
       <div className="card-mt p-card-lg">
         <div className="flex flex-col gap-2">

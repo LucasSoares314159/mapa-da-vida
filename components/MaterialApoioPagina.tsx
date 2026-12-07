@@ -33,7 +33,7 @@ export function MaterialApoioPagina({
   const quadroUrl = normalizarUrlEmbed(material.quadroUrl)
 
   return (
-    <div className="mx-auto w-full max-w-5xl px-6 py-8">
+    <div className="pagina pagina-larga">
       <div className="flex flex-col gap-6">
         {/* Cabeçalho com navegação */}
         <div className="flex items-start justify-between gap-4">
@@ -76,7 +76,7 @@ export function MaterialApoioPagina({
               loading="lazy"
               sandbox="allow-scripts allow-same-origin allow-popups"
               referrerPolicy="no-referrer"
-              className="h-[min(70vh,720px)] min-h-[420px] w-full rounded-card border-linha border-mt-border bg-white"
+              className="h-[min(70vh,720px)] min-h-[420px] w-full rounded-card bg-white"
             />
             <a
               href={quadroUrl}
@@ -90,7 +90,7 @@ export function MaterialApoioPagina({
           </div>
         ) : (
           <div
-            className="flex items-center justify-center rounded-elemento px-6 py-12 text-center border-linha border-mt-border bg-mt-green-sup"
+            className="flex items-center justify-center rounded-elemento px-6 py-12 text-center bg-mt-green-sup"
           >
             <span className="text-sm text-mt-apoio">
               Material em breve.

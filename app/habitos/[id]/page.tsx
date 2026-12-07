@@ -31,7 +31,7 @@ export default async function EditarHabitoPage({ params }: { params: { id: strin
   const habito = habitoRaw as Habito
 
   return (
-    <AuthLayout titulo="Meus Hábitos" nomeUsuario={profile?.nome ?? user.email ?? ''} totalMembros={totalMembros}>
+    <AuthLayout nomeUsuario={profile?.nome ?? user.email ?? ''} totalMembros={totalMembros}>
       <FormularioHabito
         statusPorArea={statusPorArea}
         habito={{

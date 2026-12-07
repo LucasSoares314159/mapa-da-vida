@@ -55,7 +55,7 @@ export default async function HabitosPage() {
   }
 
   return (
-    <AuthLayout titulo="Meus Hábitos" nomeUsuario={profile?.nome ?? user.email ?? ''} totalMembros={totalMembros}>
+    <AuthLayout nomeUsuario={profile?.nome ?? user.email ?? ''} totalMembros={totalMembros}>
       <HabitosHoje
         dataLabel={formatoData.format(new Date(`${hoje}T12:00:00Z`))}
         habitos={habitos}

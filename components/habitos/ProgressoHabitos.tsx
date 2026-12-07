@@ -136,7 +136,7 @@ export function ProgressoHabitos({
     constancia7Dias !== null ? 'constância (7 dias)' : 'constância'
 
   return (
-    <div className="mx-auto flex w-full max-w-3xl flex-col px-5 pb-16 pt-6 sm:px-8">
+    <div className="pagina pagina-media flex flex-col">
       {/* Título — sem breadcrumb no mobile porque o menu inferior está fixo */}
       <h1 className="mb-titulo font-heading text-titulo font-medium text-mt-green-dark">Consistência</h1>
 

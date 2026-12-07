@@ -14,33 +14,36 @@
     --font-heading:   'Satoshi', 'DM Sans', sans-serif;
     --font-editorial: 'Lora', Georgia, serif;
 
-    /* ===== SISTEMA DE SUPERFÍCIES — cópia do :root da LP =====
+    /* ===== SISTEMA DE SUPERFÍCIES — redesign v2 (a LP /trilha mantém a escala
+       antiga; esta é a escala das telas internas) =====
        Os componentes referenciam pelos tokens do Tailwind (rounded-card,
        p-card, gap-pilha, shadow-mt-1…), que apontam para estas variáveis.
-       Regras (as mesmas da LP):
+       Regras (redesign v2):
        · card = superfície branca (ou mt-green-sup) sobre fundo de seção:
-         rounded-card, border-linha, shadow-mt-1, p-card / p-card-lg
+         rounded-card, shadow-mt-1 (sem contorno — D4), p-card / p-card-lg
        · painel = superfície que contém outros cards ou é o destaque da tela:
          rounded-painel, shadow-mt-3 (ou mt-1 se contém cards), p-painel
        · elemento dentro de card/painel (card aninhado, ícone, campo):
          rounded-elemento, sem sombra — sombra dentro de sombra vira ruído
        · superfície escura sobre fundo escuro: sem borda
-       · divisórias e contornos: sempre border-linha (hairline). Traço de 2px só
-         em ilustração e indicador de estado (aba ativa, foco)
+       · divisórias e campos: sempre border-linha (hairline). Card em superfície
+         clara não tem contorno (só sombra). Traço de 2px só em ilustração e
+         indicador de estado (aba ativa, foco)
        · título de seção → primeiro conteúdo: mb-titulo
        · cards empilhados: gap-pilha · cards lado a lado: gap-grade */
-    --raio-sm: 12px;
-    --raio-card: 16px;
-    --raio-painel: 24px;
-    --sombra-1: 0 14px 30px -20px rgba(42, 63, 69, .28);
-    --sombra-2: 0 18px 36px -20px rgba(42, 63, 69, .36);
-    --sombra-3: 0 30px 60px -30px rgba(42, 63, 69, .45), 0 8px 20px -12px rgba(42, 63, 69, .2);
+    --raio-sm: 16px;
+    --raio-card: 24px;
+    --raio-painel: 32px;
+    --sombra-1: 0 12px 24px -18px rgba(42, 63, 69, .22);
+    --sombra-2: 0 16px 32px -18px rgba(42, 63, 69, .3);
+    --sombra-3: 0 26px 52px -28px rgba(42, 63, 69, .4), 0 8px 18px -12px rgba(42, 63, 69, .18);
     --pad-card: 24px;
     --pad-card-lg: 32px;
     --pad-painel: 48px;
     --espaco-titulo: 40px;
-    --gap-pilha: 12px;
-    --gap-grade: 24px;
+    --gap-pilha: 16px;
+    --gap-grade: 28px;
+    --largura-rail: 96px; /* rail de ícones do desktop: cápsula de 64px + 16px de cada lado */
 
     --background:           145 19% 94%;
     --foreground:           180 11% 5%;
@@ -68,12 +71,12 @@
   /* Mobile: os mesmos recuos da LP abaixo de 640px. */
   @media (max-width: 640px) {
     :root {
-      --raio-painel: 20px;
+      --raio-painel: 24px;
       --pad-card: 20px;
       --pad-card-lg: 24px;
       --pad-painel: 32px 20px;
       --espaco-titulo: 32px;
-      --gap-grade: 16px;
+      --gap-grade: 20px;
     }
   }
 
@@ -117,9 +120,30 @@
     @apply w-full rounded-elemento border-[1.5px] border-mt-linha-escura bg-white/[0.03] px-3.5 py-[13px] text-sm leading-relaxed text-mt-off-white outline-none transition-colors placeholder:text-mt-off-white/45 focus:border-mt-green;
   }
 
+  /* REGRA DE PÁGINA (telas internas). Todo conteúdo de tela mora num destes
+     contêineres: sempre centralizado (mx-auto), mesma margem lateral e mesmo
+     respiro no topo. A tela escolhe só a largura, nunca margem ou topo soltos.
+       · pagina-estreita (576px)  → formulário de uma coluna (novo hábito, rotina, diagnóstico)
+       · pagina-media    (768px)  → lista, leitura e telas de uso diário (hábitos, objetivos, momento, trilha)
+       · pagina-larga    (1280px) → tela com grade/colunas (dashboard 75/25, módulo, material)
+     O título da tela fica DENTRO do contêiner, alinhado à esquerda do conteúdo.
+     Sobrescrever só o que a tela exige (ex.: pb-28 para barra fixa no fim). */
+  .pagina {
+    @apply mx-auto w-full px-4 pb-16 pt-6 sm:px-6 lg:px-8 lg:pt-8;
+  }
+  .pagina-estreita {
+    @apply max-w-xl;
+  }
+  .pagina-media {
+    @apply max-w-3xl;
+  }
+  .pagina-larga {
+    @apply max-w-7xl;
+  }
+
   /* Superfícies. Ver as regras no :root. */
   .card-mt {
-    @apply rounded-card border-linha border-mt-border bg-white shadow-mt-1;
+    @apply rounded-card bg-white shadow-mt-1;
   }
   .painel-mt {
     @apply rounded-painel border-linha border-mt-border bg-white shadow-mt-3;

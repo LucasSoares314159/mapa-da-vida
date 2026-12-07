@@ -57,7 +57,7 @@ export function ModuloAula({
 
   return (
     <div className="flex flex-col">
-    <div className="mx-auto w-full max-w-6xl px-4 py-5 pb-28 sm:px-6 sm:py-8">
+    <div className="pagina pagina-larga pb-28">
       <div className="flex flex-col gap-6 lg:flex-row lg:items-start lg:gap-8">
       <div className="flex flex-1 flex-col gap-4 min-w-0 sm:gap-6">
         {/* Cabeçalho com navegação */}
@@ -106,7 +106,7 @@ export function ModuloAula({
           </div>
         ) : (
           <div
-            className="flex w-full items-center justify-center rounded-elemento aspect-video bg-mt-green-sup border-linha border-mt-border"
+            className="flex w-full items-center justify-center rounded-elemento aspect-video bg-mt-green-sup"
           >
             <span className="text-sm text-mt-apoio">
               Vídeo em breve
@@ -118,7 +118,7 @@ export function ModuloAula({
         {blocos.length > 0 && (
           <button
             onClick={() => setLeituraAberta(true)}
-            className="flex items-center justify-center gap-2 rounded-elemento px-5 py-4 text-sm font-semibold transition-opacity hover:opacity-90 bg-mt-green-sup border-linha border-mt-border text-mt-green-dark"
+            className="flex items-center justify-center gap-2 rounded-full px-5 py-4 text-sm font-semibold transition-opacity hover:opacity-90 bg-mt-green-sup text-mt-green-dark"
           >
             <BookOpen className="size-4 text-mt-green" />
             Ler conteúdo da aula
@@ -143,7 +143,7 @@ export function ModuloAula({
     >
       <button
         onClick={toggleConcluida}
-        className="flex items-center justify-center gap-2 rounded-elemento px-5 py-2.5 text-sm font-semibold transition-opacity hover:opacity-90"
+        className="flex items-center justify-center gap-2 rounded-full px-6 py-3 text-[18px] font-semibold transition-opacity hover:opacity-90"
         style={
           concluida
             ? { backgroundColor: '#ffffff', color: '#57AA8F', border: '1px solid #57AA8F' }

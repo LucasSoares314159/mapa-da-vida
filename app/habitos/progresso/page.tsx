@@ -92,7 +92,7 @@ export default async function ProgressoHabitosPage() {
   ).length
 
   return (
-    <AuthLayout titulo="Meus Hábitos" nomeUsuario={profile?.nome ?? user.email ?? ''} totalMembros={totalMembros}>
+    <AuthLayout nomeUsuario={profile?.nome ?? user.email ?? ''} totalMembros={totalMembros}>
       <ProgressoHabitos
         repeticoes={repeticoes ?? 0}
         desde={primeiro ? formatoDesde.format(new Date(`${diaEmBrasilia(primeiro)}T12:00:00Z`)) : null}

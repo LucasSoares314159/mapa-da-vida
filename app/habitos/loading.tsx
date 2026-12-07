@@ -6,7 +6,7 @@ import { Skeleton } from '@/components/ui/skeleton'
 export default function HabitosLoading() {
   return (
     <CascaCarregando titulo="Meus Hábitos">
-      <div className="mx-auto flex w-full max-w-4xl flex-col px-5 pb-16 pt-8 sm:px-8">
+      <div className="pagina pagina-media flex flex-col">
         <div className="mb-6 flex flex-col gap-2">
           <Skeleton className="h-4 w-36" />
           <div className="flex items-baseline justify-between gap-3">

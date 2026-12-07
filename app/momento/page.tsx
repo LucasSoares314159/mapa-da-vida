@@ -27,7 +27,7 @@ export default async function MomentoPage() {
   const nomeUsuario = profile?.nome ?? user.email ?? ''
 
   return (
-    <AuthLayout titulo="Meu Momento de Vida" nomeUsuario={nomeUsuario} totalMembros={totalMembros}>
+    <AuthLayout nomeUsuario={nomeUsuario} totalMembros={totalMembros}>
       <MomentoVida momento={(momento as MomentoVidaType | null) ?? null} />
     </AuthLayout>
   )

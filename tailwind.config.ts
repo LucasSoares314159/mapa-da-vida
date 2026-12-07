@@ -57,6 +57,7 @@ const config: Config = {
         titulo:    'var(--espaco-titulo)',
         pilha:     'var(--gap-pilha)',
         grade:     'var(--gap-grade)',
+        rail:      'var(--largura-rail)',
       },
       borderWidth: {
         // A hairline da LP (--linha). Contorno e divisória são sempre ela.

@@ -94,7 +94,7 @@ export default function CalculadoraRotina({ defaultValues, mapas = [], mapaId }:
 
   return (
     <div className="w-full min-h-screen bg-mt-green-dark font-sans">
-      <div className="mx-auto max-w-[560px] px-4 py-8 flex flex-col gap-10">
+      <div className="pagina pagina-estreita flex flex-col gap-10">
         {/* Botão Dashboard */}
         <Link
           href="/dashboard"
