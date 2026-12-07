@@ -185,9 +185,9 @@ describe('regras simples', () => {
     expect(repeticoesTotais(regs)).toBe(2)
   })
 
-  it('o teto é de 5 hábitos ativos', () => {
-    expect(podeCriarHabito(4)).toBe(true)
-    expect(podeCriarHabito(5)).toBe(false)
+  it('o teto é de 10 hábitos ativos', () => {
+    expect(podeCriarHabito(9)).toBe(true)
+    expect(podeCriarHabito(10)).toBe(false)
   })
 })
 
