@@ -30,7 +30,7 @@ export function PassosInstalacao({ aberto, onFechar, plataforma }: Props) {
   return (
     <Dialog open={aberto} onOpenChange={(v) => !v && onFechar()}>
       <DialogContent>
-        <div className="flex flex-col gap-5 p-card-lg">
+        <div className="flex min-h-0 flex-col gap-5 overflow-y-auto p-card-lg">
           <DialogTitle className="pr-8 text-subtitulo text-mt-green-dark">
             Instalar no <span className="normal-case">{ios ? 'iPhone' : 'Android'}</span>
           </DialogTitle>

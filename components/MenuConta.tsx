@@ -63,8 +63,7 @@ export function MenuConta({ aberto, onFechar, nomeUsuario, totalMembros }: Props
   return (
     <>
     <Dialog open={aberto} onOpenChange={(v) => !v && onFechar()}>
-      {/* No celular vira folha presa ao rodapé; o Dialog padrão é centralizado. */}
-      <DialogContent className="bottom-0 top-auto w-full max-w-none translate-y-0 rounded-b-none pb-[env(safe-area-inset-bottom)] data-[state=closed]:slide-out-to-bottom data-[state=open]:slide-in-from-bottom sm:bottom-auto sm:top-1/2 sm:w-[calc(100%-2.5rem)] sm:max-w-[420px] sm:-translate-y-1/2 sm:rounded-painel">
+      <DialogContent className="sm:max-w-[420px]">
         <div className="flex flex-col gap-1 p-card">
           <DialogTitle className="mb-1 pr-10 text-subtitulo text-mt-green-dark">
             Olá, <span className="normal-case">{nomeUsuario.split(' ')[0]}</span>

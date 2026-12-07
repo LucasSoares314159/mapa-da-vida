@@ -13,6 +13,7 @@ import { cn } from '@/lib/utils'
 import { ICONES_HABITO, PILARES, type IconeHabito, type NomeArea, type StatusArea } from '@/types'
 import { CirculoHabito } from './CirculoHabito'
 import { ICONE_HABITO } from './iconesHabito'
+import { CabecalhoPagina } from '@/components/ui/CabecalhoPagina'
 
 type HabitoEditavel = {
   id: string
@@ -119,9 +120,10 @@ export function FormularioHabito({ habito, statusPorArea }: Props) {
 
   return (
     <div className="pagina pagina-estreita flex flex-col">
-      <h1 className="mb-titulo font-heading text-titulo font-medium text-mt-green-dark">
-        {editando ? 'Editar hábito' : 'Novo hábito'}
-      </h1>
+      <CabecalhoPagina
+        titulo={editando ? 'Editar hábito' : 'Novo hábito'}
+        subtitulo="Pequeno o bastante para caber num dia ruim."
+      />
 
       <div className="mb-10 flex justify-center">
         <CirculoHabito
@@ -318,7 +320,7 @@ export function FormularioHabito({ habito, statusPorArea }: Props) {
 
       <Dialog open={confirmarArquivo} onOpenChange={setConfirmarArquivo}>
         <DialogContent>
-          <div className="flex flex-col gap-5 p-card-lg">
+          <div className="flex min-h-0 flex-col gap-5 overflow-y-auto p-card-lg">
             <DialogHeader className="pr-8">
               {/* O nome é texto da pessoa: não pode virar minúsculo com o título. */}
               <DialogTitle className="text-subtitulo text-mt-green-dark">
