@@ -3,17 +3,12 @@
 import Link from 'next/link'
 import { usePathname } from 'next/navigation'
 import { useFormStatus } from 'react-dom'
-import { LogOut, Plus } from 'lucide-react'
+import { LogOut, Plus, Settings } from 'lucide-react'
 import { Dica } from '@/components/Dica'
 import { logout } from '@/app/actions/auth'
 import { ITENS_RAIL } from '@/lib/navegacao'
 import { cn } from '@/lib/utils'
 
-type Props = {
-  nomeUsuario: string
-  /** Abre o MenuConta (avatar no rodapé do rail). */
-  onAbrirConta?: () => void
-}
 
 // Rail de ícones do computador (o contador de membros fica na barra de topo), como na referência: duas cápsulas brancas
 // flutuando sobre o fundo, só com ícones. Item ativo = círculo escuro com ícone
@@ -36,9 +31,8 @@ function BotaoSair() {
   )
 }
 
-export function Sidebar({ nomeUsuario, onAbrirConta }: Props) {
+export function Sidebar() {
   const pathname = usePathname()
-  const inicial = nomeUsuario.trim().charAt(0).toUpperCase()
 
   return (
     <aside className="flex h-full w-rail flex-col justify-between px-4 pb-4">
@@ -75,12 +69,18 @@ export function Sidebar({ nomeUsuario, onAbrirConta }: Props) {
       {/* Cápsula 2 — conta, membros e sair */}
       <div className="flex flex-col items-center gap-1.5 rounded-full bg-white p-2.5 shadow-mt-1">
         <div className="group relative">
-          <button type="button" onClick={onAbrirConta} aria-label="Conta e configurações" className={cn(BOTAO, 'hover:bg-mt-green-sup')}>
-            <span className="flex size-9 items-center justify-center rounded-full bg-mt-green-sup font-heading text-sm font-bold text-mt-green-dark">
-              {inicial}
-            </span>
-          </button>
-          <Dica>Conta e configurações</Dica>
+          <Link
+            href="/configuracoes"
+            aria-label="Configurações"
+            aria-current={pathname.startsWith('/configuracoes') ? 'page' : undefined}
+            className={cn(
+              BOTAO,
+              pathname.startsWith('/configuracoes') ? 'bg-mt-green-dark text-white' : 'text-mt-apoio hover:bg-mt-green-sup hover:text-mt-green-dark'
+            )}
+          >
+            <Settings className="size-5" strokeWidth={1.9} aria-hidden />
+          </Link>
+          <Dica>Configurações</Dica>
         </div>
 
         <form action={logout} className="group relative">

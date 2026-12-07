@@ -23,7 +23,7 @@ type Props = {
 }
 
 // Computador: rail de ícones (Sidebar) à esquerda. Celular: menu inferior
-// (NavInferior), e o ≡ e o avatar do Header abrem o menu "Mais" (MenuConta).
+// (NavInferior), e o ≡ do Header abre o menu "Mais" (MenuConta) e a engrenagem leva a /configuracoes.
 //
 // h-dvh, não h-screen: no iPhone, 100vh inclui a barra do Safari e o menu
 // inferior nasceria escondido atrás dela.
@@ -37,10 +37,7 @@ export function AuthLayout({ titulo = '', subtitulo, nomeUsuario, totalMembros, 
       <div className="flex min-h-0 flex-1">
         {/* Rail de ícones — visível apenas em lg+ */}
         <div className="hidden h-full lg:flex">
-          <Sidebar
-            nomeUsuario={nomeUsuario}
-            onAbrirConta={() => setMenuAberto(true)}
-          />
+          <Sidebar />
         </div>
 
         <main className="flex-1 overflow-y-auto">
@@ -59,8 +56,6 @@ export function AuthLayout({ titulo = '', subtitulo, nomeUsuario, totalMembros, 
       <MenuConta
         aberto={menuAberto}
         onFechar={() => setMenuAberto(false)}
-        nomeUsuario={nomeUsuario}
-        totalMembros={totalMembros}
       />
     </div>
   )

@@ -7,6 +7,7 @@ import { useRouter } from 'next/navigation'
 import dynamic from 'next/dynamic'
 import { Target, Plus } from 'lucide-react'
 import { Button } from '@/components/ui/button'
+import { BotaoAdicionar } from '@/components/ui/BotaoAdicionar'
 import { cn } from '@/lib/utils'
 import {
   criarObjetivo,
@@ -478,23 +479,15 @@ export function ObjetivosLista({ objetivos: objs, arquivadosConcluidos, zona, mo
         {/* Coluna lateral no computador (visível sem rolar); embaixo no celular */}
         <aside className="flex flex-col gap-6 lg:sticky lg:top-6">
           {/* CTA principal no computador; no celular é o botão flutuante abaixo */}
-          <Button onClick={() => handleAbrirModal(tabAtiva)} className="hidden w-full lg:inline-flex">
+          <Button onClick={() => handleAbrirModal(tabAtiva)} className="hidden self-end lg:inline-flex">
             <Plus className="size-4" aria-hidden />
             Novo objetivo
           </Button>
           <ConquistasAno conquistas={conquistas} />
         </aside>
 
-        {/* Botão flutuante (padrão de app) só no celular, acima do menu inferior */}
-        <button
-          type="button"
-          onClick={() => handleAbrirModal(tabAtiva)}
-          aria-label="Novo objetivo"
-          className="fixed bottom-24 left-5 z-30 flex size-14 items-center justify-center rounded-full bg-mt-green-dark text-mt-off-white shadow-mt-2 transition-transform active:scale-95 focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-offset-2 focus-visible:outline-mt-green-dark lg:hidden"
-          style={{ marginBottom: 'env(safe-area-inset-bottom)' }}
-        >
-          <Plus className="size-6" aria-hidden />
-        </button>
+        {/* Botão flutuante, à direita, só no celular, acima do menu inferior */}
+        <BotaoAdicionar onClick={() => handleAbrirModal(tabAtiva)} rotulo="Novo objetivo" />
       </div>
 
       <ObjetivoModal

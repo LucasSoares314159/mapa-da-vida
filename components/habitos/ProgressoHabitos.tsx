@@ -139,12 +139,12 @@ export function ProgressoHabitos({
   return (
     <div className="pagina pagina-media flex flex-col">
       {/* Título — sem breadcrumb no mobile porque o menu inferior está fixo */}
-      <CabecalhoPagina titulo="Consistência" subtitulo="Acompanhe a constância dos seus hábitos." />
+      <CabecalhoPagina titulo="Consistência" />
 
       {vazio ? (
         <div className="card-mt flex flex-col items-start gap-4 p-card-lg">
           <h2 className="text-subtitulo text-mt-green-dark">Sua consistência começa no primeiro hábito</h2>
-          <p className="apoio">crie um hábito e marque o primeiro dia. é daqui que sai a sua constância.</p>
+          <p className="apoio">crie um hábito e marque o primeiro dia.</p>
           <Button asChild>
             <Link href="/habitos/novo">Criar primeiro hábito</Link>
           </Button>

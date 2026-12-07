@@ -41,7 +41,7 @@ export default async function AdminPage({
     .sort((a, b) => b.dropoff - a.dropoff)[0]
 
   return (
-    <AuthLayout titulo="Back Office" subtitulo="Visão geral da plataforma." nomeUsuario={nomeUsuario} totalMembros={totalMembros}>
+    <AuthLayout titulo="Back Office" nomeUsuario={nomeUsuario} totalMembros={totalMembros}>
       <div className="mx-auto flex w-full max-w-5xl flex-col gap-8 px-6 py-8">
 
         <Link

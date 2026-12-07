@@ -40,7 +40,7 @@ export function MomentoVida({ momento }: Props) {
         <CabecalhoPagina
           semMargem
           titulo="Meu Momento de Vida"
-          subtitulo="Antes dos objetivos, antes da rotina: qual é a fase que você está vivendo agora? Esse é o princípio que guia todo o resto."
+          subtitulo="Qual é a fase que você está vivendo agora? Ela guia seus objetivos e sua rotina."
         />
 
         {editando ? (

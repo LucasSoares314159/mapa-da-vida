@@ -47,7 +47,6 @@ export function TrilhaConteudo({ userId, onboarding, nomeUsuario, aulasConcluida
       <CabecalhoPagina
         semMargem
         titulo={<>Boas-vindas, {primeiroNome}.</>}
-        subtitulo="Siga a trilha no seu ritmo, um módulo de cada vez."
       />
 
       <ComecePorAqui userId={userId} aulasConcluidas={concluidas} servidor={onboarding} />

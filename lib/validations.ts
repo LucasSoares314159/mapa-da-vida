@@ -133,3 +133,12 @@ export const habitoSchema = z.object({
 
 export type HabitoInput = z.input<typeof habitoSchema>
 export type HabitoData = z.output<typeof habitoSchema>
+
+export const alterarSenhaSchema = z.object({
+  senhaAtual: z.string().min(1, 'Informe a senha atual'),
+  senha: z.string().min(6, 'A senha deve ter pelo menos 6 caracteres'),
+  confirmarSenha: z.string(),
+}).refine((data) => data.senha === data.confirmarSenha, {
+  message: 'As senhas não coincidem',
+  path: ['confirmarSenha'],
+})

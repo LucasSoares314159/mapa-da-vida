@@ -36,7 +36,7 @@ export default async function AdminModulosPage() {
         <CabecalhoPagina
           semMargem
           titulo="Conteúdo dos módulos"
-          subtitulo="Escolha um módulo para editar o texto que os alunos leem."
+          subtitulo="Escolha um módulo para editar."
         />
 
         <div

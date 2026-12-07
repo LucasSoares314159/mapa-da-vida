@@ -2,7 +2,7 @@
 
 import Link from 'next/link'
 import { usePathname } from 'next/navigation'
-import { Mail, Map, Menu, MessageCircle, Users, Youtube } from 'lucide-react'
+import { Mail, Map, Menu, MessageCircle, Settings, Users, Youtube } from 'lucide-react'
 import { Dica } from '@/components/Dica'
 import { ABAS } from '@/lib/navegacao'
 import { cn } from '@/lib/utils'
@@ -15,8 +15,7 @@ type Props = {
   onMenuClick?: () => void
 }
 
-export function Header({ nomeUsuario, totalMembros, onMenuClick }: Props) {
-  const inicial = nomeUsuario.trim().charAt(0).toUpperCase()
+export function Header({ totalMembros, onMenuClick }: Props) {
   const pathname = usePathname()
 
   return (
@@ -83,17 +82,14 @@ export function Header({ nomeUsuario, totalMembros, onMenuClick }: Props) {
           <span className="hidden sm:inline">Grupo do WhatsApp</span>
         </Link>
 
-        {/* No celular o avatar abre o menu "Mais"; no desktop o avatar está no rail. */}
-        <button
-          type="button"
-          onClick={onMenuClick}
-          aria-label="Abrir menu da conta"
-          className="flex size-11 items-center justify-center rounded-full focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-mt-green-dark lg:hidden"
+        {/* Celular: engrenagem leva às configurações; no desktop ela fica no rail. */}
+        <Link
+          href="/configuracoes"
+          aria-label="Configurações"
+          className="flex size-11 items-center justify-center rounded-full text-mt-green-dark focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-mt-green-dark lg:hidden"
         >
-          <span className="flex size-8 items-center justify-center rounded-full bg-mt-green-sup font-heading text-sm font-bold text-mt-green-dark">
-            {inicial}
-          </span>
-        </button>
+          <Settings className="size-5" aria-hidden />
+        </Link>
       </div>
     </header>
 

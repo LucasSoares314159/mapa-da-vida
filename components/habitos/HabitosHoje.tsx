@@ -56,7 +56,6 @@ export function HabitosHoje({ dataLabel, habitos, podeCriar, diasFeitos, hoje }:
         semMargem
         sobretitulo={<span className="first-letter:uppercase">{dataLabel}</span>}
         titulo="Hoje"
-        subtitulo="Marque o que você cumpriu hoje."
         acao={
           habitos.length > 0 ? (
             <span className="font-heading text-subtitulo font-medium text-mt-green-dark">

@@ -139,10 +139,6 @@ export function FormularioHabito({ habito, statusPorArea }: Props) {
       </div>
 
       <form onSubmit={salvar} noValidate className="flex flex-col gap-9">
-        {!editando && (
-          <p className="apoio -mt-4">comece com poucos. três hábitos que você cumpre valem mais que dez que você evita.</p>
-        )}
-
         {/* Nome */}
         <div className="flex flex-col gap-2">
           <div className="flex items-baseline justify-between">

@@ -106,7 +106,6 @@ export function EditorConteudoModulo({ moduloId, moduloTitulo, blocosIniciais }:
         <CabecalhoPagina
           semMargem
           titulo={moduloTitulo}
-          subtitulo="Edite o conteúdo escrito que os alunos leem nesta aula."
         />
 
         <div className="flex shrink-0 items-center gap-2">

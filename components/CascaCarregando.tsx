@@ -31,7 +31,7 @@ export function CascaCarregando({ titulo, largura = 'media', semCabecalho, child
 
       <div className="flex min-h-0 flex-1">
         <div className="hidden h-full lg:flex">
-          <Sidebar nomeUsuario="" />
+          <Sidebar />
         </div>
 
         <main className="flex-1 overflow-y-auto" aria-busy="true">

@@ -35,7 +35,6 @@ export default async function DashboardPage() {
       <div className="pagina pagina-dupla">
         <CabecalhoPagina
           titulo="Seus mapas"
-          subtitulo="Acompanhe a evolução das suas áreas de vida."
         />
 
         <div className="grid grid-cols-1 items-start gap-6 lg:grid-cols-[minmax(0,1fr)_320px]">
