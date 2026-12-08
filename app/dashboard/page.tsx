@@ -38,15 +38,15 @@ export default async function DashboardPage() {
         />
 
         <div className="grid grid-cols-1 items-start gap-6 lg:grid-cols-[minmax(0,1fr)_320px]">
-          {/* Coluna principal: a lista é o conteúdo, sem gráfico empurrando-a */}
+          {/* Coluna principal: evolução no topo, depois a lista de mapas */}
           <div className="flex min-w-0 flex-col gap-6">
+            <EvolucaoMapas mapas={mapas} />
             <DashboardLista mapas={mapas} />
           </div>
 
-          {/* Coluna lateral: resumo e evolução ao lado da lista no computador */}
+          {/* Coluna lateral: resumo dos últimos 12 meses e CTA */}
           <aside className="flex flex-col gap-6">
             <DashboardResumo mapas={mapas} />
-            <EvolucaoMapas mapas={mapas} />
           </aside>
         </div>
       </div>

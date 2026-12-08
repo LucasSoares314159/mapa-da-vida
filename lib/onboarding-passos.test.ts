@@ -6,7 +6,7 @@ const estados = (feitos: string[]): EstadoPasso[] =>
 
 describe('onboarding-passos', () => {
   it('a ordem é a definida pelo produto', () => {
-    expect(ORDEM_PASSOS).toEqual(['prefacio', 'mapa', 'whatsapp', 'app', 'momento', 'objetivo', 'habito'])
+    expect(ORDEM_PASSOS).toEqual(['prefacio', 'mapa', 'whatsapp', 'momento', 'objetivo', 'habito', 'app'])
   })
 
   it('o "agora" é o primeiro pendente, mesmo com passos adiante já feitos', () => {
