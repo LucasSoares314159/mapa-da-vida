@@ -8,7 +8,7 @@
  */
 export type IdPasso = 'prefacio' | 'mapa' | 'whatsapp' | 'app' | 'momento' | 'objetivo' | 'habito'
 
-export const ORDEM_PASSOS: IdPasso[] = ['prefacio', 'mapa', 'whatsapp', 'app', 'momento', 'objetivo', 'habito']
+export const ORDEM_PASSOS: IdPasso[] = ['prefacio', 'mapa', 'whatsapp', 'momento', 'objetivo', 'habito', 'app']
 
 /** Dados do servidor que concluem passos sozinhos. */
 export type ProgressoServidor = {
