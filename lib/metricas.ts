@@ -1,7 +1,7 @@
 import { createAdminSupabaseClient } from './supabase-admin'
 import { MODULOS } from './modulos'
 import { moduloIdParaIndice } from './progresso'
-import { constancia, diaDeHoje, inicioDaSemana, somarDias, SEMANAS_CONSTANCIA } from './habitos'
+import { constancia, diaDeHoje, inicioDoRecorteConstancia, somarDias } from './habitos'
 import type { Habito, RegistroHabito } from '@/types'
 
 /**
@@ -120,7 +120,7 @@ export type ResumoHabitos = {
   ativos7d: number
   /** Média de hábitos ativos entre quem adotou. */
   mediaAtivos: number
-  /** Média da constância das 4 semanas fechadas, entre quem já tem semana fechada. */
+  /** Média da constância dos últimos 30 dias, entre quem tem hábito com 7+ dias de vida. */
   constanciaMedia: number | null
   /** Quantos alunos entram nessa média. */
   comConstancia: number
@@ -265,11 +265,11 @@ export async function carregarMetricas(periodo: Periodo = {}): Promise<Metricas>
     sb.from('objetivos').select('user_id, criado_em'),
     sb.from('rotinas').select('user_id, atualizado_em'),
     sb.from('habitos').select('id, user_id, meta_semanal, criado_em, arquivado_em'),
-    // Constância compara 4 semanas fechadas: basta o recorte de 8 semanas + a atual.
+    // A constância compara duas janelas de 30 dias: basta o recorte de 60 dias.
     sb
       .from('habito_registros')
       .select('habito_id, user_id, dia, status')
-      .gte('dia', somarDias(inicioDaSemana(diaDeHoje()), -7 * SEMANAS_CONSTANCIA * 2)),
+      .gte('dia', inicioDoRecorteConstancia(diaDeHoje())),
   ])
 
   // Contas internas (testes, equipe) ficam fora de todas as métricas — a

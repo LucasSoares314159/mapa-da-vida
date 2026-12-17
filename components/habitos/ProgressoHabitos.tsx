@@ -2,7 +2,7 @@
 
 import { useMemo, useState, useTransition } from 'react'
 import Link from 'next/link'
-import { Check, Rocket } from 'lucide-react'
+import { Check, Info, Rocket } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import {
   Dialog,
@@ -92,6 +92,7 @@ export function ProgressoHabitos({
   const [feitos, setFeitos] = useState<Set<string>>(() => new Set(feitosSet))
   const [pending, startTransition] = useTransition()
   const [aviso, setAviso] = useState('')
+  const [explicando, setExplicando] = useState(false)
   // Hábito recém-marcado no modal — dispara a animação dopaminérgica
   const [habitoMarcado, setHabitoMarcado] = useState<string | null>(null)
 
@@ -140,7 +141,7 @@ export function ProgressoHabitos({
   // Número de constância a exibir
   const pctConstancia = constancia.atual ?? constancia7Dias
   const labelConstancia =
-    constancia.atual !== null ? 'constância (4 sem.)' :
+    constancia.atual !== null ? 'constância (30 dias)' :
     constancia7Dias !== null ? 'constância (7 dias)' : 'constância'
 
   return (
@@ -270,25 +271,24 @@ export function ProgressoHabitos({
                 <span className="font-heading text-subtitulo font-medium text-mt-green-dark">{checksEsteMes}</span>
                 <span className="text-xs text-mt-apoio">{checksEsteMes === 1 ? 'check este mês' : 'checks este mês'}</span>
               </div>
-              {/* Constância */}
-              <div className="card-mt flex flex-col justify-between gap-2 p-4" aria-label="Constância">
-                {pctConstancia !== null ? (
-                  <>
-                    <span className="font-heading text-subtitulo font-medium text-mt-green-dark">{pctConstancia}%</span>
-                    <span className="text-xs text-mt-apoio">{labelConstancia}</span>
-                  </>
-                ) : (
-                  <>
-                    <span className="font-heading text-subtitulo font-medium text-mt-green-dark">—</span>
-                    <span className="text-xs text-mt-apoio">constância</span>
-                  </>
-                )}
-              </div>
+              {/* Constância: o toque abre a explicação. Tooltip não existe no celular. */}
+              <button
+                type="button"
+                onClick={() => setExplicando(true)}
+                aria-label={`Constância${pctConstancia !== null ? `: ${pctConstancia}%` : ''}. Toque para entender como é calculada.`}
+                className="card-mt relative flex flex-col justify-between gap-2 p-4 text-left transition-colors active:bg-mt-green-sup"
+              >
+                <Info className="absolute right-3 top-3 size-4 text-mt-apoio" strokeWidth={1.8} aria-hidden />
+                <span className="font-heading text-subtitulo font-medium text-mt-green-dark">
+                  {pctConstancia !== null ? `${pctConstancia}%` : '—'}
+                </span>
+                <span className="text-xs text-mt-apoio">{pctConstancia !== null ? labelConstancia : 'constância'}</span>
+              </button>
             </div>
           </div>
 
           {constancia.atual === null && constancia7Dias !== null && (
-            <p className="text-sm text-mt-apoio">A constância por semana aparece após a primeira semana completa (seg a dom).</p>
+            <p className="text-sm text-mt-apoio">A constância dos 30 dias aparece quando um hábito completa 7 dias.</p>
           )}
 
           {/* 3. Por hábito */}
@@ -421,6 +421,39 @@ export function ProgressoHabitos({
             {aviso && (
               <p className="text-sm text-red-600">{aviso}</p>
             )}
+          </div>
+        </DialogContent>
+      </Dialog>
+
+      <Dialog open={explicando} onOpenChange={setExplicando}>
+        <DialogContent>
+          <div className="flex min-h-0 flex-col gap-5 overflow-y-auto p-6">
+          <DialogHeader>
+            <DialogTitle>Como a constância é calculada</DialogTitle>
+            <DialogDescription>
+              O que você fez, comparado com o que combinou, nos últimos 30 dias.
+            </DialogDescription>
+          </DialogHeader>
+          <ul className="flex flex-col gap-3 text-sm text-mt-black">
+            <li>
+              <strong>O combinado é a sua meta.</strong> Hábito diário: 30 dias pedem 30 checks. Hábito de 3x por
+              semana: pedem cerca de 13. Se você fez 15 de 30, são 50%.
+            </li>
+            <li>
+              <strong>Marcar hoje já mexe no número.</strong> Enquanto você não marca, a conta termina ontem, então ela
+              não cai de manhã.
+            </li>
+            <li>
+              <strong>Passar da meta ajuda.</strong> Uma semana forte compensa uma fraca dentro dos 30 dias, mas o
+              total nunca passa de 100%.
+            </li>
+            <li>
+              <strong>Vários hábitos somam.</strong> Cada um pesa pela própria meta.
+            </li>
+            <li>
+              <strong>Hábito novo entra com 7 dias.</strong> Antes disso, um check a mais ou a menos mudaria tudo.
+            </li>
+          </ul>
           </div>
         </DialogContent>
       </Dialog>
