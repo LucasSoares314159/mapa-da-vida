@@ -1,7 +1,6 @@
 'use client'
 
 import { useEffect, useMemo, useState } from 'react'
-import Link from 'next/link'
 import { AnimatePresence, motion } from 'motion/react'
 import { ChevronDown } from 'lucide-react'
 import type { Diagnostico } from '@/lib/analise'
@@ -36,7 +35,7 @@ const TRANSICAO = { duration: 0.7, ease: [0.16, 1, 0.3, 1] } as const
  * O avanço é por clique (não automático) para que cada pessoa leia no próprio
  * ritmo — o texto varia bastante de tamanho conforme o mapa.
  */
-export function RevelacaoDiagnostico({ mapaId, diagnostico, areas, onVerMapa }: Props) {
+export function RevelacaoDiagnostico({ diagnostico, areas, onVerMapa }: Props) {
   const etapas = useMemo<Etapa[]>(
     () => [
       { tipo: 'retrato' },
@@ -84,7 +83,7 @@ export function RevelacaoDiagnostico({ mapaId, diagnostico, areas, onVerMapa }: 
           {etapa.tipo === 'area' && <TelaArea area={diagnostico.areasDestacadas[etapa.indice]} />}
 
           {etapa.tipo === 'acoes' && (
-            <TelaAcoes mapaId={mapaId} onVerMapa={onVerMapa} diagnostico={diagnostico} />
+            <TelaAcoes onVerMapa={onVerMapa} diagnostico={diagnostico} />
           )}
         </motion.div>
       </AnimatePresence>
@@ -141,11 +140,9 @@ function TelaArea({ area }: { area: Diagnostico['areasDestacadas'][number] }) {
 
 /** Tela final: contagem de status e os caminhos possíveis a partir daqui. */
 function TelaAcoes({
-  mapaId,
   onVerMapa,
   diagnostico,
 }: {
-  mapaId: string
   onVerMapa: () => void
   diagnostico: Diagnostico
 }) {
@@ -192,13 +189,6 @@ function TelaAcoes({
           Ver mapa completo →
         </button>
 
-        <Link
-          href={`/diagnostico/${mapaId}`}
-          onClick={(e) => e.stopPropagation()}
-          className="text-sm font-medium text-mt-off-white/75 underline decoration-mt-green underline-offset-4 transition-colors hover:text-mt-off-white"
-        >
-          Ver diagnóstico completo
-        </Link>
       </div>
     </div>
   )

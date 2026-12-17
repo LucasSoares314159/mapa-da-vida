@@ -38,7 +38,7 @@ export async function salvarRotina(
   }
 
   if (mapaId) {
-    return { redirectTo: `/diagnostico/${mapaId}` }
+    return { redirectTo: `/mapa/${mapaId}` }
   }
 
   return { success: true }

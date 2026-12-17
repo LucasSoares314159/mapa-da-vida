@@ -3,20 +3,19 @@
 import { useState } from 'react'
 import dynamic from 'next/dynamic'
 import Link from 'next/link'
-import { ArrowLeft, BookOpen, FileText, Sparkles } from 'lucide-react'
+import { ArrowLeft, BookOpen, Sparkles } from 'lucide-react'
 import { buttonVariants } from '@/components/ui/button'
 import { RevelacaoDiagnostico } from './RevelacaoDiagnostico'
 import type { Diagnostico } from '@/lib/analise'
 import type { Mapa } from '@/types'
+import type { AreaAnotacao } from '@/app/actions/anotacoes'
 
 /**
- * O fluxograma carrega só quando a aba é aberta.
- *
- * MapaFlow puxa @xyflow/react e seu CSS; importado de forma estática, ninguém
- * via o diagnóstico até todo o fluxograma baixar — mesmo sem nunca abrir esta
- * aba, que é o caso da maioria no primeiro acesso.
+ * MapaGrafo entra por dynamic: puxa a lógica de canvas e física de simulação.
+ * Importado estaticamente, ninguém veria o diagnóstico até tudo baixar — mesmo
+ * sem abrir a aba do grafo, que é o caso da maioria no primeiro acesso.
  */
-const MapaFlow = dynamic(() => import('./MapaFlow').then((m) => m.MapaFlow), {
+const MapaGrafo = dynamic(() => import('./MapaGrafo').then((m) => m.MapaGrafo), {
   ssr: false,
   loading: () => (
     <div className="flex min-h-[60vh] items-center justify-center">
@@ -31,23 +30,19 @@ const MapaFlow = dynamic(() => import('./MapaFlow').then((m) => m.MapaFlow), {
 type Props = {
   mapa: Mapa
   diagnostico: Diagnostico
+  anotacoes: AreaAnotacao[]
 }
 
 type Visualizacao = 'diagnostico' | 'mapa'
 
-export function RevelacaoMapa({ mapa, diagnostico }: Props) {
+export function RevelacaoMapa({ mapa, diagnostico, anotacoes }: Props) {
   const [visualizacao, setVisualizacao] = useState<Visualizacao>('diagnostico')
 
   return (
     <div>
-      {/* Header sticky — permanece visível durante o scroll */}
-      <header
-        className="sticky top-0 z-50 bg-white border-b-linha border-mt-border"
-      >
-        <div
-          className="mx-auto grid h-[52px] max-w-5xl grid-cols-[1fr_auto_1fr] items-center px-5"
-        >
-          {/* Botão Dashboard */}
+      {/* Header sticky */}
+      <header className="sticky top-0 z-50 bg-white border-b-linha border-mt-border">
+        <div className="mx-auto grid h-[52px] max-w-5xl grid-cols-[1fr_auto_1fr] items-center px-5">
           <Link
             href="/dashboard"
             className="flex items-center gap-1.5 text-sm font-medium text-mt-green-dark transition-colors hover:text-mt-green"
@@ -56,12 +51,10 @@ export function RevelacaoMapa({ mapa, diagnostico }: Props) {
             Dashboard
           </Link>
 
-          {/* Título central */}
           <h1 className="whitespace-nowrap text-center font-heading text-[17px] font-bold text-mt-green-dark">
             Mapa da Vida
           </h1>
 
-          {/* Alterna entre diagnóstico e mapa visual */}
           <div className="flex justify-end">
             {visualizacao === 'diagnostico' ? (
               <button
@@ -72,13 +65,12 @@ export function RevelacaoMapa({ mapa, diagnostico }: Props) {
                 Ver mapa completo
               </button>
             ) : (
-              <Link
-                href={`/diagnostico/${mapa.id}`}
+              <button
+                onClick={() => setVisualizacao('diagnostico')}
                 className="flex items-center gap-1.5 rounded-full bg-mt-green-dark px-3 py-1.5 text-xs font-medium text-mt-off-white transition-opacity hover:opacity-90"
               >
-                <FileText className="size-3.5" />
                 Ver diagnóstico
-              </Link>
+              </button>
             )}
           </div>
         </div>
@@ -92,29 +84,17 @@ export function RevelacaoMapa({ mapa, diagnostico }: Props) {
           onVerMapa={() => setVisualizacao('mapa')}
         />
       ) : (
-        <div className="flex flex-col">
-          {/* Altura explícita: MapaFlow se dimensiona com height:100%, que
-              resolve para zero dentro de um pai sem altura definida — era o que
-              deixava o fluxograma invisível. */}
-          <div className="h-[calc(100vh-52px-164px)] min-h-[320px]">
-            <MapaFlow mapa={mapa} minimal />
+        <div className="flex flex-col" style={{ height: 'calc(100vh - 52px)' }}>
+          <div className="flex-1 overflow-hidden">
+            <MapaGrafo
+              mapa={mapa}
+              anotacoes={anotacoes}
+              onNovoMapa={() => window.location.href = '/mapa/novo'}
+            />
           </div>
 
-          {/* Saídas da tela do mapa. Sem elas a pessoa fica sem caminho óbvio:
-              o diagnóstico completo ficava num link de 12px no header, e não
-              havia nenhuma rota de volta para o conteúdo da Trilha. */}
-          <div
-            className="flex flex-col gap-3 px-6 py-6 border-t-linha border-mt-border bg-white"
-          >
+          <div className="flex flex-col gap-3 px-6 py-5 border-t-linha border-mt-border bg-white flex-shrink-0">
             <div className="mx-auto flex w-full max-w-md flex-col gap-3">
-              <Link
-                href={`/diagnostico/${mapa.id}`}
-                className={buttonVariants({ size: 'lg' })}
-              >
-                <FileText className="size-4" />
-                Ver diagnóstico completo
-              </Link>
-
               <Link
                 href="/content"
                 className={buttonVariants({ variant: 'outline', size: 'lg' })}

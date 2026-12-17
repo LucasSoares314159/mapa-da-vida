@@ -333,9 +333,9 @@ export default function CalculadoraRotina({ defaultValues, mapas = [], mapaId }:
           <p className="text-sm text-mt-green font-medium mb-4">
             ✓ Rotina vinculada ao mapa com sucesso!
           </p>
-          <Link href={`/diagnostico/${linkedMapId}`}>
+          <Link href={`/mapa/${linkedMapId}`}>
             <Button className="focus-visible:outline-mt-off-white">
-              Ver diagnóstico →
+              Ver mapa →
             </Button>
           </Link>
         </div>
