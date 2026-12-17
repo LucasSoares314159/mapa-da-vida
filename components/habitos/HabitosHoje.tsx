@@ -2,7 +2,7 @@
 
 import { useState } from 'react'
 import Link from 'next/link'
-import { Check, ChevronRight, Plus } from 'lucide-react'
+import { Check, ChevronRight, Plus, Rocket } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import { useMarcarHabitos, type HabitoDoDia } from '@/hooks/useMarcarHabitos'
 import { cn } from '@/lib/utils'
@@ -162,8 +162,26 @@ export function HabitosHoje({ dataLabel, habitos, podeCriar, diasFeitos, hoje }:
 
       <div role="status" aria-live="polite" className="pointer-events-none fixed inset-x-4 bottom-24 z-40 lg:bottom-6 flex justify-center">
         {aviso && (
-          <span className="animate-habito-entrar rounded-elemento bg-mt-green-dark px-4 py-3 text-sm text-mt-off-white shadow-mt-2 motion-reduce:animate-none">
-            {aviso}
+          <span
+            key={aviso.titulo + (aviso.texto ?? '')}
+            className={cn(
+              'animate-habito-entrar rounded-elemento bg-mt-green-dark px-4 py-3 text-sm text-mt-off-white shadow-mt-2 motion-reduce:animate-none',
+              aviso.foguete && 'flex max-w-sm items-center gap-3'
+            )}
+          >
+            {aviso.foguete && (
+              <span aria-hidden className="flex size-10 shrink-0 animate-habito-pop items-center justify-center rounded-full bg-mt-yellow text-mt-green-dark motion-reduce:animate-none">
+                <Rocket className="size-5" strokeWidth={2.2} />
+              </span>
+            )}
+            {aviso.texto ? (
+              <span className="flex flex-col gap-0.5">
+                <span className="font-semibold">{aviso.titulo}</span>
+                <span className="text-mt-off-white/80">{aviso.texto}</span>
+              </span>
+            ) : (
+              aviso.titulo
+            )}
           </span>
         )}
       </div>

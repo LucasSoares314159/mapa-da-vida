@@ -93,7 +93,7 @@ npm run build             # só com o dev parado
 |---|---|---|
 | `/` | Landing page | pública |
 | `/auth/*` | login, cadastro, esqueci/redefinir senha, verificar e-mail, callback | pública |
-| `/content` | Trilha: faixa de hábitos de hoje, módulos e materiais | ✅ |
+| `/content` | Trilha: módulos e materiais | ✅ |
 | `/content/modulo/[id]` | Aula individual | ✅ |
 | `/content/material/[id]` | Material de apoio — quadro do Excalidraw | ✅ |
 | `/mapa/novo` → `/mapa/[id]` | Fluxo conversacional do AHA moment | ✅ |
@@ -136,7 +136,7 @@ uma página que só se defende com `getUser()` funciona, mas perde esse refresh.
   /admin          Kpi · Funil · PainelMetricas · TabelaAlunos · Dedicacao · DistribuicaoModulos
   /mapa           MapaFlow · RevelacaoMapa · RevelacaoDiagnostico · AreaDestaqueOverlay
   /               AuthLayout · Header · Sidebar · NavInferior · MenuConta · RegistroServiceWorker · PassosInstalacao (e o resto)
-  /habitos        HabitosHoje · FaixaHabitos · CirculoHabito · FormularioHabito · ProgressoHabitos · ConviteInstalar · iconesHabito
+  /habitos        HabitosHoje · CirculoHabito · FormularioHabito · ProgressoHabitos · ConviteInstalar · iconesHabito
   /lp
 /lib              ver tabela abaixo
 /emails           6 templates react-email
@@ -393,15 +393,9 @@ setas, e o status nunca é comunicado só por cor.
 ## Monitor de Hábitos
 
 Feature de **novembro/2026**: tela Hoje (`/habitos`), criação e edição, progresso,
-faixa no topo da Trilha, menu inferior no celular e app instalável. Protótipo aprovado:
+menu inferior no celular e app instalável. Protótipo aprovado:
 grade de círculos, segurar para marcar, celebração forte. **Adesão baixa nas primeiras
 semanas é esperada**, não gargalo; o `/admin` mostra a data do primeiro hábito criado.
-
-**A faixa "Hábitos de hoje" fica no topo de `/content`**, logo abaixo das boas-vindas:
-é onde a pessoa já passa todo dia, e marcar dali dispensa lembrete. Usa o mesmo
-`CirculoHabito` (tamanho compacto) e a mesma lógica da tela Hoje (`useMarcarHabitos`).
-A tela cheia de "dia completo" fica só em `/habitos`; na faixa, o fechamento do dia é
-um aviso.
 
 **Recompensa sem punição.** A celebração ao marcar é deliberadamente forte; falhar não
 tem consequência visual nenhuma. Nada zera: não há streak. O número de destaque do
@@ -432,7 +426,7 @@ anterior do mesmo hábito. Se a gravação falhar, a tela desfaz a marcação s�
 mostrar o estado que falhou.
 
 **Toda action de hábito chama `revalidatePath`** depois de gravar (`/habitos` como layout e
-`/content`, pela faixa). Sem isso, o Router Cache do Next 14 guarda por ~30s a tela baixada
+`/content`, que já mostrou uma faixa de hábitos). Sem isso, o Router Cache do Next 14 guarda por ~30s a tela baixada
 antes da marcação: a pessoa marca, vai para a Trilha, volta pelo menu e vê o hábito
 desmarcado, embora o banco tenha o registro. Foram as primeiras actions do projeto a
 revalidar; outra tela otimista que mostre o mesmo sintoma (Objetivos, por exemplo) pede o
@@ -465,6 +459,22 @@ anteriores"). Vermelho ali seria a punição que a feature evita; a informação
 
 **A constância da tela Hoje não muda ao marcar.** É de propósito: ela olha só semanas
 fechadas. O que reage na hora é o anel da semana e o "X de Y hoje".
+
+**Além da meta (dezembro/2026).** Marcar depois de bater a meta semanal sempre foi
+possível (um registro por dia, nada bloqueia), mas era invisível: o anel para na meta e o
+rótulo ficava em "semana cumprida". Agora o excedente vira recompensa própria: selo "+N"
+com foguete no círculo, comemoração `alem` (som e vibração próprios, foguete decolando) e
+o aviso "+1 além da meta! Você é incrível, ninguém vence a pessoa consistente." No
+progresso, o foguete marca os dias além da meta no calendário e na janela do dia.
+- **O excedente não entra na constância** — ela segue com `min(feitos, meta)`. É prêmio à
+  parte, não crédito para a semana fraca seguinte.
+- **Quais dias são "além" segue a ordem do calendário, não a da marcação**
+  (`chavesAlemDaMeta()` em `lib/habitos.ts`): marcar um dia antigo depois não muda quais
+  dias da semana ganham o foguete.
+- **Continua um registro por dia.** "5x na semana" é 5 dias; duas vezes no mesmo dia
+  exigiria mudar a PK de `habito_registros` e a regra de contagem.
+- Meta 7x nunca tem foguete: não existe dia além do sétimo.
+- "Dia completo" tem prioridade sobre o aviso do foguete quando os dois coincidem.
 
 ### Navegação no celular (novembro/2026)
 

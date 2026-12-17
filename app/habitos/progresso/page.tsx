@@ -74,6 +74,7 @@ export default async function ProgressoHabitosPage() {
       areaLabel: `${pilarDaArea(h.area)} · ${h.area}`,
       status: statusPorArea[h.area],
       placar: placarDoHabito(h, registros, hoje),
+      meta: h.meta_semanal,
       criado_em: h.criado_em,
       arquivado_em: h.arquivado_em ?? null,
     }))

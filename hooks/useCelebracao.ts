@@ -10,19 +10,22 @@ import { useCallback, useEffect, useRef, useState } from 'react'
 
 export const CHAVE_SOM_HABITOS = 'habitos-som'
 
-export type TipoCelebracao = 'marcar' | 'semana' | 'dia'
+export type TipoCelebracao = 'marcar' | 'semana' | 'alem' | 'dia'
 
 // Notas (Hz) de cada momento: duas ao marcar, três ao fechar a semana, quatro
-// no dia completo. Intervalos de quinta e oitava soam como "acerto".
+// subindo além da meta (o foguete decolando) e quatro no dia completo.
+// Intervalos de quinta e oitava soam como "acerto".
 const NOTAS: Record<TipoCelebracao, number[]> = {
   marcar: [783.99, 1174.66],
   semana: [659.25, 987.77, 1318.51],
+  alem: [783.99, 987.77, 1174.66, 1567.98],
   dia: [659.25, 783.99, 987.77, 1318.51],
 }
 
 const VIBRACAO: Record<TipoCelebracao, number | number[]> = {
   marcar: 15,
   semana: [15, 40, 25],
+  alem: [12, 30, 12, 30, 40],
   dia: [18, 50, 18, 50, 30],
 }
 
