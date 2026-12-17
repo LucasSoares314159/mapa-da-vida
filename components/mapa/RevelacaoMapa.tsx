@@ -32,11 +32,12 @@ type Props = {
   mapa: Mapa
   diagnostico: Diagnostico
   anotacoes: AreaAnotacao[]
+  todosMapas: Mapa[]
 }
 
 type Visualizacao = 'diagnostico' | 'mapa'
 
-export function RevelacaoMapa({ mapa, diagnostico, anotacoes }: Props) {
+export function RevelacaoMapa({ mapa, diagnostico, anotacoes, todosMapas }: Props) {
   const searchParams = useSearchParams()
   const [visualizacao, setVisualizacao] = useState<Visualizacao>(
     searchParams.get('view') === 'mapa' ? 'mapa' : 'diagnostico'
@@ -93,6 +94,7 @@ export function RevelacaoMapa({ mapa, diagnostico, anotacoes }: Props) {
             <MapaGrafo
               mapa={mapa}
               anotacoes={anotacoes}
+              todosMapas={todosMapas}
               onNovoMapa={() => window.location.href = '/mapa/novo'}
             />
           </div>

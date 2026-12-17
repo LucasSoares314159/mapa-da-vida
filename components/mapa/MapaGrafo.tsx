@@ -38,22 +38,43 @@ function extrairTermos(texto: string): string[] {
   return TERMOS.filter(term => t.includes(term))
 }
 
-function termosDeArea(area: NomeArea, anotacoes: AreaAnotacao[]): Set<string> {
-  const textos = anotacoes.filter(a => a.area === area).map(a => a.texto).join(' ')
+// Coleta todos os textos de uma área: anotações avulsas + observações de mapas anteriores
+function textosDeArea(area: NomeArea, anotacoes: AreaAnotacao[], todosMapas: Mapa[]): string[] {
+  const textos: string[] = []
+  for (const a of anotacoes) {
+    if (a.area === area && a.texto) textos.push(a.texto)
+  }
+  for (const mapa of todosMapas) {
+    const areaData = (mapa.areas ?? []).find(a => a.area === area)
+    if (areaData?.observacao) textos.push(areaData.observacao)
+  }
+  return textos
+}
+
+function termosDeArea(area: NomeArea, anotacoes: AreaAnotacao[], todosMapas: Mapa[]): Set<string> {
+  const textos = textosDeArea(area, anotacoes, todosMapas).join(' ')
   return new Set(extrairTermos(textos))
 }
 
-function trechoRelevante(area: NomeArea, termos: string[], anotacoes: AreaAnotacao[]): string {
-  const recentes = [...anotacoes].filter(a => a.area === area).sort(
-    (a, b) => new Date(b.criado_em).getTime() - new Date(a.criado_em).getTime()
-  )
-  for (const anotacao of recentes) {
+function trechoRelevante(area: NomeArea, termos: string[], anotacoes: AreaAnotacao[], todosMapas: Mapa[]): string {
+  // Prioriza anotações avulsas; depois observações de mapas (mais recentes primeiro)
+  const candidatos: { texto: string; data: string }[] = []
+  for (const a of anotacoes) {
+    if (a.area === area && a.texto) candidatos.push({ texto: a.texto, data: a.criado_em })
+  }
+  for (const mapa of todosMapas) {
+    const areaData = (mapa.areas ?? []).find(a => a.area === area)
+    if (areaData?.observacao) candidatos.push({ texto: areaData.observacao, data: mapa.criado_em })
+  }
+  candidatos.sort((a, b) => new Date(b.data).getTime() - new Date(a.data).getTime())
+
+  for (const { texto } of candidatos) {
     for (const termo of termos) {
-      const idx = anotacao.texto.toLowerCase().indexOf(termo)
+      const idx = texto.toLowerCase().indexOf(termo)
       if (idx === -1) continue
       const start = Math.max(0, idx - 40)
-      const end = Math.min(anotacao.texto.length, idx + termo.length + 60)
-      let trecho = (start > 0 ? '…' : '') + anotacao.texto.slice(start, end) + (end < anotacao.texto.length ? '…' : '')
+      const end = Math.min(texto.length, idx + termo.length + 60)
+      let trecho = (start > 0 ? '…' : '') + texto.slice(start, end) + (end < texto.length ? '…' : '')
       trecho = trecho.replace(new RegExp(`(${termo})`, 'gi'), '<mark>$1</mark>')
       return `"${trecho}"`
     }
@@ -65,9 +86,10 @@ interface Conexao { area: NomeArea; termos: string[]; trecho: string }
 
 function detectarConexoes(
   ativa: NomeArea,
-  anotacoes: AreaAnotacao[]
+  anotacoes: AreaAnotacao[],
+  todosMapas: Mapa[]
 ): Conexao[] {
-  const termosAtiva = termosDeArea(ativa, anotacoes)
+  const termosAtiva = termosDeArea(ativa, anotacoes, todosMapas)
   if (termosAtiva.size === 0) return []
 
   const nomes = Object.values(PILARES).flatMap(p => p.areas)
@@ -75,10 +97,10 @@ function detectarConexoes(
 
   for (const outra of nomes) {
     if (outra === ativa) continue
-    const termosOutra = termosDeArea(outra, anotacoes)
+    const termosOutra = termosDeArea(outra, anotacoes, todosMapas)
     const comuns = Array.from(termosAtiva).filter(t => termosOutra.has(t))
     if (comuns.length >= 1) {
-      const trecho = trechoRelevante(outra, comuns, anotacoes)
+      const trecho = trechoRelevante(outra, comuns, anotacoes, todosMapas)
       if (trecho) resultado.push({ area: outra, termos: comuns, trecho })
     }
   }
@@ -113,19 +135,59 @@ interface Link {
   strength: number
 }
 
+// ─── Timeline unificada ────────────────────────────────────────────────────────
+// Cada entrada pode vir de uma avaliação de mapa ou de uma anotação avulsa.
+interface EntradaTimeline {
+  tipo: 'avaliacao' | 'anotacao'
+  data: string        // ISO string
+  status?: StatusArea // só avaliações
+  texto: string       // observacao ou texto da anotação
+  mapaId?: string     // só avaliações
+}
+
+function construirTimeline(
+  area: NomeArea,
+  todosMapas: Mapa[],
+  anotacoes: AreaAnotacao[]
+): EntradaTimeline[] {
+  const entradas: EntradaTimeline[] = []
+
+  for (const mapa of todosMapas) {
+    const areaData = (mapa.areas ?? []).find(a => a.area === area)
+    if (!areaData) continue
+    entradas.push({
+      tipo: 'avaliacao',
+      data: mapa.criado_em,
+      status: areaData.status,
+      texto: areaData.observacao ?? '',
+      mapaId: mapa.id,
+    })
+  }
+
+  for (const a of anotacoes) {
+    if (a.area !== area) continue
+    entradas.push({ tipo: 'anotacao', data: a.criado_em, texto: a.texto })
+  }
+
+  return entradas.sort((a, b) => new Date(b.data).getTime() - new Date(a.data).getTime())
+}
+
 // ─── Props ─────────────────────────────────────────────────────────────────────
 interface Props {
   mapa: Mapa
   anotacoes: AreaAnotacao[]
+  todosMapas: Mapa[]
   onNovoMapa?: () => void
 }
 
-export function MapaGrafo({ mapa, anotacoes: anotacoesIniciais, onNovoMapa }: Props) {
+export function MapaGrafo({ mapa, anotacoes: anotacoesIniciais, todosMapas, onNovoMapa }: Props) {
   const canvasRef = useRef<HTMLCanvasElement>(null)
   const wrapRef = useRef<HTMLDivElement>(null)
   const nodesRef = useRef<No[]>([])
   const rafRef = useRef<number>(0)
   const areaAtivaRef = useRef<NomeArea | null>(null)
+  // Nó clicado antes do React re-renderizar — para feedback imediato no canvas
+  const pendingClickRef = useRef<NomeArea | null>(null)
   const [areaAtiva, setAreaAtiva] = useState<NomeArea | null>(null)
   const [anotacoes, setAnotacoes] = useState<AreaAnotacao[]>(anotacoesIniciais)
   const [addAberto, setAddAberto] = useState(false)
@@ -253,9 +315,10 @@ export function MapaGrafo({ mapa, anotacoes: anotacoesIniciais, onNovoMapa }: Pr
     const nodes = nodesRef.current
     const links = linksRef.current
     const ativaData = ativa ? areaMap.get(ativa) : null
+    const pending = pendingClickRef.current
     const conexoesIds = ativa
       ? Object.values(PILARES).flatMap(p => p.areas).filter(a => {
-          return detectarConexoes(ativa, anotacoes).some(c => c.area === a)
+          return detectarConexoes(ativa, anotacoes, todosMapas).some(c => c.area === a)
         })
       : []
 
@@ -301,6 +364,17 @@ export function MapaGrafo({ mapa, anotacoes: anotacoesIniciais, onNovoMapa }: Pr
         ctx.stroke()
       }
       ctx.shadowBlur = 0
+
+      // anel de feedback imediato antes do re-render do painel
+      if (n.area && n.area === pending && !isActive) {
+        ctx.beginPath()
+        ctx.arc(x, y, r + 5 * dpr, 0, Math.PI * 2)
+        ctx.strokeStyle = n.borderColor ?? '#57AA8F'
+        ctx.lineWidth = 2 * dpr
+        ctx.globalAlpha = 0.6
+        ctx.stroke()
+        ctx.globalAlpha = 1
+      }
 
       if (n.tipo === 'area' && n.statusColor) {
         ctx.beginPath()
@@ -411,6 +485,13 @@ export function MapaGrafo({ mapa, anotacoes: anotacoesIniciais, onNovoMapa }: Pr
   const anotacoesRef = useRef(anotacoes)
   useEffect(() => { anotacoesRef.current = anotacoes }, [anotacoes])
 
+  // limpa o pending quando o painel React alcança o estado clicado
+  useEffect(() => {
+    if (pendingClickRef.current === areaAtiva) {
+      pendingClickRef.current = null
+    }
+  }, [areaAtiva])
+
   // hit-test ────────────────────────────────────────────────────────────────────
   function hitTest(x: number, y: number): No | null {
     const nodes = nodesRef.current
@@ -459,14 +540,17 @@ export function MapaGrafo({ mapa, anotacoes: anotacoesIniciais, onNovoMapa }: Pr
   const handleClick = useCallback((node: No) => {
     if (node.tipo !== 'area') {
       areaAtivaRef.current = null
+      pendingClickRef.current = null
       setAreaAtiva(null)
       return
     }
     const nome = node.area!
     if (areaAtivaRef.current === nome) {
       areaAtivaRef.current = null
+      pendingClickRef.current = null
       setAreaAtiva(null)
     } else {
+      pendingClickRef.current = nome  // feedback imediato antes do re-render
       areaAtivaRef.current = nome
       setAreaAtiva(nome)
       setAddAberto(false)
@@ -538,10 +622,8 @@ export function MapaGrafo({ mapa, anotacoes: anotacoesIniciais, onNovoMapa }: Pr
   const dadosArea = areaAtiva ? areaMap.get(areaAtiva) : null
   const statusAtiva = dadosArea?.status ?? 'verde'
   const corAtiva = COR[statusAtiva]
-  const historicoPorArea = areaAtiva
-    ? anotacoes.filter(a => a.area === areaAtiva)
-    : []
-  const conexoes = areaAtiva ? detectarConexoes(areaAtiva, anotacoes) : []
+  const timeline = areaAtiva ? construirTimeline(areaAtiva, todosMapas, anotacoes) : []
+  const conexoes = areaAtiva ? detectarConexoes(areaAtiva, anotacoes, todosMapas) : []
   const baseAtiva = areaAtiva ? BASE_AREAS[areaAtiva] : null
   const pilarLabel = dadosArea ? PILARES[dadosArea.pilar].label : ''
 
@@ -662,31 +744,45 @@ export function MapaGrafo({ mapa, anotacoes: anotacoesIniciais, onNovoMapa }: Pr
             {/* histórico */}
             <div className="mt-5">
               <div className="mb-2.5 text-[10px] font-bold uppercase tracking-widest text-mt-apoio">
-                Histórico de anotações
+                Histórico
               </div>
-              {historicoPorArea.length === 0 ? (
+              {timeline.length === 0 ? (
                 <p className="text-[12.5px] text-mt-apoio leading-relaxed">
-                  Nenhuma anotação ainda. Adicione a primeira acima.
+                  Nenhuma avaliação ou anotação ainda.
                 </p>
               ) : (
                 <div className="flex flex-col">
-                  {historicoPorArea.map((a, i) => {
-                    const data = new Date(a.criado_em).toLocaleDateString('pt-BR', {
+                  {timeline.map((entrada, i) => {
+                    const data = new Date(entrada.data).toLocaleDateString('pt-BR', {
                       day: 'numeric', month: 'short', year: 'numeric'
                     })
+                    const corPonto = entrada.tipo === 'avaliacao' && entrada.status
+                      ? COR[entrada.status].hex
+                      : '#a0b5b0'
                     return (
-                      <div key={a.id} className="relative flex gap-2.5 pb-0 pt-3 border-b border-mt-border/50 last:border-b-0">
-                        {i < historicoPorArea.length - 1 && (
+                      <div key={`${entrada.tipo}-${entrada.data}-${i}`} className="relative flex gap-2.5 pt-3 border-b border-mt-border/50 last:border-b-0">
+                        {i < timeline.length - 1 && (
                           <div className="absolute left-[3.5px] top-7 bottom-0 w-px bg-mt-border/50" />
                         )}
                         <div className="mt-1 flex-shrink-0">
-                          <span className="block size-2 rounded-full" style={{ background: corAtiva.hex }} />
+                          <span className="block size-2 rounded-full" style={{ background: corPonto }} />
                         </div>
                         <div className="flex-1 min-w-0 pb-3">
-                          <div className="text-[11px] text-mt-apoio mb-1">{data}</div>
-                          <div className="rounded-[7px] bg-mt-off-white px-2.5 py-2 text-[12.5px] leading-relaxed italic text-mt-green-dark">
-                            &ldquo;{a.texto}&rdquo;
+                          <div className="flex items-center gap-1.5 mb-1">
+                            <span className="text-[11px] text-mt-apoio">{data}</span>
+                            {entrada.tipo === 'avaliacao' && entrada.status && (
+                              <span className={`inline-flex items-center rounded-full px-1.5 py-0 text-[10px] font-semibold ${CHIP_CLASS[entrada.status]}`}>
+                                {COR[entrada.status].label}
+                              </span>
+                            )}
                           </div>
+                          {entrada.texto ? (
+                            <div className={`rounded-[7px] px-2.5 py-2 text-[12.5px] leading-relaxed ${entrada.tipo === 'avaliacao' ? 'bg-mt-off-white text-mt-green-dark italic' : 'bg-mt-off-white text-mt-apoio'}`}>
+                              {entrada.tipo === 'avaliacao' ? <>&ldquo;{entrada.texto}&rdquo;</> : entrada.texto}
+                            </div>
+                          ) : entrada.tipo === 'avaliacao' ? (
+                            <div className="text-[12px] text-mt-apoio/60 italic">sem observação registrada</div>
+                          ) : null}
                         </div>
                       </div>
                     )

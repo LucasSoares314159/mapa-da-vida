@@ -33,20 +33,26 @@ export default async function MapaPage({ params }: Props) {
   } = await supabase.auth.getUser()
   if (!user) redirect('/auth/login')
 
-  const [{ data: mapaRaw }, anotacoes] = await Promise.all([
+  const [{ data: mapaRaw }, { data: todosMapasRaw }, anotacoes] = await Promise.all([
     supabase
       .from('mapas')
       .select('*, areas(*)')
       .eq('id', id)
       .eq('user_id', user.id)
       .single(),
+    supabase
+      .from('mapas')
+      .select('id, titulo, criado_em, areas(*)')
+      .eq('user_id', user.id)
+      .order('criado_em', { ascending: false }),
     buscarAnotacoes(user.id),
   ])
 
   if (!mapaRaw) notFound()
 
   const mapa = mapaRaw as Mapa
+  const todosMapas = (todosMapasRaw ?? []) as Mapa[]
   const diagnostico = calcularDiagnostico(mapa.areas ?? [])
 
-  return <RevelacaoMapa mapa={mapa} diagnostico={diagnostico} anotacoes={anotacoes} />
+  return <RevelacaoMapa mapa={mapa} diagnostico={diagnostico} anotacoes={anotacoes} todosMapas={todosMapas} />
 }
