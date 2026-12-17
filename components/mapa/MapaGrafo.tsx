@@ -633,7 +633,7 @@ export function MapaGrafo({ mapa, anotacoes: anotacoesIniciais, todosMapas, onNo
       <div ref={wrapRef} className="relative flex-1 overflow-hidden">
         <canvas
           ref={canvasRef}
-          className="absolute left-0 top-0 cursor-grab active:cursor-grabbing touch-none"
+          className="absolute left-0 top-0 cursor-grab active:cursor-grabbing touch-none select-none outline-none"
           onMouseDown={onMouseDown}
           onMouseMove={onMouseMove}
           onMouseUp={onMouseUp}
@@ -664,7 +664,7 @@ export function MapaGrafo({ mapa, anotacoes: anotacoesIniciais, todosMapas, onNo
 
       {/* painel lateral */}
       <div
-        className="flex-shrink-0 overflow-hidden border-l border-mt-border bg-white transition-[width] duration-300 ease-[cubic-bezier(.4,0,.2,1)] flex flex-row"
+        className="flex-shrink-0 overflow-hidden border-l border-mt-border bg-white transition-[width] duration-150 ease-[cubic-bezier(.4,0,.2,1)] flex flex-row"
         style={{ width: areaAtiva ? 600 : 0 }}
       >
         {/* coluna principal */}
@@ -821,46 +821,51 @@ export function MapaGrafo({ mapa, anotacoes: anotacoesIniciais, todosMapas, onNo
           </div>
         </div>
 
-        {/* coluna de conexões */}
+        {/* coluna de correlações — leitura apenas, sem navegação */}
         <div className="flex h-full w-[300px] flex-shrink-0 flex-col overflow-hidden bg-mt-off-white">
-          <div className="flex-shrink-0 border-b border-mt-border px-5 py-4 bg-mt-off-white">
+          <div className="flex-shrink-0 border-b border-mt-border px-5 py-4">
             <div className="text-[11px] font-bold uppercase tracking-wider text-mt-apoio">
-              Aparece junto nos seus registros
+              Registros relacionados
+            </div>
+            <div className="mt-0.5 text-[11px] text-mt-apoio/70 leading-snug">
+              Temas que aparecem em outras áreas
             </div>
           </div>
           <div className="flex-1 overflow-y-auto px-5 py-5 pb-10 [&::-webkit-scrollbar]:w-1 [&::-webkit-scrollbar-thumb]:rounded [&::-webkit-scrollbar-thumb]:bg-mt-border">
             {conexoes.length === 0 ? (
               <p className="text-[12.5px] text-mt-apoio leading-relaxed">
-                Adicione mais anotações em outras áreas para identificar padrões entre elas.
+                Nenhum tema em comum identificado ainda entre as suas avaliações e anotações.
               </p>
             ) : (
-              <div className="flex flex-col gap-2.5">
+              <div className="flex flex-col gap-3">
                 {conexoes.map(c => {
                   const areaConexao = areaMap.get(c.area)
                   const corC = areaConexao ? COR[areaConexao.status] : COR.verde
                   const pilarC = areaConexao ? PILARES[areaConexao.pilar].label : ''
                   return (
-                    <button
+                    <div
                       key={c.area}
-                      onClick={() => {
-                        areaAtivaRef.current = c.area
-                        setAreaAtiva(c.area)
-                        setAddAberto(false)
-                        setTextoAdd('')
-                        setErroAdd('')
-                      }}
-                      className="cursor-pointer rounded-[10px] border border-mt-border/50 bg-white p-3.5 shadow-sm transition-colors hover:border-mt-green hover:shadow-md text-left w-full"
+                      className="rounded-[10px] border border-mt-border/50 bg-white p-3.5 shadow-sm"
                     >
                       <div className="mb-2 flex items-center gap-2">
                         <span className="size-2 rounded-full flex-shrink-0" style={{ background: corC.hex }} />
-                        <span className="flex-1 text-[13px] font-semibold text-mt-green-dark">{c.area}</span>
-                        <span className="text-[11px] text-mt-apoio">{pilarC}</span>
+                        <span className="flex-1 text-[12px] font-semibold text-mt-green-dark">{c.area}</span>
+                        <span className="text-[10px] text-mt-apoio">{pilarC}</span>
                       </div>
                       <div
-                        className="line-clamp-2 text-[12px] italic leading-relaxed text-mt-apoio [&_mark]:not-italic [&_mark]:font-semibold [&_mark]:text-mt-green-dark"
+                        className="text-[12px] italic leading-relaxed text-mt-apoio [&_mark]:not-italic [&_mark]:font-semibold [&_mark]:bg-[#FBF5E6] [&_mark]:text-[#8A6A1A] [&_mark]:rounded [&_mark]:px-0.5"
                         dangerouslySetInnerHTML={{ __html: c.trecho }}
                       />
-                    </button>
+                      {c.termos.length > 0 && (
+                        <div className="mt-2 flex flex-wrap gap-1">
+                          {c.termos.slice(0, 3).map(t => (
+                            <span key={t} className="rounded-full bg-mt-off-white px-2 py-0.5 text-[10px] text-mt-apoio">
+                              {t}
+                            </span>
+                          ))}
+                        </div>
+                      )}
+                    </div>
                   )
                 })}
               </div>
