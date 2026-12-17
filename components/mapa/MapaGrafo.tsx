@@ -19,92 +19,151 @@ const CHIP_CLASS: Record<StatusArea, string> = {
   vermelho: 'bg-[#FAECEC] text-[#C05050]',
 }
 
-// ─── Correlação por termos ─────────────────────────────────────────────────────
-const TERMOS = [
-  'estresse','ansiedade','cansaço','cansado','exausto','exaustão',
-  'tempo','dinheiro','dívida','financeiro','financeira',
-  'motivação','propósito','sentido','direção',
-  'sono','dormir','descanso',
-  'trabalho','resultado','produtividade',
-  'solidão','isolamento','amigos','família','vínculos',
-  'foco','concentração','clareza',
-  'hábito','rotina','constância','consistência',
-  'alegria','prazer','lazer',
-  'saúde','corpo','energia','disposição',
-]
+// ─── TF-IDF ───────────────────────────────────────────────────────────────────
+// Stopwords portuguesas — palavras sem carga semântica que inflariam o vetor
+const STOP = new Set([
+  'a','ao','aos','as','até','com','como','da','das','de','dela','delas','dele',
+  'deles','dem','depois','do','dos','e','ela','elas','ele','eles','em','entre',
+  'era','essa','essas','esse','esses','esta','estas','este','estes','eu','foi',
+  'for','foram','há','isso','isto','já','lhe','lhes','mais','mas','me','mesmo',
+  'meu','meus','minha','minhas','muito','na','nas','nem','no','nos','não','nós',
+  'num','numa','o','os','ou','para','pela','pelas','pelo','pelos','por','porque',
+  'que','quando','quem','se','seja','sem','ser','seu','seus','si','são','sua',
+  'suas','também','te','tem','ter','teu','teus','tua','tuas','tudo','um','uma',
+  'umas','uns','você','vocês','à','às','é','isso','isso','foi','ser','estar',
+  'isso','aqui','ali','lá','então','assim','só','bem','hoje','vez','vez','todo',
+  'toda','todos','todas','qual','quais','onde','esse','isso','ainda','agora',
+  'cada','nunca','sempre','talvez','mesmo','isso','isso','preciso','precisa',
+])
 
-function extrairTermos(texto: string): string[] {
-  const t = texto.toLowerCase()
-  return TERMOS.filter(term => t.includes(term))
+// Tokeniza: lowercase, remove acentos para normalizar variações, split em palavras ≥3 chars
+function tokenizar(texto: string): string[] {
+  return texto
+    .toLowerCase()
+    .normalize('NFD').replace(/[\u0300-\u036f]/g, '')  // remove acentos
+    .replace(/[^a-z\s]/g, ' ')
+    .split(/\s+/)
+    .filter(w => w.length >= 3 && !STOP.has(w))
 }
 
-// Coleta todos os textos de uma área: anotações avulsas + observações de mapas anteriores
-function textosDeArea(area: NomeArea, anotacoes: AreaAnotacao[], todosMapas: Mapa[]): string[] {
-  const textos: string[] = []
+// Coleta todos os textos de uma área: anotações avulsas + observações de mapas
+function textosDeArea(area: NomeArea, anotacoes: AreaAnotacao[], todosMapas: Mapa[]): { texto: string; data: string }[] {
+  const resultado: { texto: string; data: string }[] = []
   for (const a of anotacoes) {
-    if (a.area === area && a.texto) textos.push(a.texto)
+    if (a.area === area && a.texto) resultado.push({ texto: a.texto, data: a.criado_em })
   }
   for (const mapa of todosMapas) {
     const areaData = (mapa.areas ?? []).find(a => a.area === area)
-    if (areaData?.observacao) textos.push(areaData.observacao)
+    if (areaData?.observacao) resultado.push({ texto: areaData.observacao, data: mapa.criado_em })
   }
-  return textos
+  return resultado
 }
 
-function termosDeArea(area: NomeArea, anotacoes: AreaAnotacao[], todosMapas: Mapa[]): Set<string> {
-  const textos = textosDeArea(area, anotacoes, todosMapas).join(' ')
-  return new Set(extrairTermos(textos))
+// Constrói vetor TF-IDF para um documento dado o corpus (map area→tokens)
+function vetorTfIdf(tokens: string[], corpus: Map<NomeArea, string[]>): Map<string, number> {
+  const N = corpus.size  // número de documentos (áreas com texto)
+  const tf = new Map<string, number>()
+  for (const t of tokens) tf.set(t, (tf.get(t) ?? 0) + 1)
+
+  const vetor = new Map<string, number>()
+  tf.forEach((count, term) => {
+    // Quantas áreas contêm este termo
+    let df = 0
+    corpus.forEach(ts => { if (ts.includes(term)) df++ })
+    const idf = Math.log((N + 1) / (df + 1)) + 1  // suavizado
+    vetor.set(term, (count / tokens.length) * idf)
+  })
+  return vetor
 }
 
+// Similaridade de cosseno entre dois vetores TF-IDF
+function cosseno(a: Map<string, number>, b: Map<string, number>): number {
+  let dot = 0, normA = 0, normB = 0
+  a.forEach((v, k) => {
+    dot += v * (b.get(k) ?? 0)
+    normA += v * v
+  })
+  b.forEach(v => { normB += v * v })
+  if (normA === 0 || normB === 0) return 0
+  return dot / (Math.sqrt(normA) * Math.sqrt(normB))
+}
 
-interface Conexao { area: NomeArea; termos: string[]; textoCompleto: string; data: string }
+// Extrai os termos que mais contribuíram para a similaridade (para highlight)
+function termosDestaque(a: Map<string, number>, b: Map<string, number>): string[] {
+  const contribuicoes: { term: string; peso: number }[] = []
+  a.forEach((va, term) => {
+    const vb = b.get(term) ?? 0
+    if (vb > 0) contribuicoes.push({ term, peso: va * vb })
+  })
+  return contribuicoes
+    .sort((x, y) => y.peso - x.peso)
+    .slice(0, 4)
+    .map(c => c.term)
+}
+
+interface Conexao { area: NomeArea; similaridade: number; termosChave: string[]; textoCompleto: string; data: string }
+
+// Limiar mínimo de similaridade de cosseno para exibir uma correlação
+const LIMIAR_SIMILARIDADE = 0.08
 
 function detectarConexoes(
   ativa: NomeArea,
   anotacoes: AreaAnotacao[],
   todosMapas: Mapa[]
 ): Conexao[] {
-  const termosAtiva = termosDeArea(ativa, anotacoes, todosMapas)
-  if (termosAtiva.size === 0) return []
+  const todasAreas = Object.values(PILARES).flatMap(p => p.areas)
 
-  const nomes = Object.values(PILARES).flatMap(p => p.areas)
-  const resultado: Conexao[] = []
-
-  for (const outra of nomes) {
-    if (outra === ativa) continue
-    const termosOutra = termosDeArea(outra, anotacoes, todosMapas)
-    const comuns = Array.from(termosAtiva).filter(t => termosOutra.has(t))
-    if (comuns.length < 1) continue
-
-    // Pega o candidato mais recente que tem termo em comum
-    const candidatos: { texto: string; data: string }[] = []
-    for (const a of anotacoes) {
-      if (a.area === outra && a.texto) candidatos.push({ texto: a.texto, data: a.criado_em })
-    }
-    for (const mapa of todosMapas) {
-      const areaData = (mapa.areas ?? []).find(a => a.area === outra)
-      if (areaData?.observacao) candidatos.push({ texto: areaData.observacao, data: mapa.criado_em })
-    }
-    candidatos.sort((a, b) => new Date(b.data).getTime() - new Date(a.data).getTime())
-
-    let textoCompleto = ''
-    let data = ''
-    for (const c of candidatos) {
-      const temTermo = comuns.some(t => c.texto.toLowerCase().includes(t))
-      if (temTermo) { textoCompleto = c.texto; data = c.data; break }
-    }
-    if (!textoCompleto) continue
-
-    // Aplica highlight nos termos em comum
-    let textoHL = textoCompleto
-    for (const t of comuns) {
-      textoHL = textoHL.replace(new RegExp(`(${t})`, 'gi'), '<mark>$1</mark>')
-    }
-
-    resultado.push({ area: outra, termos: comuns, textoCompleto: textoHL, data })
+  // Corpus: um documento por área = concatenação de todos os seus textos
+  const corpus = new Map<NomeArea, string[]>()
+  for (const area of todasAreas) {
+    const textos = textosDeArea(area, anotacoes, todosMapas).map(t => t.texto).join(' ')
+    const tokens = tokenizar(textos)
+    if (tokens.length > 0) corpus.set(area, tokens)
   }
 
-  return resultado.sort((a, b) => b.termos.length - a.termos.length).slice(0, 3)
+  if (!corpus.has(ativa)) return []
+
+  const vetorAtiva = vetorTfIdf(corpus.get(ativa)!, corpus)
+  const resultado: Conexao[] = []
+
+  for (const outra of todasAreas) {
+    if (outra === ativa || !corpus.has(outra)) continue
+    const vetorOutra = vetorTfIdf(corpus.get(outra)!, corpus)
+    const sim = cosseno(vetorAtiva, vetorOutra)
+    if (sim < LIMIAR_SIMILARIDADE) continue
+
+    // Pega o texto mais recente da área correlacionada que contém ao menos um termo-chave
+    const chave = termosDestaque(vetorAtiva, vetorOutra)
+    const candidatos = textosDeArea(outra, anotacoes, todosMapas)
+      .sort((a, b) => new Date(b.data).getTime() - new Date(a.data).getTime())
+
+    // Prefere texto que contém ao menos um termo-chave; senão pega o mais recente
+    const melhor = candidatos.find(c =>
+      chave.some(t => tokenizar(c.texto).includes(t))
+    ) ?? candidatos[0]
+
+    if (!melhor) continue
+
+    // Highlight dos termos-chave no texto original (antes de normalizar acentos)
+    let textoHL = melhor.texto
+    for (const t of chave) {
+      // Reconstrói regex que casa com e sem acento via classe de chars simples
+      const pattern = t.replace(/[a-z]/g, c => {
+        const map: Record<string, string> = {
+          a:'[aáàãâä]',e:'[eéèêë]',i:'[iíìîï]',o:'[oóòõôö]',u:'[uúùûü]',c:'[cç]',n:'[nñ]'
+        }
+        return map[c] ?? c
+      })
+      try {
+        textoHL = textoHL.replace(new RegExp(`(${pattern})`, 'gi'), '<mark>$1</mark>')
+      } catch { /* regex inválida, ignora */ }
+    }
+
+    resultado.push({ area: outra, similaridade: sim, termosChave: chave, textoCompleto: textoHL, data: melhor.data })
+  }
+
+  // Ordena por similaridade decrescente, retorna top 3
+  return resultado.sort((a, b) => b.similaridade - a.similaridade).slice(0, 3)
 }
 
 // ─── Tipos de nó ───────────────────────────────────────────────────────────────
@@ -185,8 +244,9 @@ export function MapaGrafo({ mapa, anotacoes: anotacoesIniciais, todosMapas, onNo
   const nodesRef = useRef<No[]>([])
   const rafRef = useRef<number>(0)
   const areaAtivaRef = useRef<NomeArea | null>(null)
-  // Nó clicado antes do React re-renderizar — para feedback imediato no canvas
   const pendingClickRef = useRef<NomeArea | null>(null)
+  // Cache do resultado de detectarConexoes — TF-IDF é O(N²), não recalcula a cada frame
+  const conexoesCacheRef = useRef<Conexao[]>([])
   const [areaAtiva, setAreaAtiva] = useState<NomeArea | null>(null)
   const [anotacoes, setAnotacoes] = useState<AreaAnotacao[]>(anotacoesIniciais)
   const [addAberto, setAddAberto] = useState(false)
@@ -315,9 +375,7 @@ export function MapaGrafo({ mapa, anotacoes: anotacoesIniciais, todosMapas, onNo
     const links = linksRef.current
     const pending = pendingClickRef.current
     const conexoesIds = ativa
-      ? Object.values(PILARES).flatMap(p => p.areas).filter(a => {
-          return detectarConexoes(ativa, anotacoes, todosMapas).some(c => c.area === a)
-        })
+      ? conexoesCacheRef.current.map(c => c.area)
       : []
 
     links.forEach(link => {
@@ -490,6 +548,14 @@ export function MapaGrafo({ mapa, anotacoes: anotacoesIniciais, todosMapas, onNo
     }
   }, [areaAtiva])
 
+  // recalcula TF-IDF quando a área ativa muda (não a cada frame do canvas)
+  useEffect(() => {
+    conexoesCacheRef.current = areaAtiva
+      ? detectarConexoes(areaAtiva, anotacoes, todosMapas)
+      : []
+  // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [areaAtiva])
+
   // hit-test ────────────────────────────────────────────────────────────────────
   function hitTest(x: number, y: number): No | null {
     const nodes = nodesRef.current
@@ -621,7 +687,7 @@ export function MapaGrafo({ mapa, anotacoes: anotacoesIniciais, todosMapas, onNo
   const statusAtiva = dadosArea?.status ?? 'verde'
   const corAtiva = COR[statusAtiva]
   const timeline = areaAtiva ? construirTimeline(areaAtiva, todosMapas, anotacoes) : []
-  const conexoes = areaAtiva ? detectarConexoes(areaAtiva, anotacoes, todosMapas) : []
+  const conexoes = conexoesCacheRef.current
   const baseAtiva = areaAtiva ? BASE_AREAS[areaAtiva] : null
   const pilarLabel = dadosArea ? PILARES[dadosArea.pilar].label : ''
 
