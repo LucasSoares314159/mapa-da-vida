@@ -6,9 +6,8 @@ import { definirHabitoHoje } from '@/app/actions/habitos'
 import { useCelebracao } from '@/hooks/useCelebracao'
 import type { IconeHabito } from '@/types'
 
-// Marcação dos hábitos de hoje, compartilhada pela tela Hoje (/habitos) e pela
-// faixa no topo da Trilha (/content): estado otimista, celebração, avisos e a
-// fila de gravação por hábito.
+// Marcação dos hábitos de hoje na tela Hoje (/habitos): estado otimista,
+// celebração, avisos e a fila de gravação por hábito.
 
 export type HabitoDoDia = {
   id: string
@@ -20,7 +19,15 @@ export type HabitoDoDia = {
   feitoHoje: boolean
 }
 
-export type Celebrando = { id: string; tipo: 'marcar' | 'semana' } | null
+export type Celebrando = { id: string; tipo: 'marcar' | 'semana' | 'alem' } | null
+
+/** Aviso flutuante. foguete: o de quando a pessoa passa da meta da semana. */
+export type Aviso = { titulo: string; texto?: string; foguete?: boolean }
+
+export const AVISO_ALEM_DA_META = {
+  titulo: '+1 além da meta!',
+  texto: 'Você é incrível, ninguém vence a pessoa consistente.',
+}
 
 export function useMarcarHabitos(habitos: HabitoDoDia[], opcoes: { onDiaCompleto?: () => void } = {}) {
   const router = useRouter()
@@ -30,7 +37,7 @@ export function useMarcarHabitos(habitos: HabitoDoDia[], opcoes: { onDiaCompleto
     Object.fromEntries(habitos.map((h) => [h.id, h.feitoHoje]))
   )
   const [celebrando, setCelebrando] = useState<Celebrando>(null)
-  const [aviso, setAviso] = useState('')
+  const [aviso, setAviso] = useState<Aviso | null>(null)
   const [jaMarcou, setJaMarcou] = useState(false)
 
   const timers = useRef<ReturnType<typeof setTimeout>[]>([])
@@ -44,9 +51,10 @@ export function useMarcarHabitos(habitos: HabitoDoDia[], opcoes: { onDiaCompleto
     timers.current.push(setTimeout(fn, ms))
   }
 
-  function avisar(msg: string) {
-    setAviso(msg)
-    depois(2200, () => setAviso((atual) => (atual === msg ? '' : atual)))
+  function avisar(msg: string | Aviso, ms = 2200) {
+    const novo: Aviso = typeof msg === 'string' ? { titulo: msg } : msg
+    setAviso(novo)
+    depois(ms, () => setAviso((atual) => (atual === novo ? null : atual)))
   }
 
   function alternar(h: HabitoDoDia) {
@@ -57,14 +65,19 @@ export function useMarcarHabitos(habitos: HabitoDoDia[], opcoes: { onDiaCompleto
     if (novo) {
       setJaMarcou(true)
       const fechouSemana = h.feitosAntesDeHoje + 1 === h.meta
+      // A meta já estava batida antes de hoje: esta marcação passa dela.
+      const alemDaMeta = h.feitosAntesDeHoje >= h.meta
       const diaCompleto = habitos.every((x) => proximos[x.id])
-      celebrar(diaCompleto ? 'dia' : fechouSemana ? 'semana' : 'marcar')
-      setCelebrando({ id: h.id, tipo: fechouSemana ? 'semana' : 'marcar' })
-      depois(1000, () => setCelebrando((c) => (c?.id === h.id ? null : c)))
+      const tipo = alemDaMeta ? 'alem' : fechouSemana ? 'semana' : 'marcar'
+      celebrar(diaCompleto ? 'dia' : tipo)
+      setCelebrando({ id: h.id, tipo })
+      depois(alemDaMeta ? 1400 : 1000, () => setCelebrando((c) => (c?.id === h.id ? null : c)))
       if (diaCompleto && opcoes.onDiaCompleto) {
         opcoes.onDiaCompleto()
       } else if (diaCompleto) {
         avisar('Dia completo.')
+      } else if (alemDaMeta) {
+        avisar({ ...AVISO_ALEM_DA_META, foguete: true }, 3600)
       } else if (fechouSemana && h.meta < 7) {
         avisar('Meta da semana cumprida.')
       }

@@ -466,6 +466,22 @@ anteriores"). Vermelho ali seria a punição que a feature evita; a informação
 **A constância da tela Hoje não muda ao marcar.** É de propósito: ela olha só semanas
 fechadas. O que reage na hora é o anel da semana e o "X de Y hoje".
 
+**Além da meta (dezembro/2026).** Marcar depois de bater a meta semanal sempre foi
+possível (um registro por dia, nada bloqueia), mas era invisível: o anel para na meta e o
+rótulo ficava em "semana cumprida". Agora o excedente vira recompensa própria: selo "+N"
+com foguete no círculo, comemoração `alem` (som e vibração próprios, foguete decolando) e
+o aviso "+1 além da meta! Você é incrível, ninguém vence a pessoa consistente." No
+progresso, o foguete marca os dias além da meta no calendário e na janela do dia.
+- **O excedente não entra na constância** — ela segue com `min(feitos, meta)`. É prêmio à
+  parte, não crédito para a semana fraca seguinte.
+- **Quais dias são "além" segue a ordem do calendário, não a da marcação**
+  (`chavesAlemDaMeta()` em `lib/habitos.ts`): marcar um dia antigo depois não muda quais
+  dias da semana ganham o foguete.
+- **Continua um registro por dia.** "5x na semana" é 5 dias; duas vezes no mesmo dia
+  exigiria mudar a PK de `habito_registros` e a regra de contagem.
+- Meta 7x nunca tem foguete: não existe dia além do sétimo.
+- "Dia completo" tem prioridade sobre o aviso do foguete quando os dois coincidem.
+
 ### Navegação no celular (novembro/2026)
 
 No celular, a plataforma tem **menu inferior** (`NavInferior`: Hábitos · Progresso ·

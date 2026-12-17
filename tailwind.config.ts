@@ -141,6 +141,7 @@ const config: Config = {
         'habito-onda':      'habito-onda 0.7s ease-out forwards',
         'habito-particula': 'habito-particula 0.75s ease-out forwards',
         'habito-subir':     'habito-subir 1s ease-out forwards',
+        'habito-decolar':   'habito-decolar 1.3s cubic-bezier(0.5, 0, 0.75, 0) forwards',
         'habito-entrar':    'habito-entrar 0.4s cubic-bezier(0.34, 1.56, 0.64, 1) both',
         'habito-festa':     'habito-festa 1.1s cubic-bezier(0.2, 0.7, 0.3, 1) forwards',
       },
@@ -170,6 +171,14 @@ const config: Config = {
         'habito-particula': {
           '0%': { transform: 'translateY(-46px) scale(1)', opacity: '1' },
           '100%': { transform: 'translateY(-96px) scale(0.3)', opacity: '0' },
+        },
+        // O foguete além da meta: tremida na base e decolagem em diagonal.
+        'habito-decolar': {
+          '0%': { transform: 'translate(0, 8px) scale(0.6)', opacity: '0' },
+          '15%': { transform: 'translate(0, 0) scale(1)', opacity: '1' },
+          '25%': { transform: 'translate(-1px, 1px) scale(1)' },
+          '35%': { transform: 'translate(1px, 0) scale(1)' },
+          '100%': { transform: 'translate(34px, -60px) scale(0.8)', opacity: '0' },
         },
         'habito-subir': {
           '0%': { transform: 'translateY(6px)', opacity: '0' },

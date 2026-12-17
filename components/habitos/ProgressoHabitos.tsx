@@ -1,8 +1,8 @@
 'use client'
 
-import { useState, useTransition } from 'react'
+import { useMemo, useState, useTransition } from 'react'
 import Link from 'next/link'
-import { Check } from 'lucide-react'
+import { Check, Rocket } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import {
   Dialog,
@@ -12,7 +12,7 @@ import {
   DialogDescription,
 } from '@/components/ui/dialog'
 import { definirHabitoDia } from '@/app/actions/habitos'
-import { existiaNoDia } from '@/lib/habitos'
+import { chavesAlemDaMeta, existiaNoDia } from '@/lib/habitos'
 import { cn } from '@/lib/utils'
 import { ICONE_HABITO } from './iconesHabito'
 import type { Constancia, DiaCalendario, Placar } from '@/lib/habitos'
@@ -28,6 +28,8 @@ export type HabitoNoProgresso = {
   /** Cor da área no último Mapa; ausente sem Mapa. */
   status?: StatusArea
   placar: Placar
+  /** Meta semanal, para saber quais dias passaram dela. */
+  meta: number
   criado_em: string
   arquivado_em: string | null
 }
@@ -130,6 +132,11 @@ export function ProgressoHabitos({
     })
   }
 
+  // Vezes além da meta semanal: ganham o foguete no calendário e no dia.
+  // Recalcula a cada marcação no modal, porque marcar um dia antigo muda quais
+  // dias da semana ficam além da meta.
+  const alemDaMeta = useMemo(() => chavesAlemDaMeta(habitos, feitos), [habitos, feitos])
+
   // Número de constância a exibir
   const pctConstancia = constancia.atual ?? constancia7Dias
   const labelConstancia =
@@ -183,13 +190,14 @@ export function ProgressoHabitos({
                   const nivelDia = (existentesNoDia ? Math.round((3 * feitosNoDia) / existentesNoDia) : 0) as DiaCalendario['nivel']
                   const completoDia = !d.futuro && existentesNoDia > 0 && feitosNoDia === existentesNoDia
                   const diaNum = d.dia.slice(-2).replace(/^0/, '')
+                  const foguete = !d.futuro && habitos.some((h) => alemDaMeta.has(`${h.id}|${d.dia}`))
 
                   return clicavel ? (
                     <button
                       key={d.dia}
                       type="button"
                       onClick={() => abrirDia(d)}
-                      aria-label={`${d.dia === hoje ? 'Hoje' : formatoDiaModal.format(new Date(`${d.dia}T12:00:00Z`))}: ${feitosNoDia} de ${existentesNoDia}. Toque para editar.`}
+                      aria-label={`${d.dia === hoje ? 'Hoje' : formatoDiaModal.format(new Date(`${d.dia}T12:00:00Z`))}: ${feitosNoDia} de ${existentesNoDia}${foguete ? ', além da meta' : ''}. Toque para editar.`}
                       className={cn(
                         'relative flex aspect-square w-full items-center justify-center rounded-full text-xs font-medium transition-opacity hover:opacity-80 sm:text-sm',
                         NIVEL[nivelDia],
@@ -198,6 +206,14 @@ export function ProgressoHabitos({
                       )}
                     >
                       {completoDia ? <Check className="size-3.5 absolute inset-0 m-auto sm:size-4" strokeWidth={3} aria-hidden /> : diaNum}
+                      {foguete && (
+                        <span
+                          aria-hidden
+                          className="absolute -right-1 -top-1 flex size-4 items-center justify-center rounded-full bg-mt-yellow text-mt-green-dark sm:size-5"
+                        >
+                          <Rocket className="size-2.5 sm:size-3" strokeWidth={2.4} />
+                        </span>
+                      )}
                     </button>
                   ) : (
                     <span
@@ -222,6 +238,14 @@ export function ProgressoHabitos({
                   <span key={n} className={cn('size-3.5 rounded-full', NIVEL[n])} />
                 ))}
                 <span>todos</span>
+                {alemDaMeta.size > 0 && (
+                  <span className="ml-auto flex items-center gap-1">
+                    <span className="flex size-3.5 items-center justify-center rounded-full bg-mt-yellow text-mt-green-dark">
+                      <Rocket className="size-2.5" strokeWidth={2.4} />
+                    </span>
+                    além da meta
+                  </span>
+                )}
               </div>
               <p className="text-xs text-mt-apoio">Toque num dia para marcar ou desmarcar hábitos.</p>
             </section>
@@ -343,6 +367,7 @@ export function ProgressoHabitos({
                   const key = `${h.id}|${diaAberto}`
                   const feitoAtual = feitos.has(key)
                   const acabouDeMarcar = habitoMarcado === h.id
+                  const alem = feitoAtual && alemDaMeta.has(key)
                   const Icone = ICONE_HABITO[h.icone]
                   return (
                     <li key={h.id}>
@@ -371,6 +396,12 @@ export function ProgressoHabitos({
                           }
                         </span>
                         <span className="text-sm font-medium">{h.nome}</span>
+                        {alem && (
+                          <span className="flex items-center gap-1 rounded-full bg-mt-yellow px-2 py-0.5 text-xs font-semibold text-mt-green-dark">
+                            <Rocket className="size-3" strokeWidth={2.4} aria-hidden />
+                            além da meta
+                          </span>
+                        )}
                         {/* Pulso verde ao marcar */}
                         {acabouDeMarcar && (
                           <span

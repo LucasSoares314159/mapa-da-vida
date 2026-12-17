@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from 'react'
 import Link from 'next/link'
+import { Rocket } from 'lucide-react'
 import { cn } from '@/lib/utils'
 import { ICONE_HABITO } from './iconesHabito'
 import type { IconeHabito } from '@/types'
@@ -92,6 +93,8 @@ export function CirculoHabito({
   const compacto = tamanho === 'compacto'
   const medio = tamanho === 'medio'
   const cumpriu = feitosSemana >= meta
+  // O anel para na meta; o que passa dela vira o selo "+N" com o foguete.
+  const excedente = Math.max(0, feitosSemana - meta)
   // Enquanto segura um hábito feito, o círculo esvazia: é a prévia do desmarcar.
   const cheio = feito !== segurando
 
@@ -129,7 +132,9 @@ export function CirculoHabito({
     }
   }
 
-  const rotuloSemana = cumpriu
+  const rotuloSemana = excedente > 0
+    ? `meta batida +${excedente}`
+    : cumpriu
     ? 'semana cumprida'
     : meta === 7
       ? `${feitosSemana} de 7 dias`
@@ -172,7 +177,7 @@ export function CirculoHabito({
         <button
           type="button"
           aria-pressed={feito}
-          aria-label={`${nome}, ${rotuloSemana}. ${feito ? 'Feito hoje. Segure para desmarcar.' : 'Segure para marcar como feito.'}`}
+          aria-label={`${nome}, ${excedente > 0 ? `meta da semana batida e mais ${excedente} ${excedente === 1 ? 'vez' : 'vezes'} além dela` : rotuloSemana}. ${feito ? 'Feito hoje. Segure para desmarcar.' : 'Segure para marcar como feito.'}`}
           onPointerDown={apertar}
           onPointerUp={soltar}
           onPointerLeave={cancelar}
@@ -202,6 +207,21 @@ export function CirculoHabito({
         </button>
         )}
 
+        {excedente > 0 && !estatico && (
+          <span
+            aria-hidden
+            key={excedente}
+            className={cn(
+              'absolute -right-1 top-0 flex items-center gap-0.5 rounded-full bg-mt-yellow font-heading font-bold text-mt-green-dark shadow-mt-1',
+              'animate-habito-pop motion-reduce:animate-none',
+              compacto ? 'px-1.5 py-0.5 text-[11px]' : 'px-2 py-0.5 text-sm'
+            )}
+          >
+            <Rocket className={compacto ? 'size-3' : 'size-3.5'} strokeWidth={2.2} />
+            +{excedente}
+          </span>
+        )}
+
         {celebrando && (
           <div aria-hidden className="pointer-events-none absolute inset-0 motion-reduce:hidden">
             {!compacto && !medio &&
@@ -210,9 +230,15 @@ export function CirculoHabito({
                   <div className={cn('absolute -ml-[4.5px] -mt-[4.5px] size-[9px] animate-habito-particula', p.cor, p.forma)} />
                 </div>
               ))}
-            <span className="absolute inset-x-0 -top-3.5 animate-habito-subir text-center font-heading text-lg font-bold text-mt-green-dark">
-              {celebrando === 'semana' ? 'semana!' : '+1'}
-            </span>
+            {celebrando === 'alem' ? (
+              <span className="absolute inset-x-0 -top-5 flex animate-habito-decolar justify-center text-mt-green-dark">
+                <Rocket className="size-7" strokeWidth={2} />
+              </span>
+            ) : (
+              <span className="absolute inset-x-0 -top-3.5 animate-habito-subir text-center font-heading text-lg font-bold text-mt-green-dark">
+                {celebrando === 'semana' ? 'semana!' : '+1'}
+              </span>
+            )}
           </div>
         )}
       </div>

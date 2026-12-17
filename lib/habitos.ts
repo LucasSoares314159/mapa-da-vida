@@ -92,6 +92,8 @@ export type ProgressoSemanal = {
   meta: number
   /** A meta da semana já foi alcançada. */
   cumprida: boolean
+  /** Vezes além da meta na semana (0 até passar dela). Não entra na constância. */
+  excedente: number
   /** Feito hoje. */
   feitoHoje: boolean
 }
@@ -104,8 +106,38 @@ export function progressoSemanal(h: Habito, registros: RegistroHabito[], hoje: s
     feitos: n,
     meta: h.meta_semanal,
     cumprida: n >= h.meta_semanal,
+    excedente: Math.max(0, n - h.meta_semanal),
     feitoHoje: feitos.has(`${h.id}|${hoje}`),
   }
+}
+
+/**
+ * Chaves "habito_id|dia" das vezes que passaram da meta semanal: em cada semana
+ * (segunda a domingo), os dias feitos depois de a meta ser alcançada. A ordem é
+ * a do calendário, não a da marcação: marcar um dia antigo depois não muda
+ * quais dias ganham o foguete. É só recompensa; a constância segue com o min().
+ */
+export function chavesAlemDaMeta(
+  habitos: { id: string; meta: number }[],
+  feitos: Iterable<string>
+): Set<string> {
+  const meta = new Map(habitos.map((h) => [h.id, h.meta]))
+  const porSemana = new Map<string, string[]>()
+  for (const chave of Array.from(feitos)) {
+    const [id, dia] = chave.split('|')
+    if (!meta.has(id) || !dia) continue
+    const grupo = `${id}|${inicioDaSemana(dia)}`
+    const dias = porSemana.get(grupo)
+    if (dias) dias.push(dia)
+    else porSemana.set(grupo, [dia])
+  }
+  const alem = new Set<string>()
+  porSemana.forEach((dias, grupo) => {
+    const id = grupo.split('|')[0]
+    const m = meta.get(id) ?? 7
+    dias.sort().slice(m).forEach((dia) => alem.add(`${id}|${dia}`))
+  })
+  return alem
 }
 
 export type Placar = { cumpridas: number; possiveis: number }

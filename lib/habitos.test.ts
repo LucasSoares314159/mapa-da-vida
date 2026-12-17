@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest'
 import {
   calendario,
+  chavesAlemDaMeta,
   constancia,
   diaDaSemana,
   diaDeHoje,
@@ -69,7 +70,7 @@ describe('progressoSemanal', () => {
   it('conta só de segunda até hoje e marca a meta cumprida', () => {
     const h = habito({ id: 'h1', meta_semanal: 2 })
     const regs = feitos('h1', '2026-11-08', '2026-11-09', HOJE)
-    expect(progressoSemanal(h, regs, HOJE)).toEqual({ feitos: 2, meta: 2, cumprida: true, feitoHoje: true })
+    expect(progressoSemanal(h, regs, HOJE)).toEqual({ feitos: 2, meta: 2, cumprida: true, excedente: 0, feitoHoje: true })
   })
 
   it('meta 7 só se cumpre com todos os dias', () => {
@@ -82,6 +83,38 @@ describe('progressoSemanal', () => {
     const h = habito({ id: 'h1' })
     const regs: RegistroHabito[] = [{ habito_id: 'h1', user_id: 'u1', dia: HOJE, status: 'pulado', criado_em: '' }]
     expect(progressoSemanal(h, regs, HOJE)).toMatchObject({ feitos: 0, feitoHoje: false })
+  })
+})
+
+describe('além da meta', () => {
+  it('conta o excedente da semana', () => {
+    const h = habito({ id: 'h1', meta_semanal: 2 })
+    const regs = feitos('h1', ...semana('2026-11-09', 0, 1, 2, 3))
+    expect(progressoSemanal(h, regs, HOJE)).toMatchObject({ feitos: 4, cumprida: true, excedente: 2 })
+  })
+
+  it('marca os dias depois da meta, na ordem do calendário e por semana', () => {
+    const chaves = [
+      // semana anterior: 4 feitos com meta 3 → só o último passa
+      ...semana('2026-11-02', 6, 0, 3, 1).map((d) => `h1|${d}`),
+      // semana atual: 2 feitos, ainda abaixo da meta
+      ...semana('2026-11-09', 0, 1).map((d) => `h1|${d}`),
+    ]
+    const alem = chavesAlemDaMeta([{ id: 'h1', meta: 3 }], chaves)
+    expect(Array.from(alem)).toEqual(['h1|2026-11-08'])
+  })
+
+  it('cada hábito usa a própria meta e ignora hábitos desconhecidos', () => {
+    const chaves = ['h1|2026-11-09', 'h1|2026-11-10', 'h2|2026-11-09', 'h2|2026-11-10', 'x|2026-11-09']
+    const alem = chavesAlemDaMeta([{ id: 'h1', meta: 1 }, { id: 'h2', meta: 2 }], chaves)
+    expect(Array.from(alem)).toEqual(['h1|2026-11-10'])
+  })
+
+  it('o excedente não entra na constância', () => {
+    const h = habito({ id: 'h1', meta_semanal: 2 })
+    const comExtra = feitos('h1', ...semana('2026-11-02', 0, 1, 2, 3, 4))
+    const naMeta = feitos('h1', ...semana('2026-11-02', 0, 1))
+    expect(placarDoHabito(h, comExtra, HOJE)).toEqual(placarDoHabito(h, naMeta, HOJE))
   })
 })
 
