@@ -11,8 +11,17 @@ export const FUSO_HABITOS = 'America/Sao_Paulo'
 // Teto de hábitos ativos (era 5; subiu para 10).
 export const LIMITE_HABITOS_ATIVOS = 10
 
-// Semanas completas que entram na constância e no placar por hábito.
-export const SEMANAS_CONSTANCIA = 4
+// Janela da constância e do placar por hábito, em dias corridos.
+export const DIAS_CONSTANCIA = 30
+
+// Dias de vida mínimos de um hábito na janela para ele ter constância. Antes
+// disso o percentual oscilaria entre 0% e 100% a cada marcação.
+export const MIN_DIAS_CONSTANCIA = 7
+
+/** Primeiro dia que a tela precisa ler: a janela atual mais a anterior. */
+export function inicioDoRecorteConstancia(hoje: string): string {
+  return somarDias(hoje, -2 * DIAS_CONSTANCIA)
+}
 
 // Semanas do calendário da tela de progresso, contando a atual.
 export const SEMANAS_CALENDARIO = 5
@@ -142,42 +151,48 @@ export function chavesAlemDaMeta(
 
 export type Placar = { cumpridas: number; possiveis: number }
 
-// Soma, sobre as semanas completas do intervalo, de min(feitos, meta) e de meta.
-// Só entram semanas que começam depois da criação do hábito (inclusive) e
-// terminam antes de ele ser arquivado: um hábito novo não derruba a média, e
-// fazer além da meta numa semana não compensa a semana fraca seguinte.
-function placarNoIntervalo(
-  h: Habito,
-  feitos: Set<string>,
-  hoje: string,
-  semanasAtras: number,
-  quantas: number
-): Placar {
-  const segundaAtual = inicioDaSemana(hoje)
-  const criacao = diaDeCriacao(h)
-  const arquivo = diaDeArquivo(h)
-  let cumpridas = 0
-  let possiveis = 0
-  for (let k = semanasAtras + 1; k <= semanasAtras + quantas; k++) {
-    const inicio = somarDias(segundaAtual, -7 * k)
-    const fim = somarDias(inicio, 6)
-    if (inicio < criacao) continue
-    if (arquivo !== null && arquivo <= fim) continue
-    cumpridas += Math.min(feitosEntre(h.id, inicio, fim, feitos), h.meta_semanal)
-    possiveis += h.meta_semanal
-  }
-  return { cumpridas, possiveis }
+function diasEntre(inicio: string, fim: string): number {
+  return Math.round((paraData(fim).getTime() - paraData(inicio).getTime()) / 86_400_000)
 }
 
-/** Placar do hábito nas últimas 4 semanas completas. possiveis = 0: começou agora. */
+// Último dia da janela de um hábito: hoje, se ele já foi marcado hoje; senão
+// ontem. Assim o número nunca cai de manhã, antes de a pessoa marcar, e marcar
+// hoje já o move. Cada hábito decide o seu, e o geral é a soma dos placares.
+function fimDaJanela(h: Habito, feitos: Set<string>, hoje: string): string {
+  return feitos.has(`${h.id}|${hoje}`) ? hoje : somarDias(hoje, -1)
+}
+
+// Placar dos DIAS_CONSTANCIA dias que terminam em `fim`. O esperado é a meta
+// semanal ÷ 7 por dia de vida do hábito na janela (criado no meio dela, só conta
+// dali em diante; arquivado, só até o dia anterior). O feito é limitado ao
+// esperado: passar da meta compensa uma semana fraca dentro da janela, mas
+// nunca passa de 100%. Com menos de MIN_DIAS_CONSTANCIA dias de vida, não há
+// placar (possiveis = 0): "começou agora".
+function placarNaJanela(h: Habito, feitos: Set<string>, fim: string): Placar {
+  const vazio = { cumpridas: 0, possiveis: 0 }
+  const criacao = diaDeCriacao(h)
+  const arquivo = diaDeArquivo(h)
+  const inicioJanela = somarDias(fim, -(DIAS_CONSTANCIA - 1))
+  const inicio = inicioJanela < criacao ? criacao : inicioJanela
+  const ultimoVivo = arquivo !== null ? somarDias(arquivo, -1) : fim
+  const ultimo = ultimoVivo < fim ? ultimoVivo : fim
+  if (inicio > ultimo) return vazio
+  const dias = diasEntre(inicio, ultimo) + 1
+  if (dias < MIN_DIAS_CONSTANCIA) return vazio
+  const possiveis = (h.meta_semanal * dias) / 7
+  return { cumpridas: Math.min(feitosEntre(h.id, inicio, ultimo, feitos), possiveis), possiveis }
+}
+
+/** Placar do hábito nos últimos 30 dias. possiveis = 0: começou agora. */
 export function placarDoHabito(h: Habito, registros: RegistroHabito[], hoje: string): Placar {
-  return placarNoIntervalo(h, indiceFeitos(registros), hoje, 0, SEMANAS_CONSTANCIA)
+  const feitos = indiceFeitos(registros)
+  return placarNaJanela(h, feitos, fimDaJanela(h, feitos, hoje))
 }
 
 export type Constancia = {
-  /** Percentual inteiro, ou null quando ainda não há semana completa. */
+  /** Percentual inteiro, ou null quando nenhum hábito tem 7 dias de vida na janela. */
   atual: number | null
-  /** Mesmo cálculo nas 4 semanas anteriores. */
+  /** Mesmo cálculo nos 30 dias anteriores. */
   anterior: number | null
   /** Diferença em pontos percentuais, ou null sem as duas pontas. */
   variacao: number | null
@@ -195,17 +210,19 @@ function somarPlacares(ps: Placar[]): Placar {
 }
 
 /**
- * Constância geral: todas as metas cumpridas sobre todas as possíveis, nas 4
- * semanas completas antes da atual. A semana corrente fica de fora porque está
- * pela metade: contá-la faria a constância cair toda segunda-feira.
+ * Constância geral: o que foi feito sobre o que foi combinado nos últimos 30
+ * dias, somando os hábitos (cada um pesa pela própria meta). Marcar hoje já a
+ * move; sem marcar, a conta termina ontem. Ver `placarNaJanela`.
  */
 export function constancia(habitos: Habito[], registros: RegistroHabito[], hoje: string): Constancia {
   const feitos = indiceFeitos(registros)
   const atual = percentual(
-    somarPlacares(habitos.map((h) => placarNoIntervalo(h, feitos, hoje, 0, SEMANAS_CONSTANCIA)))
+    somarPlacares(habitos.map((h) => placarNaJanela(h, feitos, fimDaJanela(h, feitos, hoje))))
   )
   const anterior = percentual(
-    somarPlacares(habitos.map((h) => placarNoIntervalo(h, feitos, hoje, SEMANAS_CONSTANCIA, SEMANAS_CONSTANCIA)))
+    somarPlacares(
+      habitos.map((h) => placarNaJanela(h, feitos, somarDias(fimDaJanela(h, feitos, hoje), -DIAS_CONSTANCIA)))
+    )
   )
   return { atual, anterior, variacao: atual !== null && anterior !== null ? atual - anterior : null }
 }
@@ -218,7 +235,7 @@ export function repeticoesTotais(registros: RegistroHabito[]): number {
 /**
  * Constância dos últimos 7 dias corridos (incluindo hoje): dias em que pelo menos
  * um hábito foi feito, dividido pelos dias em que pelo menos um hábito existia.
- * Usado como fallback enquanto ainda não há semana completa de calendário.
+ * Usado como fallback enquanto nenhum hábito tem 7 dias de vida.
  * Retorna null se nenhum hábito existia nos últimos 7 dias.
  */
 export function constanciaUltimos7Dias(habitos: Habito[], registros: RegistroHabito[], hoje: string): number | null {

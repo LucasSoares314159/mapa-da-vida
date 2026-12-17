@@ -404,13 +404,25 @@ citado de abandono de apps de hábito.
 
 **Meta semanal, não dias fixos.** "3x por semana, em qualquer dia": dia livre não é falha.
 
-**Constância = Σ min(feitos, meta) / Σ meta** nas 4 semanas completas antes da atual
-(`constancia()` em `lib/habitos.ts`). Três decisões dentro dessa fórmula:
-- a semana corrente fica de fora, senão a constância cairia toda segunda-feira;
-- passar da meta numa semana não compensa a semana fraca seguinte (o `min`);
-- só entram semanas que começam depois da criação do hábito, então criar um hábito
-  novo não derruba a média de quem já tinha outros. Sem semana completa, a constância
-  é `null` ("começou agora"), nunca 0%.
+**Constância = feitos ÷ esperado nos últimos 30 dias** (`constancia()` em
+`lib/habitos.ts`). Por hábito, o esperado é `meta_semanal ÷ 7` por dia de vida na janela;
+o geral soma os placares, então cada hábito pesa pela própria meta. Decisões:
+- **Janela de 30 dias corridos, não semanas fechadas.** Antes eram as 4 semanas completas
+  antes da atual, e uma semana boa só aparecia no número na segunda seguinte — tirava o
+  retorno justo de quem estava indo bem. Agora cada marcação move o ponteiro.
+- **Hoje só entra se ajudar.** Se o hábito foi marcado hoje, a janela termina hoje; senão,
+  ontem. Sempre contar hoje faria o número cair toda manhã, antes de a pessoa marcar.
+- **O excedente compensa dentro da janela, limitado a 100% por hábito.** Sem semanas, não
+  há `min(feitos, meta)` semanal: 5x numa semana e 1x na outra, com meta 3x, fecham o
+  esperado. Reverte a regra antiga de que a semana forte não cobria a fraca.
+- **Hábito com menos de 7 dias de vida na janela não tem constância** (`MIN_DIAS_CONSTANCIA`):
+  um check a mais ou a menos oscilaria entre 0% e 100%. Sem nenhum hábito elegível, `null`
+  ("começou agora"), nunca 0%; a tela cai para a constância dos últimos 7 dias.
+- **O número oscila sozinho** quando um dia antigo sai da janela. É inerente a janela móvel.
+- A comparação (`anterior`/`variacao`) usa os 30 dias imediatamente antes. A tela precisa
+  ler 60 dias de registros: `inicioDoRecorteConstancia()`.
+- **O cartão explica a conta num diálogo aberto por toque**, não num tooltip: o app é
+  mobile-first e tooltip depende de hover (e é ruim para leitor de tela).
 
 **O calendário conta, em cada dia, só os hábitos que existiam nele.** Criar um hábito
 hoje não pode apagar os "dias completos" do passado.
@@ -454,11 +466,8 @@ pode não ter cor; aí os chips aparecem sem bolinha.
 parte; o resto da tela lê só as últimas 8 semanas. É o número que "só cresce": recortá-lo
 faria ele cair com o tempo.
 
-**Queda na constância aparece em tom neutro, nunca vermelho** ("−5 pontos sobre as 4
-anteriores"). Vermelho ali seria a punição que a feature evita; a informação continua lá.
-
-**A constância da tela Hoje não muda ao marcar.** É de propósito: ela olha só semanas
-fechadas. O que reage na hora é o anel da semana e o "X de Y hoje".
+**Queda na constância aparece em tom neutro, nunca vermelho** ("−5 pontos sobre os 30
+dias anteriores"). Vermelho ali seria a punição que a feature evita; a informação continua lá.
 
 **Além da meta (dezembro/2026).** Marcar depois de bater a meta semanal sempre foi
 possível (um registro por dia, nada bloqueia), mas era invisível: o anel para na meta e o
@@ -466,8 +475,8 @@ rótulo ficava em "semana cumprida". Agora o excedente vira recompensa própria:
 com foguete no círculo, comemoração `alem` (som e vibração próprios, foguete decolando) e
 o aviso "+1 além da meta! Você é incrível, ninguém vence a pessoa consistente." No
 progresso, o foguete marca os dias além da meta no calendário e na janela do dia.
-- **O excedente não entra na constância** — ela segue com `min(feitos, meta)`. É prêmio à
-  parte, não crédito para a semana fraca seguinte.
+- **O excedente conta na constância só até completar o esperado dos 30 dias** (teto de 100%
+  por hábito); o foguete é prêmio à parte.
 - **Quais dias são "além" segue a ordem do calendário, não a da marcação**
   (`chavesAlemDaMeta()` em `lib/habitos.ts`): marcar um dia antigo depois não muda quais
   dias da semana ganham o foguete.

@@ -7,11 +7,9 @@ import {
   constanciaUltimos7Dias,
   diaDeHoje,
   diaEmBrasilia,
-  inicioDaSemana,
   melhorSequencia,
   placarDoHabito,
-  somarDias,
-  SEMANAS_CONSTANCIA,
+  inicioDoRecorteConstancia,
 } from '@/lib/habitos'
 import { AuthLayout } from '@/components/AuthLayout'
 import { ProgressoHabitos, type HabitoNoProgresso } from '@/components/habitos/ProgressoHabitos'
@@ -32,7 +30,8 @@ export default async function ProgressoHabitosPage() {
   if (!user) redirect('/auth/login')
 
   const hoje = diaDeHoje()
-  const desdeRecorte = somarDias(inicioDaSemana(hoje), -7 * SEMANAS_CONSTANCIA * 2)
+  // Duas janelas de 30 dias (a atual e a anterior) e, no mínimo, as 5 semanas do calendário.
+  const desdeRecorte = inicioDoRecorteConstancia(hoje)
 
   const [{ data: profile }, { data: habitosRaw }, { data: registrosRaw }, { data: registrosTodosRaw }, { count: repeticoes }, statusPorArea, totalMembros] =
     await Promise.all([

@@ -85,7 +85,7 @@ export default async function AdminPage({
             <Kpi
               rotulo="Constância média"
               valor={m.habitos.constanciaMedia === null ? '—' : `${m.habitos.constanciaMedia}%`}
-              sublabel={m.habitos.comConstancia ? `${m.habitos.comConstancia} com semana fechada` : 'ainda sem semana fechada'}
+              sublabel={m.habitos.comConstancia ? `${m.habitos.comConstancia} com 7 dias de hábito` : 'ainda sem 7 dias de hábito'}
             />
           </div>
         </section>

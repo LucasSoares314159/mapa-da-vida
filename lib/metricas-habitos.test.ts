@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest'
 import { resumoHabitos } from './metricas'
 
-// Quinta, 12/11/2026. Semanas fechadas: 12/10, 19/10, 26/10 e 02/11.
+// Quinta, 12/11/2026. Janela de 30 dias sem marcar hoje: 13/10 a 11/11.
 const HOJE = '2026-11-12'
 
 const h = (id: string, user_id: string, meta: number, extra: Partial<{ criado_em: string; arquivado_em: string | null }> = {}) => ({
@@ -19,11 +19,11 @@ describe('resumoHabitos', () => {
     const habitos = [
       h('a1', 'ana', 1),
       h('a2', 'ana', 1, { arquivado_em: '2026-10-01T12:00:00Z' }),
-      h('b1', 'bia', 1, { criado_em: '2026-11-10T12:00:00Z' }), // sem semana fechada
+      h('b1', 'bia', 1, { criado_em: '2026-11-10T12:00:00Z' }), // menos de 7 dias de vida
       h('x1', 'interno', 1), // fora do grupo (conta interna)
     ]
     const registros = [
-      // ana: 2 das 4 semanas fechadas e marcou nos últimos 7 dias
+      // ana: 2 checks na janela (12/10 fica fora) e marcou nos últimos 7 dias
       r('a1', 'ana', '2026-10-12'),
       r('a1', 'ana', '2026-10-26'),
       r('a1', 'ana', '2026-11-11'),
@@ -35,7 +35,7 @@ describe('resumoHabitos', () => {
       adotaram: 2,
       ativos7d: 1,
       mediaAtivos: 1, // ana tem 1 ativo, bia 1
-      constanciaMedia: 50,
+      constanciaMedia: 47, // 2 de 30/7 ≈ 4,29 esperados
       comConstancia: 1,
     })
   })

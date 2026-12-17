@@ -109,68 +109,91 @@ describe('além da meta', () => {
     const alem = chavesAlemDaMeta([{ id: 'h1', meta: 1 }, { id: 'h2', meta: 2 }], chaves)
     expect(Array.from(alem)).toEqual(['h1|2026-11-10'])
   })
-
-  it('o excedente não entra na constância', () => {
-    const h = habito({ id: 'h1', meta_semanal: 2 })
-    const comExtra = feitos('h1', ...semana('2026-11-02', 0, 1, 2, 3, 4))
-    const naMeta = feitos('h1', ...semana('2026-11-02', 0, 1))
-    expect(placarDoHabito(h, comExtra, HOJE)).toEqual(placarDoHabito(h, naMeta, HOJE))
-  })
 })
 
-describe('constância', () => {
-  it('soma min(feitos, meta): passar da meta numa semana não compensa outra', () => {
-    const h = habito({ id: 'h1', meta_semanal: 2 })
-    // 4 semanas completas antes da atual: 12/10, 19/10, 26/10, 02/11
-    const regs = [
-      ...feitos('h1', ...semana('2026-10-12', 0, 1, 2, 3, 4)), // 5 → conta 2
-      ...feitos('h1', ...semana('2026-10-19', 0, 1)), // 2
-      ...feitos('h1', ...semana('2026-10-26', 0)), // 1
-      // 02/11: nada → 0
-    ]
-    expect(placarDoHabito(h, regs, HOJE)).toEqual({ cumpridas: 5, possiveis: 8 })
-    expect(constancia([h], regs, HOJE).atual).toBe(63)
+// n dias seguidos a partir de `inicio`.
+function seguidos(inicio: string, n: number): string[] {
+  return Array.from({ length: n }, (_, i) => somarDias(inicio, i))
+}
+
+describe('constância (30 dias)', () => {
+  // HOJE = 12/11. Sem marcar hoje a janela vai de 13/10 a 11/11.
+  it('hábito diário: 15 checks em 30 dias são 50%', () => {
+    const h = habito({ id: 'h1', meta_semanal: 7 })
+    const regs = feitos('h1', ...seguidos('2026-10-13', 15))
+    expect(placarDoHabito(h, regs, HOJE)).toEqual({ cumpridas: 15, possiveis: 30 })
+    expect(constancia([h], regs, HOJE).atual).toBe(50)
   })
 
-  it('a semana corrente fica de fora', () => {
+  it('o esperado é a meta semanal ÷ 7 por dia', () => {
+    const h = habito({ id: 'h1', meta_semanal: 3 })
+    const p = placarDoHabito(h, [], HOJE)
+    expect(p.possiveis).toBeCloseTo(12.857, 2)
+    expect(p.cumpridas).toBe(0)
+  })
+
+  it('marcar hoje move o número na hora; sem marcar, a conta termina ontem', () => {
+    const h = habito({ id: 'h1', meta_semanal: 7 })
+    const ate11 = feitos('h1', ...seguidos('2026-10-28', 15)) // 28/10..11/11: 15 de 30 → 50%
+    expect(constancia([h], ate11, HOJE).atual).toBe(50)
+    // Marcando hoje, a janela passa a ser 14/10..12/11: 16 de 30.
+    const comHoje = [...ate11, ...feitos('h1', HOJE)]
+    expect(constancia([h], comHoje, HOJE).atual).toBe(53)
+  })
+
+  it('não cai pelo simples fato de hoje ainda não ter sido marcado', () => {
+    const h = habito({ id: 'h1', meta_semanal: 7 })
+    const regs = feitos('h1', ...seguidos('2026-10-13', 30)) // até 11/11, tudo feito
+    expect(constancia([h], regs, HOJE).atual).toBe(100)
+  })
+
+  it('passar da meta compensa semana fraca na janela, mas nunca passa de 100%', () => {
     const h = habito({ id: 'h1', meta_semanal: 1 })
-    const regs = feitos('h1', '2026-11-09', '2026-11-10')
-    expect(placarDoHabito(h, regs, HOJE)).toEqual({ cumpridas: 0, possiveis: 4 })
+    // 30 dias esperam ~4,29; 9 checks → limitado a 100%.
+    const regs = feitos('h1', ...seguidos('2026-10-13', 9))
+    expect(constancia([h], regs, HOJE).atual).toBe(100)
+    expect(placarDoHabito(h, regs, HOJE).cumpridas).toBeCloseTo(30 / 7, 5)
   })
 
-  it('hábito criado no meio de uma semana só conta a partir da semana seguinte', () => {
-    // Criado na quarta 28/10: a semana de 26/10 fica de fora; entra só a de 02/11.
-    const h = habito({ id: 'h1', meta_semanal: 1, criado_em: '2026-10-28T15:00:00Z' })
-    const regs = feitos('h1', '2026-10-28', '2026-11-03')
-    expect(placarDoHabito(h, regs, HOJE)).toEqual({ cumpridas: 1, possiveis: 1 })
+  it('hábito novo só conta a partir de 7 dias de vida', () => {
+    const h = habito({ id: 'h1', criado_em: '2026-11-08T12:00:00Z' }) // 08..11 = 4 dias
+    expect(placarDoHabito(h, [], HOJE)).toEqual({ cumpridas: 0, possiveis: 0 })
+    expect(constancia([h], [], HOJE)).toEqual({ atual: null, anterior: null, variacao: null })
+    const maisVelho = habito({ id: 'h2', meta_semanal: 7, criado_em: '2026-11-04T12:00:00Z' }) // 04..11 = 8 dias
+    expect(placarDoHabito(maisVelho, feitos('h2', '2026-11-04'), HOJE)).toEqual({ cumpridas: 1, possiveis: 8 })
   })
 
-  it('hábito criado nesta semana não derruba a constância de quem já tinha outros', () => {
-    const antigo = habito({ id: 'h1', meta_semanal: 1 })
+  it('hábito criado hoje e marcado hoje ainda é "novo"', () => {
+    const h = habito({ id: 'h1', criado_em: '2026-11-12T12:00:00Z' })
+    expect(constancia([h], feitos('h1', HOJE), HOJE).atual).toBeNull()
+  })
+
+  it('hábito novo não derruba a constância de quem já tinha outros', () => {
+    const antigo = habito({ id: 'h1', meta_semanal: 7 })
     const novo = habito({ id: 'h2', meta_semanal: 7, criado_em: '2026-11-10T12:00:00Z' })
-    const regs = feitos('h1', '2026-10-12', '2026-10-19', '2026-10-26', '2026-11-02')
-    expect(constancia([antigo], regs, HOJE).atual).toBe(100)
+    const regs = feitos('h1', ...seguidos('2026-10-13', 30))
     expect(constancia([antigo, novo], regs, HOJE).atual).toBe(100)
   })
 
-  it('sem nenhuma semana completa, a constância é nula e não 0%', () => {
-    const h = habito({ id: 'h1', criado_em: '2026-11-10T12:00:00Z' })
-    expect(constancia([h], [], HOJE)).toEqual({ atual: null, anterior: null, variacao: null })
-    expect(placarDoHabito(h, [], HOJE)).toEqual({ cumpridas: 0, possiveis: 0 })
+  it('hábito arquivado só conta até o dia anterior ao arquivamento', () => {
+    const h = habito({ id: 'h1', meta_semanal: 7, arquivado_em: '2026-11-01T12:00:00Z' })
+    const regs = feitos('h1', ...seguidos('2026-10-13', 19)) // 13/10..31/10: tudo feito
+    expect(placarDoHabito(h, regs, HOJE)).toEqual({ cumpridas: 19, possiveis: 19 })
   })
 
-  it('compara com as 4 semanas anteriores em pontos', () => {
-    const h = habito({ id: 'h1', meta_semanal: 1 })
-    const anteriores = feitos('h1', '2026-09-14', '2026-09-21') // 2 de 4 → 50%
-    const recentes = feitos('h1', '2026-10-12', '2026-10-19', '2026-10-26') // 3 de 4 → 75%
-    expect(constancia([h], [...anteriores, ...recentes], HOJE)).toEqual({ atual: 75, anterior: 50, variacao: 25 })
+  it('compara com os 30 dias anteriores em pontos', () => {
+    const h = habito({ id: 'h1', meta_semanal: 7 })
+    const anteriores = feitos('h1', ...seguidos('2026-09-13', 15)) // 13/09..27/09: 15 de 30 → 50%
+    const recentes = feitos('h1', ...seguidos('2026-10-13', 30).slice(0, 24)) // 24 de 30 → 80%
+    expect(constancia([h], [...anteriores, ...recentes], HOJE)).toEqual({ atual: 80, anterior: 50, variacao: 30 })
   })
 
-  it('semana que termina depois do arquivamento sai da conta', () => {
-    const h = habito({ id: 'h1', meta_semanal: 1, arquivado_em: '2026-10-29T12:00:00Z' })
-    const regs = feitos('h1', '2026-10-12', '2026-10-19')
-    // Entram 12/10 e 19/10; 26/10 (arquivado na quinta) e 02/11 ficam de fora.
-    expect(placarDoHabito(h, regs, HOJE)).toEqual({ cumpridas: 2, possiveis: 2 })
+  it('vários hábitos somam, cada um pesando pela meta', () => {
+    const diario = habito({ id: 'h1', meta_semanal: 7 })
+    const leve = habito({ id: 'h2', meta_semanal: 1 })
+    const regs = feitos('h1', ...seguidos('2026-10-13', 30)) // 30 de 30; h2 não fez nada
+    // esperado total: 30 + 30/7 ≈ 34,29; feito: 30 → 87,5% → 88%
+    expect(constancia([diario, leve], regs, HOJE).atual).toBe(88)
   })
 })
 
