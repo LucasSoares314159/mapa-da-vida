@@ -56,33 +56,8 @@ function termosDeArea(area: NomeArea, anotacoes: AreaAnotacao[], todosMapas: Map
   return new Set(extrairTermos(textos))
 }
 
-function trechoRelevante(area: NomeArea, termos: string[], anotacoes: AreaAnotacao[], todosMapas: Mapa[]): string {
-  // Prioriza anotações avulsas; depois observações de mapas (mais recentes primeiro)
-  const candidatos: { texto: string; data: string }[] = []
-  for (const a of anotacoes) {
-    if (a.area === area && a.texto) candidatos.push({ texto: a.texto, data: a.criado_em })
-  }
-  for (const mapa of todosMapas) {
-    const areaData = (mapa.areas ?? []).find(a => a.area === area)
-    if (areaData?.observacao) candidatos.push({ texto: areaData.observacao, data: mapa.criado_em })
-  }
-  candidatos.sort((a, b) => new Date(b.data).getTime() - new Date(a.data).getTime())
 
-  for (const { texto } of candidatos) {
-    for (const termo of termos) {
-      const idx = texto.toLowerCase().indexOf(termo)
-      if (idx === -1) continue
-      const start = Math.max(0, idx - 40)
-      const end = Math.min(texto.length, idx + termo.length + 60)
-      let trecho = (start > 0 ? '…' : '') + texto.slice(start, end) + (end < texto.length ? '…' : '')
-      trecho = trecho.replace(new RegExp(`(${termo})`, 'gi'), '<mark>$1</mark>')
-      return `"${trecho}"`
-    }
-  }
-  return ''
-}
-
-interface Conexao { area: NomeArea; termos: string[]; trecho: string }
+interface Conexao { area: NomeArea; termos: string[]; textoCompleto: string; data: string }
 
 function detectarConexoes(
   ativa: NomeArea,
@@ -99,10 +74,34 @@ function detectarConexoes(
     if (outra === ativa) continue
     const termosOutra = termosDeArea(outra, anotacoes, todosMapas)
     const comuns = Array.from(termosAtiva).filter(t => termosOutra.has(t))
-    if (comuns.length >= 1) {
-      const trecho = trechoRelevante(outra, comuns, anotacoes, todosMapas)
-      if (trecho) resultado.push({ area: outra, termos: comuns, trecho })
+    if (comuns.length < 1) continue
+
+    // Pega o candidato mais recente que tem termo em comum
+    const candidatos: { texto: string; data: string }[] = []
+    for (const a of anotacoes) {
+      if (a.area === outra && a.texto) candidatos.push({ texto: a.texto, data: a.criado_em })
     }
+    for (const mapa of todosMapas) {
+      const areaData = (mapa.areas ?? []).find(a => a.area === outra)
+      if (areaData?.observacao) candidatos.push({ texto: areaData.observacao, data: mapa.criado_em })
+    }
+    candidatos.sort((a, b) => new Date(b.data).getTime() - new Date(a.data).getTime())
+
+    let textoCompleto = ''
+    let data = ''
+    for (const c of candidatos) {
+      const temTermo = comuns.some(t => c.texto.toLowerCase().includes(t))
+      if (temTermo) { textoCompleto = c.texto; data = c.data; break }
+    }
+    if (!textoCompleto) continue
+
+    // Aplica highlight nos termos em comum
+    let textoHL = textoCompleto
+    for (const t of comuns) {
+      textoHL = textoHL.replace(new RegExp(`(${t})`, 'gi'), '<mark>$1</mark>')
+    }
+
+    resultado.push({ area: outra, termos: comuns, textoCompleto: textoHL, data })
   }
 
   return resultado.sort((a, b) => b.termos.length - a.termos.length).slice(0, 3)
@@ -314,7 +313,6 @@ export function MapaGrafo({ mapa, anotacoes: anotacoesIniciais, todosMapas, onNo
     ctx.clearRect(0, 0, W, H)
     const nodes = nodesRef.current
     const links = linksRef.current
-    const ativaData = ativa ? areaMap.get(ativa) : null
     const pending = pendingClickRef.current
     const conexoesIds = ativa
       ? Object.values(PILARES).flatMap(p => p.areas).filter(a => {
@@ -326,8 +324,8 @@ export function MapaGrafo({ mapa, anotacoes: anotacoesIniciais, todosMapas, onNo
       const s = nodes.find(n => n.id === link.s)
       const t = nodes.find(n => n.id === link.t)
       if (!s || !t) return
-      const isHL = ativa && (link.s === ativa || link.t === ativa ||
-        (ativaData && (link.s === ativaData.pilar || link.t === ativaData.pilar)))
+      // Só o link direto da área ativa com o seu pilar fica destacado
+      const isHL = ativa && (link.s === ativa || link.t === ativa)
       const sx = s.x * dpr, sy = s.y * dpr, tx = t.x * dpr, ty = t.y * dpr
       const mx = (sx + tx) / 2, my = (sy + ty) / 2
       ctx.beginPath()
@@ -852,19 +850,15 @@ export function MapaGrafo({ mapa, anotacoes: anotacoesIniciais, todosMapas, onNo
                         <span className="flex-1 text-[12px] font-semibold text-mt-green-dark">{c.area}</span>
                         <span className="text-[10px] text-mt-apoio">{pilarC}</span>
                       </div>
-                      <div
-                        className="text-[12px] italic leading-relaxed text-mt-apoio [&_mark]:not-italic [&_mark]:font-semibold [&_mark]:bg-[#FBF5E6] [&_mark]:text-[#8A6A1A] [&_mark]:rounded [&_mark]:px-0.5"
-                        dangerouslySetInnerHTML={{ __html: c.trecho }}
-                      />
-                      {c.termos.length > 0 && (
-                        <div className="mt-2 flex flex-wrap gap-1">
-                          {c.termos.slice(0, 3).map(t => (
-                            <span key={t} className="rounded-full bg-mt-off-white px-2 py-0.5 text-[10px] text-mt-apoio">
-                              {t}
-                            </span>
-                          ))}
+                      {c.data && (
+                        <div className="mb-1.5 text-[10px] text-mt-apoio/70">
+                          {new Date(c.data).toLocaleDateString('pt-BR', { day: 'numeric', month: 'short', year: 'numeric' })}
                         </div>
                       )}
+                      <div
+                        className="text-[12px] italic leading-relaxed text-mt-green-dark [&_mark]:not-italic [&_mark]:font-semibold [&_mark]:bg-[#FBF5E6] [&_mark]:text-[#8A6A1A] [&_mark]:rounded [&_mark]:px-0.5"
+                        dangerouslySetInnerHTML={{ __html: c.textoCompleto }}
+                      />
                     </div>
                   )
                 })}
