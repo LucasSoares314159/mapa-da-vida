@@ -104,7 +104,7 @@ function termosDestaque(a: Map<string, number>, b: Map<string, number>): string[
 interface Conexao { area: NomeArea; similaridade: number; termosChave: string[]; textoCompleto: string; data: string }
 
 // Limiar mínimo de similaridade de cosseno para exibir uma correlação
-const LIMIAR_SIMILARIDADE = 0.08
+const LIMIAR_SIMILARIDADE = 0.04
 
 function detectarConexoes(
   ativa: NomeArea,
@@ -245,9 +245,11 @@ export function MapaGrafo({ mapa, anotacoes: anotacoesIniciais, todosMapas, onNo
   const rafRef = useRef<number>(0)
   const areaAtivaRef = useRef<NomeArea | null>(null)
   const pendingClickRef = useRef<NomeArea | null>(null)
-  // Cache do resultado de detectarConexoes — TF-IDF é O(N²), não recalcula a cada frame
   const conexoesCacheRef = useRef<Conexao[]>([])
+  // painelArea abre o painel imediatamente; areaAtiva dispara o TF-IDF via transition
+  const [painelArea, setPainelArea] = useState<NomeArea | null>(null)
   const [areaAtiva, setAreaAtiva] = useState<NomeArea | null>(null)
+  const [calculandoConexoes, setCalculandoConexoes] = useState(false)
   const [anotacoes, setAnotacoes] = useState<AreaAnotacao[]>(anotacoesIniciais)
   const [addAberto, setAddAberto] = useState(false)
   const [textoAdd, setTextoAdd] = useState('')
@@ -548,11 +550,11 @@ export function MapaGrafo({ mapa, anotacoes: anotacoesIniciais, todosMapas, onNo
     }
   }, [areaAtiva])
 
-  // recalcula TF-IDF quando a área ativa muda (não a cada frame do canvas)
+  // recalcula TF-IDF quando areaAtiva muda (via transition, não bloqueia abertura)
   useEffect(() => {
-    conexoesCacheRef.current = areaAtiva
-      ? detectarConexoes(areaAtiva, anotacoes, todosMapas)
-      : []
+    if (!areaAtiva) return
+    conexoesCacheRef.current = detectarConexoes(areaAtiva, anotacoes, todosMapas)
+    setCalculandoConexoes(false)
   // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [areaAtiva])
 
@@ -605,22 +607,34 @@ export function MapaGrafo({ mapa, anotacoes: anotacoesIniciais, todosMapas, onNo
     if (node.tipo !== 'area') {
       areaAtivaRef.current = null
       pendingClickRef.current = null
+      setPainelArea(null)
       setAreaAtiva(null)
+      conexoesCacheRef.current = []
       return
     }
     const nome = node.area!
     if (areaAtivaRef.current === nome) {
       areaAtivaRef.current = null
       pendingClickRef.current = null
+      setPainelArea(null)
       setAreaAtiva(null)
+      conexoesCacheRef.current = []
     } else {
-      pendingClickRef.current = nome  // feedback imediato antes do re-render
+      pendingClickRef.current = nome
       areaAtivaRef.current = nome
-      setAreaAtiva(nome)
+      // Abre o painel imediatamente com título/status/histórico
+      setPainelArea(nome)
       setAddAberto(false)
       setTextoAdd('')
       setErroAdd('')
+      // TF-IDF calculado em transition — não bloqueia a abertura do painel
+      setCalculandoConexoes(true)
+      conexoesCacheRef.current = []
+      startTransition(() => {
+        setAreaAtiva(nome)
+      })
     }
+  // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [])
 
   const onMouseUp = useCallback(() => {
@@ -682,13 +696,13 @@ export function MapaGrafo({ mapa, anotacoes: anotacoesIniciais, todosMapas, onNo
     })
   }
 
-  // dados do painel ─────────────────────────────────────────────────────────────
-  const dadosArea = areaAtiva ? areaMap.get(areaAtiva) : null
+  // dados do painel — painelArea abre instantâneo, areaAtiva (via transition) traz correlações
+  const dadosArea = painelArea ? areaMap.get(painelArea) : null
   const statusAtiva = dadosArea?.status ?? 'verde'
   const corAtiva = COR[statusAtiva]
-  const timeline = areaAtiva ? construirTimeline(areaAtiva, todosMapas, anotacoes) : []
+  const timeline = painelArea ? construirTimeline(painelArea, todosMapas, anotacoes) : []
   const conexoes = conexoesCacheRef.current
-  const baseAtiva = areaAtiva ? BASE_AREAS[areaAtiva] : null
+  const baseAtiva = painelArea ? BASE_AREAS[painelArea] : null
   const pilarLabel = dadosArea ? PILARES[dadosArea.pilar].label : ''
 
   return (
@@ -719,17 +733,17 @@ export function MapaGrafo({ mapa, anotacoes: anotacoesIniciais, todosMapas, onNo
         )}
 
         {/* hint */}
-        {!areaAtiva && (
+        {!painelArea && (
           <div className="pointer-events-none absolute bottom-4 left-1/2 -translate-x-1/2 whitespace-nowrap rounded-full bg-white px-3.5 py-1.5 text-xs text-mt-apoio shadow-md">
             Arraste · Clique numa área para ver histórico
           </div>
         )}
       </div>
 
-      {/* painel lateral */}
+      {/* painel lateral — abre com painelArea (imediato), correlações via areaAtiva (transition) */}
       <div
         className="flex-shrink-0 overflow-hidden border-l border-mt-border bg-white transition-[width] duration-150 ease-[cubic-bezier(.4,0,.2,1)] flex flex-row"
-        style={{ width: areaAtiva ? 600 : 0 }}
+        style={{ width: painelArea ? 600 : 0 }}
       >
         {/* coluna principal */}
         <div className="flex h-full w-[300px] flex-shrink-0 flex-col overflow-hidden border-r border-mt-border/50">
@@ -743,13 +757,18 @@ export function MapaGrafo({ mapa, anotacoes: anotacoesIniciais, todosMapas, onNo
                     style={{ background: corAtiva.hex }}
                   />
                   <span className="text-[17px] font-bold text-mt-green-dark">
-                    {areaAtiva}
+                    {painelArea}
                   </span>
                 </div>
                 <div className="mt-0.5 text-[11px] text-mt-apoio">{pilarLabel}</div>
               </div>
               <button
-                onClick={() => { setAreaAtiva(null); areaAtivaRef.current = null }}
+                onClick={() => {
+                  setPainelArea(null)
+                  setAreaAtiva(null)
+                  areaAtivaRef.current = null
+                  conexoesCacheRef.current = []
+                }}
                 className="flex size-6 flex-shrink-0 items-center justify-center rounded-full bg-mt-off-white text-mt-apoio hover:bg-[#ddeae6] transition-colors"
                 aria-label="Fechar painel"
               >
@@ -896,7 +915,12 @@ export function MapaGrafo({ mapa, anotacoes: anotacoesIniciais, todosMapas, onNo
             </div>
           </div>
           <div className="flex-1 overflow-y-auto px-5 py-5 pb-10 [&::-webkit-scrollbar]:w-1 [&::-webkit-scrollbar-thumb]:rounded [&::-webkit-scrollbar-thumb]:bg-mt-border">
-            {conexoes.length === 0 ? (
+            {calculandoConexoes ? (
+              <div className="flex items-center gap-2 text-[12px] text-mt-apoio">
+                <span className="size-3.5 rounded-full border-2 border-mt-green border-t-transparent animate-spin flex-shrink-0" />
+                Analisando registros…
+              </div>
+            ) : conexoes.length === 0 ? (
               <p className="text-[12.5px] text-mt-apoio leading-relaxed">
                 Nenhum tema em comum identificado ainda entre as suas avaliações e anotações.
               </p>
