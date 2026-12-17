@@ -161,7 +161,7 @@ export function DashboardLista({ mapas }: Props) {
                   className="mt-4 flex gap-4 border-t-linha border-mt-border pt-3"
                 >
                   <Link
-                    href={`/mapa/${mapa.id}`}
+                    href={`/mapa/${mapa.id}?view=mapa`}
                     className="flex items-center gap-1.5 text-sm font-medium text-mt-green-dark transition-colors duration-200 hover:text-mt-green"
                   >
                     <Eye className="size-4" />

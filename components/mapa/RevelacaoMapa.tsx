@@ -3,6 +3,7 @@
 import { useState } from 'react'
 import dynamic from 'next/dynamic'
 import Link from 'next/link'
+import { useSearchParams } from 'next/navigation'
 import { ArrowLeft, BookOpen, Sparkles } from 'lucide-react'
 import { buttonVariants } from '@/components/ui/button'
 import { RevelacaoDiagnostico } from './RevelacaoDiagnostico'
@@ -36,7 +37,10 @@ type Props = {
 type Visualizacao = 'diagnostico' | 'mapa'
 
 export function RevelacaoMapa({ mapa, diagnostico, anotacoes }: Props) {
-  const [visualizacao, setVisualizacao] = useState<Visualizacao>('diagnostico')
+  const searchParams = useSearchParams()
+  const [visualizacao, setVisualizacao] = useState<Visualizacao>(
+    searchParams.get('view') === 'mapa' ? 'mapa' : 'diagnostico'
+  )
 
   return (
     <div>

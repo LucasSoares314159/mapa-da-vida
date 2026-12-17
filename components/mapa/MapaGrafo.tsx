@@ -379,7 +379,11 @@ export function MapaGrafo({ mapa, anotacoes: anotacoesIniciais, onNovoMapa }: Pr
       H = oh * dpr
       canvas!.width = W
       canvas!.height = H
-      nodesRef.current = criarNos(ow, oh)
+      // Só cria nós na primeira montagem (lista vazia).
+      // Redimensionar por abertura do painel não pode recriar posições.
+      if (nodesRef.current.length === 0) {
+        nodesRef.current = criarNos(ow, oh)
+      }
     }
     resize()
 
