@@ -2,6 +2,7 @@ import { notFound, redirect } from 'next/navigation'
 import dynamic from 'next/dynamic'
 import { createServerSupabaseClient } from '@/lib/supabase-server'
 import { calcularDiagnostico } from '@/lib/analise'
+import { buscarAnotacoes } from '@/app/actions/anotacoes'
 import type { Mapa } from '@/types'
 
 const RevelacaoMapa = dynamic(
@@ -32,17 +33,20 @@ export default async function MapaPage({ params }: Props) {
   } = await supabase.auth.getUser()
   if (!user) redirect('/auth/login')
 
-  const { data: mapaRaw } = await supabase
-    .from('mapas')
-    .select('*, areas(*)')
-    .eq('id', id)
-    .eq('user_id', user.id)
-    .single()
+  const [{ data: mapaRaw }, anotacoes] = await Promise.all([
+    supabase
+      .from('mapas')
+      .select('*, areas(*)')
+      .eq('id', id)
+      .eq('user_id', user.id)
+      .single(),
+    buscarAnotacoes(user.id),
+  ])
 
   if (!mapaRaw) notFound()
 
   const mapa = mapaRaw as Mapa
   const diagnostico = calcularDiagnostico(mapa.areas ?? [])
 
-  return <RevelacaoMapa mapa={mapa} diagnostico={diagnostico} />
+  return <RevelacaoMapa mapa={mapa} diagnostico={diagnostico} anotacoes={anotacoes} />
 }

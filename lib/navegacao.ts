@@ -28,7 +28,7 @@ export const ABAS: ItemNav[] = [
     href: '/dashboard',
     label: 'Mapa',
     icone: Map,
-    ativa: (p) => dentro(p, '/dashboard') || dentro(p, '/mapa') || dentro(p, '/diagnostico'),
+    ativa: (p) => dentro(p, '/dashboard') || dentro(p, '/mapa'),
   },
 ]
 
@@ -45,6 +45,6 @@ export const ITENS_RAIL: ItemNav[] = [
     href: '/dashboard',
     label: 'Meus mapas',
     icone: Map,
-    ativa: (p) => dentro(p, '/dashboard') || dentro(p, '/mapa') || dentro(p, '/diagnostico'),
+    ativa: (p) => dentro(p, '/dashboard') || dentro(p, '/mapa'),
   },
 ]

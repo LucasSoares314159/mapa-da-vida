@@ -3,7 +3,7 @@
 import { useState } from 'react'
 import Link from 'next/link'
 import { BotaoAdicionar } from '@/components/ui/BotaoAdicionar'
-import { Eye, FileText, ChevronLeft, ChevronRight } from 'lucide-react'
+import { Eye, ChevronLeft, ChevronRight } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import { CORES_STATUS } from '@/lib/cores-status'
 import type { Mapa } from '@/types'
@@ -166,13 +166,6 @@ export function DashboardLista({ mapas }: Props) {
                   >
                     <Eye className="size-4" />
                     Ver mapa
-                  </Link>
-                  <Link
-                    href={`/diagnostico/${mapa.id}`}
-                    className="flex items-center gap-1.5 text-sm transition-colors duration-200 text-mt-apoio"
-                  >
-                    <FileText className="size-4" />
-                    Diagnóstico completo
                   </Link>
                 </div>
               </div>
