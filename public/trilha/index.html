@@ -25,18 +25,18 @@
 <base href="/trilha/">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Trilha — MindTrail</title>
-<meta name="description" content="Em 2 horas, você ganha clareza sobre o seu momento de vida, define objetivos coerentes com ele e desenha os sistemas que sustentam seu plano nas semanas caóticas, com uma plataforma que guia todo o processo.">
+<meta name="description" content="Em 2 horas, você acha a ação que drena o seu tempo e sai com o plano do projeto paralelo pronto. Depois, 1 hora por semana para manter, com uma plataforma que guia todo o processo.">
 <meta name="robots" content="index, follow">
 <link rel="canonical" href="https://mindtrail.com.br/trilha">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Trilha — MindTrail">
-<meta property="og:description" content="Em 2 horas, você ganha clareza sobre o seu momento de vida, define objetivos coerentes com ele e desenha os sistemas que sustentam seu plano nas semanas caóticas, com uma plataforma que guia todo o processo.">
+<meta property="og:description" content="Em 2 horas, você acha a ação que drena o seu tempo e sai com o plano do projeto paralelo pronto. Depois, 1 hora por semana para manter, com uma plataforma que guia todo o processo.">
 <meta property="og:image" content="https://mindtrail.com.br/trilha/lucas-hero.JPG">
 <meta property="og:url" content="https://mindtrail.com.br/trilha">
 <meta property="og:locale" content="pt_BR">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Trilha — MindTrail">
-<meta name="twitter:description" content="Em 2 horas, você ganha clareza sobre o seu momento de vida, define objetivos coerentes com ele e desenha os sistemas que sustentam seu plano nas semanas caóticas, com uma plataforma que guia todo o processo.">
+<meta name="twitter:description" content="Em 2 horas, você acha a ação que drena o seu tempo e sai com o plano do projeto paralelo pronto. Depois, 1 hora por semana para manter, com uma plataforma que guia todo o processo.">
 <meta name="twitter:image" content="https://mindtrail.com.br/trilha/lucas-hero.JPG">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -1492,6 +1492,7 @@
        e as colunas (820/520px) já encolhem abaixo de 100% da tela. */
     .hero h1.hero-headline { max-width: 100%; }
     .hero-sub { max-width: 100%; font-size: 18px; }
+    .hero-sub br { display: none; }
     .hero-mascote { width: 120px; margin-bottom: 20px; }
 
     /* Faixa: texto e botão lado a lado até ~360px; o texto quebra antes do botão. */
@@ -2179,7 +2180,7 @@
   .hero-texto .hero-headline { max-width: 100%; }
   /* Subheadline limitada a ~62 caracteres por linha (faixa de leitura 60–65).
      Em ch a medida acompanha a fonte sem número mágico em px. */
-  .hero-texto .hero-sub { max-width: 520px; margin-left: auto; margin-right: auto; }
+  .hero-texto .hero-sub { text-align: center; max-width: 860px; margin-left: auto; margin-right: auto; }
 
   /* Estas duas classes não estão no markup hoje. Se voltarem ao hero escuro,
      precisam do tom claro: --texto-sec sobre --verde-escuro dá ~2.6:1. */
@@ -3320,8 +3321,8 @@
   <div class="hero-container">
     <div class="hero-texto">
       <img src="cerebro-540.png" alt="" class="hero-mascote" width="540" height="486" decoding="async">
-      <h1 class="hero-headline">Mantenha seus objetivos de pé mesmo nas <em>semanas caóticas</em></h1>
-      <p class="hero-sub">Em 2 horas, você sai com objetivos que cabem na sua vida de hoje e um sistema que segura o plano quando a semana atropela. Depois, você precisa de 1 hora por semana para mantê-lo.</p>
+      <h1 class="hero-headline">Adicione 60 horas de foco por mês e <em>tire o seu projeto paralelo do papel</em></h1>
+      <p class="hero-sub">Você acha a ação que drena 2 horas do seu dia e fecha ela em uma semana. <br>Depois monta um sistema mínimo que põe essas horas no projeto paralelo.</p>
       <a href="#comprar" class="btn-cta btn-cta-hero" onclick="smoothScroll(event)">ENTRAR NA TRILHA</a>
     </div>
   </div>
@@ -3331,33 +3332,33 @@
 <section class="sec-branca">
   <div class="container-texto">
     <div class="retrato-linhas">
-      <p class="retrato-linha">Segunda, você monta o plano: academia três vezes, uma hora por dia pro seu projeto.</p>
-      <p class="retrato-linha">Na quarta, o almoço é na frente do computador. A academia fica pra amanhã.</p>
-      <p class="retrato-linha">À noite, você abre o Instagram só pra desligar. Quando olha, é meia-noite.</p>
-      <p class="retrato-linha">Domingo, o celular avisa: 4 horas de tela por dia.</p>
-      <p class="retrato-linha">Nenhum treino. Nenhuma hora no projeto.</p>
+      <p class="retrato-linha">Segunda, você promete: essa semana o projeto paralelo sai do papel.</p>
+      <p class="retrato-linha">Na quarta, abre o projeto depois do trabalho. Fica olhando a tela.</p>
+      <p class="retrato-linha">Pega o celular só pra desligar. Quando olha, é meia-noite.</p>
+      <p class="retrato-linha">Domingo, alguém pergunta como anda o projeto. Você muda de assunto.</p>
+      <p class="retrato-linha">Nenhuma hora no projeto. De novo.</p>
       <p class="retrato-linha">E você chega à conclusão de sempre: preciso parar de <strong>procrastinar</strong>.</p>
     </div>
 
-    <div class="custo-loop" role="img" aria-label="Ciclo da semana: acorda, trabalho, Reels, dorme">
+    <div class="custo-loop" role="img" aria-label="Ciclo da semana: trabalho, projeto, celular, dorme">
       <div class="custo-loop-trilho"></div>
       <div class="custo-loop-estacao" data-n="1"><span class="custo-loop-icone">☼</span></div>
       <div class="custo-loop-estacao" data-n="2"><span class="custo-loop-icone">◆</span></div>
       <div class="custo-loop-estacao" data-n="3"><span class="custo-loop-icone">✉</span></div>
       <div class="custo-loop-estacao" data-n="4"><span class="custo-loop-icone">☾</span></div>
-      <div class="custo-loop-label" data-n="1">Acorda</div>
-      <div class="custo-loop-label" data-n="2">Trabalho</div>
-      <div class="custo-loop-label" data-n="3">Reels</div>
+      <div class="custo-loop-label" data-n="1">Trabalho</div>
+      <div class="custo-loop-label" data-n="2">Projeto</div>
+      <div class="custo-loop-label" data-n="3">Celular</div>
       <div class="custo-loop-label" data-n="4">Dorme</div>
       <div class="custo-loop-marcador"></div>
       <div class="custo-loop-centro"><span>o loop da semana</span></div>
     </div>
 
     <div class="retrato-linhas custo-dez-anos">
-      <p class="retrato-linha"><strong>Agora multiplica essa semana por dez anos.</strong></p>
-      <p class="retrato-linha">O salário cresce quase todo até os 35. O corpo começa a perder músculo a partir dos 30.</p>
-      <p class="retrato-linha">Ninguém deveria precisar escolher entre ser bom no trabalho e ter uma vida fora dele.</p>
-      <p class="custo-dez-anos-fontes">Fontes: Federal Reserve Bank of New York, 2015 (5 milhões de trabalhadores, EUA); Biomedicines, 2023.</p>
+      <p class="retrato-linha"><strong>Agora multiplica essa semana por cinco anos.</strong></p>
+      <p class="retrato-linha">Com o tempo, dói mais o que a gente não fez do que o que fez errado. E um dia aparece no feed um colega, que não é mais capaz que você, comemorando a primeira venda do projeto paralelo dele.</p>
+      <p class="retrato-linha">Ninguém deveria precisar escolher entre ser bom no trabalho e ter algo seu.</p>
+      <p class="custo-dez-anos-fontes">Fonte: Gilovich e Medvec, 1994 (arrependimento por ação e por omissão).</p>
     </div>
 
   </div>
@@ -3373,15 +3374,15 @@
       <li class="tentativa-bloco">
         <span class="tentativa-check" aria-hidden="true">✓</span>
         <span class="tentativa-texto">
-          <span class="tentativa-acao">Já tentou acordar às 5h.</span>
+          <span class="tentativa-acao">Já tentou acordar às 5h pra mexer no projeto paralelo.</span>
           <span class="tentativa-resultado">Durou uma semana.</span>
         </span>
       </li>
       <li class="tentativa-bloco">
         <span class="tentativa-check" aria-hidden="true">✓</span>
         <span class="tentativa-texto">
-          <span class="tentativa-acao">Já viu vídeo de neurocientista explicando dopamina.</span>
-          <span class="tentativa-resultado">Saiu motivado até segunda.</span>
+          <span class="tentativa-acao">Já salvou um monte de post sobre tirar ideia do papel.</span>
+          <span class="tentativa-resultado">Não abriu nenhum.</span>
         </span>
       </li>
       <li class="tentativa-bloco">
@@ -3414,8 +3415,8 @@
 <!-- 5a · A VIRADA (a pergunta) -->
 <section class="sec-virada">
   <div class="container-texto">
-    <p class="virada-transicao"><strong>Procrastinar é sintoma</strong> e começa antes de você adiar a tarefa.<br>Numa pergunta que <strong>quase ninguém faz:</strong></p>
-    <h2 class="virada-pergunta">Os objetivos que eu tenho são coerentes com o meu <em>momento de vida</em>?</h2>
+    <p class="virada-transicao"><strong>Procrastinar é sintoma.</strong> No Jonathan, a causa era acordar sem saber por onde começar. Em outro aluno, dormir tarde. Cada um tem uma ação dessas, e é o que eu chamo de ponto de drenagem cognitivo.</p>
+    <h2 class="virada-pergunta">Qual ação, se eu faço (ou deixo de fazer), <em>ferra o meu dia inteiro</em>?</h2>
   </div>
 </section>
 
@@ -3425,18 +3426,18 @@
     <div class="pilares-cabecalho">
       <p class="sec-label">Os três pilares</p>
       <h2 class="pilares-titulo">
-        Todos os métodos te ensinam a correr<br>
-        <em class="pilares-titulo-grifo">para o lado errado</em>
+        Outros métodos te ensinam a criar<br>
+        <em class="pilares-titulo-grifo">hábitos inúteis</em>
       </h2>
-      <p class="pilares-sub">Nenhum te ensina a voltar quando a semana te atropela.</p>
+      <p class="pilares-sub">A Trilha te ensina a matar o hábito que ferra teu dia.</p>
     </div>
 
     <div class="pilares-grid">
       <div class="pilar-card">
         <span class="pilar-icone" aria-hidden="true">🧭</span>
         <h3>Direção</h3>
-        <p class="pilar-subtitulo">pra onde, antes de como</p>
-        <p class="pilar-frase">Você descobre o que cabe no seu momento de vida e para de perseguir objetivo que não cabe.</p>
+        <p class="pilar-subtitulo">o que ferra antes do que falta</p>
+        <p class="pilar-frase">Você acha o seu ponto de drenagem e fecha ele por uma semana. A Laura achou o dela no celular. Em uma semana, passou a dedicar 2 horas por dia ao projeto paralelo.</p>
         <div class="pilar-ferramentas">
           <hr class="pilar-divisoria">
           <p class="pilar-rotulo">Na plataforma</p>
@@ -3454,7 +3455,7 @@
         <span class="pilar-icone" aria-hidden="true">🧩</span>
         <h3>Sistemas</h3>
         <p class="pilar-subtitulo">do tamanho da sua rotina</p>
-        <p class="pilar-frase">Você monta a estrutura que segura o plano, a partir do tempo que você tem de verdade.</p>
+        <p class="pilar-frase">Com as horas de volta, você monta o sistema mínimo do projeto: o que fazer em cada dia, inclusive no pior.</p>
         <div class="pilar-ferramentas">
           <hr class="pilar-divisoria">
           <p class="pilar-rotulo">Na plataforma</p>
@@ -3471,7 +3472,7 @@
         <span class="pilar-icone" aria-hidden="true">🔁</span>
         <h3>Consistência</h3>
         <p class="pilar-subtitulo">voltar, não recomeçar</p>
-        <p class="pilar-frase">Quando a semana te atropelar, você sabe exatamente por onde voltar.</p>
+        <p class="pilar-frase">Vai ter semana em que você cai. No dia seguinte, você sabe por onde voltar, sem começar do zero e sem culpa.</p>
         <div class="pilar-ferramentas">
           <hr class="pilar-divisoria">
           <p class="pilar-rotulo">Na plataforma</p>
@@ -3484,7 +3485,7 @@
       </div>
     </div>
 
-    <p class="pilares-rodape">Os três pilares ficam prontos em 2 horas, dentro da plataforma.</p>
+    <p class="pilares-rodape">Você acha o seu ponto de drenagem e monta os três pilares em 2 horas, dentro da plataforma.</p>
 
     <figure class="citacao-destaque">
       <p class="citacao-destaque-texto">[…] o meu ciclo de começar e parar era sempre porque eu queria colocar mais coisas do que cabiam na minha vida.</p>
@@ -3503,7 +3504,7 @@
    <!-- Painel interno branco: separa esta dobra das duas off-white vizinhas. -->
    <div class="lt-painel">
     <div class="lt-cabecalho">
-      <h2>A gente te mostra a <span class="destaque">TRILHA</span> para sair desse loop ⛰️</h2>
+      <h2>A gente te mostra a <span class="destaque">TRILHA</span> para tirar o projeto paralelo do papel ⛰️</h2>
       <div class="lt-esforcos">
         <div class="lt-esforco">
           <div class="lt-esforco-valor">2h</div>
@@ -3536,7 +3537,7 @@
         <div class="lt-curva-ponto" data-n="2"></div>
         <div class="lt-curva-ponto" data-n="3"></div>
         <div class="lt-curva-ponto" data-n="4">
-          <span class="lt-curva-legenda">a semana desanda — e você volta</span>
+          <span class="lt-curva-legenda">a semana aperta, e você volta</span>
         </div>
         <div class="lt-curva-ponto" data-n="5"></div>
       </div>
@@ -3550,10 +3551,10 @@
           <h3>Dia 1</h3>
           <span class="lt-chip">1 hora</span>
         </div>
-        <p class="lt-faz">Faz o Mapa da Vida e vê onde seu tempo vai de verdade.</p>
+        <p class="lt-faz">Faz o Mapa da Vida e a Calculadora de Rotina e vê para onde as suas horas vão.</p>
         <div class="lt-resultado-bloco">
           <hr class="lt-divisor">
-          <p class="lt-resultado">Diagnóstico e o seu primeiro sistema de organização.</p>
+          <p class="lt-resultado">Acha o seu ponto de drenagem.</p>
         </div>
       </article>
 
@@ -3562,10 +3563,10 @@
           <h3>Dia 2</h3>
           <span class="lt-chip">1 hora</span>
         </div>
-        <p class="lt-faz">Define objetivos e desenha os sistemas.</p>
+        <p class="lt-faz">Escolhe o projeto paralelo e desenha o sistema mínimo para ele.</p>
         <div class="lt-resultado-bloco">
           <hr class="lt-divisor">
-          <p class="lt-resultado">O plano dos próximos 3 meses.</p>
+          <p class="lt-resultado">O plano do projeto pronto.</p>
         </div>
       </article>
 
@@ -3574,10 +3575,10 @@
           <h3>7 dias</h3>
           <span class="lt-chip">1h/sem</span>
         </div>
-        <p class="lt-faz">Aplica os sistemas na sua semana.</p>
+        <p class="lt-faz">Fecha o ponto de drenagem. Só ele.</p>
         <div class="lt-resultado-bloco">
           <hr class="lt-divisor">
-          <p class="lt-resultado">Termina a semana menos cansado(a).</p>
+          <p class="lt-resultado">As primeiras horas voltam para o seu dia.</p>
         </div>
       </article>
 
@@ -3586,10 +3587,10 @@
           <h3>15 dias</h3>
           <span class="lt-chip">1h/sem</span>
         </div>
-        <p class="lt-faz">A semana desanda — e você volta de onde parou.</p>
+        <p class="lt-faz">A semana aperta, e o projeto continua de onde parou.</p>
         <div class="lt-resultado-bloco">
           <hr class="lt-divisor">
-          <p class="lt-resultado">As manhãs voltam. Você sai da culpa.</p>
+          <p class="lt-resultado">Você para de recomeçar toda segunda.</p>
         </div>
       </article>
 
@@ -3598,10 +3599,10 @@
           <h3>30 dias</h3>
           <span class="lt-chip">1h/sem</span>
         </div>
-        <p class="lt-faz">Consolida os primeiros hábitos.</p>
+        <p class="lt-faz">60 horas de foco a mais no mês.</p>
         <div class="lt-resultado-bloco">
           <hr class="lt-divisor">
-          <p class="lt-resultado">Os primeiros objetivos curtos.</p>
+          <p class="lt-resultado">Provavelmente já tem algo do projeto no mundo.</p>
         </div>
       </article>
     </div>
@@ -3632,10 +3633,10 @@
                 <h3>Dia 1</h3>
                 <span class="lt-chip">1 hora</span>
               </div>
-              <p class="lt-faz">Faz o Mapa da Vida e vê onde seu tempo vai de verdade.</p>
+              <p class="lt-faz">Faz o Mapa da Vida e a Calculadora de Rotina e vê para onde as suas horas vão.</p>
               <div class="lt-resultado-bloco">
                 <hr class="lt-divisor">
-                <p class="lt-resultado">Diagnóstico e o seu primeiro sistema de organização.</p>
+                <p class="lt-resultado">Acha o seu ponto de drenagem.</p>
               </div>
             </article>
           </div>
@@ -3648,10 +3649,10 @@
                 <h3>Dia 2</h3>
                 <span class="lt-chip">1 hora</span>
               </div>
-              <p class="lt-faz">Define objetivos e desenha os sistemas.</p>
+              <p class="lt-faz">Escolhe o projeto paralelo e desenha o sistema mínimo para ele.</p>
               <div class="lt-resultado-bloco">
                 <hr class="lt-divisor">
-                <p class="lt-resultado">O plano dos próximos 3 meses.</p>
+                <p class="lt-resultado">O plano do projeto pronto.</p>
               </div>
             </article>
           </div>
@@ -3668,10 +3669,10 @@
                 <h3>7 dias</h3>
                 <span class="lt-chip">1h/sem</span>
               </div>
-              <p class="lt-faz">Aplica os sistemas na sua semana.</p>
+              <p class="lt-faz">Fecha o ponto de drenagem. Só ele.</p>
               <div class="lt-resultado-bloco">
                 <hr class="lt-divisor">
-                <p class="lt-resultado">Termina a semana menos cansado(a).</p>
+                <p class="lt-resultado">As primeiras horas voltam para o seu dia.</p>
               </div>
             </article>
           </div>
@@ -3697,10 +3698,10 @@
                 <h3>15 dias</h3>
                 <span class="lt-chip">1h/sem</span>
               </div>
-              <p class="lt-faz">A semana desanda — e você volta de onde parou.</p>
+              <p class="lt-faz">A semana aperta, e o projeto continua de onde parou.</p>
               <div class="lt-resultado-bloco">
                 <hr class="lt-divisor">
-                <p class="lt-resultado">As manhãs voltam. Você sai da culpa.</p>
+                <p class="lt-resultado">Você para de recomeçar toda segunda.</p>
               </div>
             </article>
           </div>
@@ -3713,10 +3714,10 @@
                 <h3>30 dias</h3>
                 <span class="lt-chip">1h/sem</span>
               </div>
-              <p class="lt-faz">Consolida os primeiros hábitos.</p>
+              <p class="lt-faz">60 horas de foco a mais no mês.</p>
               <div class="lt-resultado-bloco">
                 <hr class="lt-divisor">
-                <p class="lt-resultado">Os primeiros objetivos curtos.</p>
+                <p class="lt-resultado">Provavelmente já tem algo do projeto no mundo.</p>
               </div>
             </article>
           </div>
@@ -3763,8 +3764,8 @@
       <div class="guia-carta">
         <p>Quebrei minha primeira startup aos 19 anos. Fui para o corporativo e construí uma carreira do zero, <strong>trabalhando 12 a 14 horas por dia durante sete anos</strong>. No trabalho, eu era mega organizado. Fora dele, dormia mal e comia o que dava. Ganhei 21 kg.</p>
         <p>Quem me tirou disso foi uma demissão, em 2024. Sem o trabalho, ficou claro que ele também era a minha fuga de todo o resto. Fui colocando a vida em ordem tijolinho por tijolinho, até a ordem virar sistema. E descobri que disciplina eu tinha de sobra. <strong>Eu só queria colocar na vida mais do que cabia nela.</strong></p>
-        <p>Hoje sou ultramaratonista e moro em Salvador, porque é a cidade que eu escolhi morar intencionalmente. Sou Head of Product para a América Latina numa multinacional de entretenimento, e <strong>a carreira vai melhor do que quando eu vivia para ela</strong>. O trabalho voltou para o lugar do trabalho.</p>
-        <p>A Trilha é o caminho que eu queria ter tido naquela época, para você montar a sua estrutura em 2 horas, sem os anos de tentativa e erro que eu gastei. <strong>A diferença é que a sua vai ser sua, não a minha.</strong></p>
+        <p>Hoje sou ultramaratonista e moro em Salvador, porque é a cidade que eu escolhi morar intencionalmente. Sou Head of Product para a América Latina numa multinacional de entretenimento, e <strong>a carreira vai melhor do que quando eu vivia para ela</strong>. Nesse meio-tempo, criei e vendi um projeto paralelo que gerava R$ 20 mil por mês.</p>
+        <p>A Trilha é o caminho que eu queria ter tido naquela época: achar o que drenava o meu dia antes de enfiar mais coisa nele. Você monta a sua estrutura em 2 horas, sem os anos de tentativa e erro que eu gastei. <strong>E ela vai ser sua, não a minha.</strong></p>
       </div>
     </div>
   </div>
@@ -3775,7 +3776,7 @@
   <div class="container plataforma-grid">
     <div class="plataforma-cabeca">
       <h2>Nossa plataforma</h2>
-      <p class="plataforma-sub">Aulas e ferramentas, do diagnóstico ao plano pronto.</p>
+      <p class="plataforma-sub">Aulas e ferramentas, do ponto de drenagem ao plano do projeto paralelo.</p>
     </div>
 
     <div class="plataforma-video">
@@ -3810,14 +3811,14 @@
 <!-- 9 · O QUE É A TRILHA -->
 <section id="aulas" class="sec-verde">
   <div class="container">
-    <h2 class="text-center">Tudo que você receber ao entrar na <span class="destaque">TRILHA</span> 🧠</h2>
+    <h2 class="text-center">Tudo que você recebe ao entrar na <span class="destaque">TRILHA</span> 🧠</h2>
 
     <div class="sec-features-carousel">
       <div class="sec-features-track" id="features-track">
         <div class="sec-feature">
           <div class="sec-feature-icon">▶</div>
           <h4>Jornada guiada</h4>
-          <p>em cerca de 2 horas, a plataforma te leva do diagnóstico ao plano pronto</p>
+          <p>em cerca de 2 horas, a plataforma te leva do seu ponto de drenagem ao plano do projeto paralelo pronto</p>
         </div>
         <div class="sec-feature">
           <div class="sec-feature-icon">◈</div>
@@ -3827,12 +3828,12 @@
         <div class="sec-feature">
           <div class="sec-feature-icon">✦</div>
           <h4>Frameworks</h4>
-          <p>os modelos para montar seu sistema e ajustar quando a vida mudar</p>
+          <p>os modelos para montar o sistema mínimo e voltar depois de uma semana ruim</p>
         </div>
         <div class="sec-feature">
           <div class="sec-feature-icon">◉</div>
           <h4>Grupo no WhatsApp</h4>
-          <p>grupo com outros participantes para compartilhar experiências e dúvidas</p>
+          <p>dúvidas respondidas por mim por 12 meses, junto com outros participantes</p>
         </div>
       </div>
 
@@ -3912,17 +3913,17 @@ No final, como na maioria das vezes, o problema era maior na minha mente e não 
       <div class="para-quem-col sim">
         <h3>é para você se:</h3>
         <ul class="check-list">
-          <li><span class="check-icon">✓</span> você tem uma rotina cheia que necessita de organização</li>
-          <li><span class="check-icon">✓</span> sua agenda não respeita fronteiras entre trabalho e vida — e você quer mudar isso</li>
+          <li><span class="check-icon">✓</span> você tem um dia cheio e um projeto paralelo parado</li>
+          <li><span class="check-icon">✓</span> você abre o projeto depois do trabalho e termina a noite no celular</li>
           <li><span class="check-icon">✓</span> você já tentou vários métodos e parou antes de completar um mês</li>
-          <li><span class="check-icon">✓</span> você quer espaço para alguma coisa sua fora do trabalho</li>
+          <li><span class="check-icon">✓</span> você quer horas que sejam suas, para construir algo seu</li>
         </ul>
       </div>
       <div class="para-quem-col nao">
         <h3>não é para você se:</h3>
         <ul class="check-list">
-          <li><span class="x-icon">✕</span> você quer um hack rápido ou uma planilha pronta para copiar</li>
-          <li><span class="x-icon">✕</span> você busca alta performance e mais output</li>
+          <li><span class="x-icon">✕</span> você está no modo sobrevivência, fechando as contas do mês ou passando 3 a 4 horas por dia no transporte (aí o problema não é organização)</li>
+          <li><span class="x-icon">✕</span> você procura renda extra rápida</li>
           <li><span class="x-icon">✕</span> você não está disposto(a) a olhar para como realmente usa seu tempo</li>
           <li><span class="x-icon">✕</span> você espera uma solução que funcione sem nenhum esforço da sua parte</li>
         </ul>
@@ -3943,11 +3944,11 @@ No final, como na maioria das vezes, o problema era maior na minha mente e não 
       <p class="preco-por">no pix ou em até 12x no cartão</p>
 
       <ul class="preco-checklist">
-        <li><span class="check-icon">✓</span> grupo no whatsapp</li>
-        <li><span class="check-icon">✓</span> 7 módulos de aulas</li>
-        <li><span class="check-icon">✓</span> plataforma própria de gestão pessoal</li>
-        <li><span class="check-icon">✓</span> frameworks e materiais profundos</li>
-        <li><span class="check-icon">✓</span> <strong class="preco-destaque-item">garantia de 7 dias</strong></li>
+        <li><span class="check-icon">✓</span> o seu ponto de drenagem achado no primeiro dia</li>
+        <li><span class="check-icon">✓</span> o plano do projeto paralelo pronto em 2 horas</li>
+        <li><span class="check-icon">✓</span> plataforma própria de gestão pessoal por 12 meses</li>
+        <li><span class="check-icon">✓</span> 7 módulos de aulas e frameworks</li>
+        <li><span class="check-icon">✓</span> grupo no WhatsApp comigo</li>
       </ul>
 
       <div class="depoimento-card dark">
@@ -3962,9 +3963,9 @@ No final, como na maioria das vezes, o problema era maior na minha mente e não 
       </div>
 
       <form action="/api/abacatepay/checkout" method="post" class="checkout-form">
-        <button type="submit" class="btn-cta btn-cta-full" data-cta-local="meio-pagina" onclick="gtag('event', 'click_checkout', { local_botao: 'meio-pagina' });">COMEÇAR A TRILHA AGORA</button>
+        <button type="submit" class="btn-cta btn-cta-full" data-cta-local="meio-pagina" onclick="gtag('event', 'click_checkout', { local_botao: 'meio-pagina' });">QUERO TIRAR MEU PROJETO PARALELO DO PAPEL</button>
       </form>
-      <p class="cta-apoio cta-apoio-centro">Seu acesso começa hoje. Se não for para você, me manda uma mensagem em até 7 dias e eu devolvo tudo.</p>
+      <p class="cta-apoio cta-apoio-centro">Seu acesso começa hoje. Acha o seu ponto de drenagem e testa a primeira semana. Não era para você? Me manda uma mensagem em até 7 dias e eu devolvo tudo.</p>
     </div>
   </div>
 </section>
@@ -3981,7 +3982,7 @@ No final, como na maioria das vezes, o problema era maior na minha mente e não 
           <span class="faq-seta" aria-hidden="true">+</span>
           <span class="faq-texto">quanto tempo leva?</span>
         </button>
-        <div class="faq-resposta">Cerca de 2 horas para fazer a Trilha. Depois, você usa o seu sistema no seu ritmo.</div>
+        <div class="faq-resposta">Cerca de 2 horas para montar. Depois, 1 hora por semana para manter.</div>
       </div>
 
       <div class="faq-item">
@@ -3989,7 +3990,7 @@ No final, como na maioria das vezes, o problema era maior na minha mente e não 
           <span class="faq-seta" aria-hidden="true">+</span>
           <span class="faq-texto">já tentei de tudo e parei. por que aqui seria diferente?</span>
         </button>
-        <div class="faq-resposta">Antes você tentou cumprir objetivos que não cabiam na sua vida, com o sistema de outra pessoa. Aqui você corrige os dois: define objetivos coerentes com o seu momento de vida e monta um sistema seu para sustentar esses objetivos.</div>
+        <div class="faq-resposta">Cada método que você tentou somou hábito numa rotina que já era difícil, e nenhum te mostrou qual ação ferra o seu dia. Aqui você começa por ela: tira uma coisa antes de colocar outra.</div>
       </div>
 
       <div class="faq-item">
@@ -3997,15 +3998,15 @@ No final, como na maioria das vezes, o problema era maior na minha mente e não 
           <span class="faq-seta" aria-hidden="true">+</span>
           <span class="faq-texto">o que é a plataforma da Trilha?</span>
         </button>
-        <div class="faq-resposta">Não é um repositório de conteúdo. A plataforma foi desenvolvida para guiar a Trilha: você tem o Mapa da Vida, a Calculadora de Rotina e o Definidor de Objetivos para montar o seu plano e usar ao longo do ano.</div>
+        <div class="faq-resposta">Não é um repositório de conteúdo. Ela guia a Trilha: o Mapa da Vida e a Calculadora de Rotina mostram para onde vão as suas horas, e o Definidor de Objetivos ajuda a escolher o projeto paralelo e montar o plano.</div>
       </div>
 
       <div class="faq-item">
         <button type="button" class="faq-pergunta" aria-expanded="false" onclick="toggleFaq(this)">
           <span class="faq-seta" aria-hidden="true">+</span>
-          <span class="faq-texto">e se eu travar no meio?</span>
+          <span class="faq-texto">minha semana nunca é normal. funciona assim mesmo?</span>
         </button>
-        <div class="faq-resposta">Você tem o grupo no WhatsApp para tirar dúvidas comigo por 12 meses.</div>
+        <div class="faq-resposta">Funciona porque você não precisa achar as horas antes de começar. A Calculadora de Rotina mostra de onde elas saem, e o sistema mínimo tem uma versão para o pior dia.</div>
       </div>
 
       <div class="faq-item">
@@ -4021,7 +4022,7 @@ No final, como na maioria das vezes, o problema era maior na minha mente e não 
           <span class="faq-seta" aria-hidden="true">+</span>
           <span class="faq-texto">como funciona a garantia?</span>
         </button>
-        <div class="faq-resposta">Faça o Mapa da Vida e comece a Trilha. Se em até 7 dias achar que não é para você, me manda uma mensagem e eu devolvo o valor integral. Sem formulário.</div>
+        <div class="faq-resposta">Faça o Mapa da Vida e ache o seu ponto de drenagem. Em até 7 dias, achou que não é para você? Me manda uma mensagem e eu devolvo o valor integral. Sem formulário.</div>
       </div>
 
       <div class="faq-item">
@@ -4038,9 +4039,9 @@ No final, como na maioria das vezes, o problema era maior na minha mente e não 
 
 <!-- 15 · CTA FINAL -->
 <section class="cta-final">
-  <h2>Pronto(a) para ter uma <em>vida além do expediente</em>?</h2>
+  <h2>Por quanto tempo mais o seu projeto paralelo vai começar <em>na segunda-feira</em>?</h2>
   <form action="/api/abacatepay/checkout" method="post" class="checkout-form">
-    <button type="submit" class="btn-cta" data-cta-local="final-pagina" onclick="gtag('event', 'click_checkout', { local_botao: 'final-pagina' });">ENTRAR NA TRILHA — R$297</button>
+    <button type="submit" class="btn-cta" data-cta-local="final-pagina" onclick="gtag('event', 'click_checkout', { local_botao: 'final-pagina' });">ENTRAR NA TRILHA · R$297</button>
   </form>
   <p class="cta-suporte">tem dúvida antes de decidir? <a href="https://wa.me/5561982425139" target="_blank" rel="noopener noreferrer" onclick="gtag('event', 'click_whatsapp_duvida', { location: 'fechamento' });">me manda uma mensagem.</a></p>
 </section>
